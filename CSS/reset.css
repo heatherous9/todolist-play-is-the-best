@@ -1,3 +1,5 @@
+@import url("https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css");
+
 ::before,
 ::after {
   box-sizing: border-box;
@@ -129,6 +131,9 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   line-height: 1.5;
+  background-color: #1c1c1c;
+  color: #f5f3ff;
+  font-family: Arial, "Noto Sans KR", "Pretendard", sans-serif;
 }
 
 /* 줄바꿈 처리 */
