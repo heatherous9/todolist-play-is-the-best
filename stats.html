@@ -5,20 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Play Quest / 통계</title>
     <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/common.css" />
     <link rel="stylesheet" href="./css/stats.css" />
   </head>
   <body>
     <header></header>
     <main>
-      <div>
-        <div>
+      <div class="container main-container">
+        <div class="main-title">
           <span>ADVENTURE LOG</span>
           <h2>나의 모험 기록</h2>
           <span>지금까지 쌓아 온 작은 성취를 한눈에 확인하세요.</span>
         </div>
-        <dl>
+        <dl class="stats-list">
           <div>
-            <dt>
+            <dt class="stats-list-all">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -37,10 +38,10 @@
               </svg>
               전체 퀘스트
             </dt>
-            <dd>0</dd>
+            <dd>10</dd>
           </div>
           <div>
-            <dt>
+            <dt class="stats-list-complete">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -58,10 +59,10 @@
               </svg>
               완료 퀘스트
             </dt>
-            <dd>0</dd>
+            <dd>5</dd>
           </div>
           <div>
-            <dt>
+            <dt class="stats-list-progress">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -79,10 +80,10 @@
               </svg>
               진행 중 퀘스트
             </dt>
-            <dd>0</dd>
+            <dd>3</dd>
           </div>
           <div>
-            <dt>
+            <dt class="stats-list-achievement">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -100,132 +101,186 @@
               </svg>
               전체 달성률
             </dt>
-            <dd>0</dd>
+            <dd>50%</dd>
           </div>
         </dl>
-        <div>
-          <section>
+        <div class="stats-detail">
+          <section class="stats-detail-panel">
             <div>
               <h3>나의 퀘스트 달성률</h3>
-              <p>하나씩 클리어하면, 어느새 자유시간!</p>
             </div>
             <div>
-              <div>
-                <strong>0%</strong>
+              <div class="stats-achievement-rate">
+                <div><strong>50%</strong> <span>전체 달성률</span></div>
               </div>
-              <div>
-                <p>0개의 퀘스트 중</p>
-                <p><strong>0개를 클리어했어요!</strong></p>
-                <progress
-                  value="0"
-                  max="100"
-                  aria-label="퀘스트 달성률"
-                ></progress>
-                <span>완료 0개</span>
-                <span>남은 퀘스트 0개</span>
-                <p>남은 퀘스트를 하나씩 이어가 볼까요?</p>
+              <div class="stats-achievement-progress">
+                <div>
+                  <p>10개의 퀘스트 중</p>
+                  <p><strong>5개를 클리어했어요!</strong></p>
+                </div>
+                <div class="stats-achievement-progress-bar">
+                  <div class="progress-container">
+                    <div class="progress-bar"></div>
+                  </div>
+                  <div class="stats-achievement-count">
+                    <span>완료 5개</span>
+                    <span>남은 퀘스트 5개</span>
+                  </div>
+                </div>
+                <a class="stats-achievement-message" href="./index.html">
+                  <p>남은 퀘스트를 하나씩 이어가 볼까요?</p>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-move-right preview-icon"
+                  >
+                    <path d="m18 8 4 4-4 4" />
+                    <path d="M2 12h20" />
+                  </svg>
+                </a>
               </div>
             </div>
           </section>
-          <section>
+          <section class="stats-detail-panel">
             <h3>진행 상태별 현황</h3>
-            <ul>
+            <ul class="quest-status">
               <li>
-                <span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-dot preview-icon"
+                <div>
+                  <span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-circle preview-icon"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                    </svg>
+                    진행 예정</span
                   >
-                    <circle cx="12" cy="12" r="1" />
-                  </svg>
-                  진행 예정<strong>0개</strong></span
-                >
-                <progress
-                  value="0"
-                  max="100"
-                  aria-label="진행 예정 비율"
-                ></progress>
-                <span>0%</span>
+                  <div>
+                    <strong>2개</strong>
+                    <div>(20%)</div>
+                  </div>
+                </div>
+                <div class="status-progress-container">
+                  <div class="status-progress-bar scheduled"></div>
+                </div>
               </li>
               <li>
-                <span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-dot preview-icon"
+                <div>
+                  <span class="in-progress-text">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-circle preview-icon"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                    </svg>
+                    진행 중</span
                   >
-                    <circle cx="12" cy="12" r="1" />
-                  </svg>
-                  진행 중<strong>0개</strong></span
-                >
-                <progress
-                  value="0"
-                  max="100"
-                  aria-label="진행 중 비율"
-                ></progress>
-                <span>0%</span>
+                  <div>
+                    <strong>3개</strong>
+                    <div>(30%)</div>
+                  </div>
+                </div>
+                <div class="status-progress-container">
+                  <div class="status-progress-bar in-progress"></div>
+                </div>
               </li>
               <li>
-                <span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-dot preview-icon"
+                <div>
+                  <span class="completed-text">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-circle preview-icon"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                    </svg>
+                    완료</span
                   >
-                    <circle cx="12" cy="12" r="1" />
-                  </svg>
-                  완료<strong>0개</strong></span
-                >
-                <progress value="0" max="100" aria-label="완료 비율"></progress>
-                <span>0%</span>
+                  <div>
+                    <strong>5개</strong>
+                    <div>(50%)</div>
+                  </div>
+                </div>
+                <div class="status-progress-container">
+                  <div class="status-progress-bar completed"></div>
+                </div>
               </li>
             </ul>
           </section>
         </div>
-        <aside>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-circle-check preview-icon"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <path d="m16 9-5.5 5.5L8 12" />
-          </svg>
-          <p><strong>완료율 100%가 되면, 자유시간이 해금됩니다.</strong></p>
-          <p>
-            숫자보다 중요한 건 오늘의 작은 실천이에요. 남은 7개의 퀘스트도 나의
-            페이스대로!
-          </p>
-          <a href="./index.html">홈으로 돌아가기</a>
+        <aside class="stats-message">
+          <div>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-circle-check preview-icon"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="m16 9-5.5 5.5L8 12" />
+            </svg>
+            <div>
+              <p><strong>완료율 100%가 되면, 자유시간이 해금됩니다.</strong></p>
+              <p>
+                숫자보다 중요한 건 오늘의 작은 실천이에요. 남은 5개의 퀘스트도
+                나의 페이스대로!
+              </p>
+            </div>
+          </div>
+          <a href="./index.html"
+            >홈으로 돌아가기
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-move-right preview-icon"
+            >
+              <path d="m18 8 4 4-4 4" />
+              <path d="M2 12h20" />
+            </svg>
+          </a>
         </aside>
       </div>
     </main>

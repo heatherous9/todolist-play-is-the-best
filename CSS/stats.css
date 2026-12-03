@@ -1,0 +1,369 @@
+/* 레이아웃 */
+.container {
+  width: 100%;
+  margin: auto;
+  max-width: 1440px;
+}
+
+.main-container {
+  padding: 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  margin: 0 auto;
+}
+
+/* 제목 섹션 */
+.main-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 8px;
+}
+
+.main-title span:first-child {
+  font-size: 11px;
+  color: var(--color-primary);
+  font-family: "Galmuri9", sans-serif;
+}
+
+.main-title h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.main-title span:last-child {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* 퀘스트 4박스 */
+.stats-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.stats-list > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 8px;
+  padding: 16px 16px;
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  border: 1px solid #3b3754;
+  border-color: var(--color-border);
+}
+
+.stats-list dt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.stats-list-all svg {
+  color: var(--color-info);
+}
+
+.stats-list-complete svg {
+  color: var(--color-success);
+}
+.stats-list-progress svg {
+  color: var(--color-primary);
+}
+.stats-list-achievement svg {
+  color: var(--color-warning);
+}
+
+.stats-list dd {
+  font-size: 28px;
+  color: var(--color-text);
+  font-family: "Galmuri9", sans-serif;
+}
+
+/* 나의 퀘스트 달성률, 진행 상태별 현황 레이아웃 */
+.stats-detail {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.stats-detail-panel {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  gap: 50px;
+  padding: 30px 30px;
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  border: 1px solid #3b3754;
+  border-color: var(--color-border);
+}
+
+/* 나의 퀘스트 달성률 */
+.stats-detail-panel > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stats-detail-panel h3 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.stats-detail-panel > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stats-achievement-rate {
+  --percent: 50%;
+  width: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--color-primary) var(--percent), #3b3754 0);
+}
+
+.stats-achievement-rate div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.stats-achievement-rate strong {
+  font-size: 38px;
+  font-family: "Galmuri9", sans-serif;
+  color: var(--color-text);
+}
+
+.stats-achievement-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 4px 27px;
+}
+
+.stats-achievement-progress > div > p {
+  font-size: 18px;
+  color: var(--color-muted);
+  font-family: "Galmuri9", sans-serif;
+}
+
+.stats-achievement-progress strong {
+  font-size: 28px;
+  color: var(--color-text);
+  font-family: "Galmuri9", sans-serif;
+}
+
+.stats-achievement-progress-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-container {
+  overflow: hidden;
+  width: 460px;
+  height: 8px;
+  background-color: #3b3754;
+  border-radius: 6px;
+}
+
+.progress-bar {
+  width: 50%;
+  height: 100%;
+  background-color: var(--color-primary);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.stats-achievement-count {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--color-success);
+}
+
+.stats-achievement-count span:last-child {
+  color: var(--color-muted);
+}
+
+.stats-achievement-message {
+  font-size: 14px;
+  color: var(--color-primary);
+  background-color: var(--color-card);
+  border-radius: 6px;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.stats-achievement-message:hover svg,
+.stats-achievement-message:hover {
+  background-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.stats-achievement-message svg {
+  color: var(--color-primary);
+}
+
+/* 진행 상태별 현황 */
+.quest-status {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding-bottom: 30px;
+}
+
+.quest-status li {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quest-status li > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.status-progress-container {
+  overflow: hidden;
+  width: 460px;
+  height: 8px;
+  background-color: #3b3754;
+  border-radius: 4px;
+}
+
+.status-progress-bar {
+  width: 20%;
+  height: 100%;
+  background-color: var(--color-muted);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.in-progress {
+  width: 30%;
+  background-color: var(--color-primary);
+}
+
+.in-progress-text {
+  color: var(--color-primary);
+}
+
+.completed {
+  width: 50%;
+  background-color: var(--color-success);
+}
+
+.completed-text {
+  color: var(--color-success);
+}
+
+.quest-status li > div span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quest-status li > div > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.quest-status li > div > div strong {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+  font-family: "Galmuri9", sans-serif;
+}
+
+.quest-status li > div > div div {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/*  완료 안내 메시지*/
+.stats-message {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-muted);
+  background-color: var(--color-surface);
+  border: 1px solid #3b3754;
+  border-radius: 12px;
+  padding: 21px 45px;
+}
+
+.stats-message svg {
+  color: var(--color-primary);
+}
+
+.stats-message > div {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  padding: 9px 21px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.stats-message > div strong {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.stats-message div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 5px;
+}
+
+.stats-message a {
+  color: var(--color-primary);
+  background-color: var(--color-card);
+  border-radius: 6px;
+  padding: 2px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 200px;
+}
+
+.stats-message a:hover svg,
+.stats-message a:hover {
+  color: var(--color-text);
+  background-color: var(--color-primary);
+}
