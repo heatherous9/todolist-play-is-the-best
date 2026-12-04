@@ -8,7 +8,73 @@
   <body>
     <!-- 헤더 -->
     <header>
-      <h1>PLAY QUEST</h1>
+      <div class="logo">
+        <a href="#">
+          <svg 
+            width="26" 
+            height="26" 
+            viewBox="0 0 26 26" 
+            fill="none" 
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M4.33333 14.0833L11.9167 21.6667M2.16667 23.8333L6.5 19.5M5.41667 20.5833L20.5833 5.41667L21.6667 2.16667L18.4167 3.25L3.25 18.4167L5.41667 20.5833Z" 
+                stroke-width="1.8" 
+                stroke-linecap="round" 
+                stroke-linejoin="round" 
+                stroke="#A78BFA"/>
+          </svg>
+          <h1>PLAY QUEST</h1>
+        </a>      
+      </div>
+      <nav>
+        <a href="#">
+          <svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0.899902 6.9L7.6499 0.900002L14.3999 6.9V13.65H9.8999V9.15H5.3999V13.65H0.899902V6.9Z" 
+                  stroke-width="1.8" 
+                  stroke-linecap="round" 
+                  stroke-linejoin="round" 
+                  stroke="#A1A1B5"/>
+          </svg>
+          <span>홈</span>  
+        </a>
+        <a href="#">
+          <svg width="13" height="17" viewBox="0 0 13 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.15002 0.900002V5.4M9.15002 0.900002V5.4M0.900024 6.9H11.4M0.900024 3.15H11.4V15.15H0.900024V3.15Z" 
+                  stroke-width="1.8" stroke-linecap="round" 
+                  stroke-linejoin="round" 
+                  stroke="#A1A1B5"/>
+          </svg>
+          <span>캘린더</span>  
+        </a>
+        <a href="#">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0.900024 12.9V5.4H3.90002V12.9M5.40002 12.9V0.900002H8.40002V12.9M9.90002 12.9V7.65H12.9V12.9" 
+                  stroke-width="1.8" stroke-linecap="round" 
+                  stroke-linejoin="round" stroke="#A1A1B5"/>
+          </svg>
+          <span>통계</span>  
+        </a>
+        <a href="#">
+          <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0.900024 14.4V12.15C0.900024 10.9565 1.53217 9.81193 2.65738 8.96802C3.7826 8.12411 5.30873 7.65 6.90002 7.65C8.49132 7.65 10.0174 8.12411 11.1427 8.96802C12.2679 9.81193 12.9 10.9565 12.9 12.15V14.4M9.90002 3.9C9.90002 4.69565 9.58395 5.45871 9.02134 6.02132C8.45874 6.58393 7.69567 6.9 6.90002 6.9C6.10437 6.9 5.34131 6.58393 4.7787 6.02132C4.21609 5.45871 3.90002 4.69565 3.90002 3.9C3.90002 3.10435 4.21609 2.34129 4.7787 1.77868C5.34131 1.21607 6.10437 0.900002 6.90002 0.900002C7.69567 0.900002 8.45874 1.21607 9.02134 1.77868C9.58395 2.34129 9.90002 3.10435 9.90002 3.9Z" 
+                  stroke-width="1.8" 
+                  stroke-linecap="round" 
+                  stroke-linejoin="round" 
+                  stroke="#A1A1B5"/>
+          </svg>
+          <span>마이 페이지</span>  
+        </a>
+      </nav>
+      <div>
+        <a href="#">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.125 7.5H11.875" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141322"/>
+            <path d="M7.5 3.125V11.875" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141322"/>
+          </svg>
+          <span>퀘스트 등록</span>
+        </a>
+        <a href="#" class="logout">로그아웃</a>  
+      </div>
     </header>
 
     <main>
@@ -26,8 +92,66 @@
       </section>
       <!-- 모달 -->
     </main>
+    
+    <div>
+      <p class="">PLAY QUEST / QUEST BOARD</p>
+      <h2 class="">오늘의 모험을 시작해 볼까요?</h2>
+      <p class="">작은 퀘스트 하나가, 더 가벼운 내일을 만듭니다.</p>
+    </div>
+    
+    <section>
+      <div>
+        <img 
+          class="hero"
+          src="./assets/Icon/character.svg" 
+          alt="hero" 
+        />
+        <img 
+          class="treasure chest"
+          src="./assets/Icon/box.svg" 
+          alt="treasure chest"
+        />
+      </div>
+      <div>
+        <p>YOUR DAILY ADVENTURE</p>
+        <h2>오늘의 퀘스트를 클리어하고 <br>자유시간을 해금하세요!</h2>
+      </div>
+      <div>
+        <a href="#">
+          <span>목표 수정</span>
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.9837 4.00774C13.3142 3.67738 13.4998 3.22928 13.4999 2.76202C13.4999 2.29476 13.3144 1.84662 12.984 1.51618C12.6537 1.18573 12.2056 1.00006 11.7383 1C11.271 0.999941 10.8229 1.1855 10.4925 1.51586L2.15121 9.85899C2.0061 10.0037 1.89878 10.1818 1.83871 10.3777L1.01308 13.0977C0.996931 13.1518 0.995711 13.2092 1.00955 13.2639C1.0234 13.3186 1.05178 13.3685 1.09171 13.4084C1.13163 13.4482 1.1816 13.4765 1.23631 13.4903C1.29102 13.504 1.34843 13.5027 1.40246 13.4865L4.12308 12.6615C4.31882 12.602 4.49694 12.4953 4.64183 12.3509L12.9837 4.00774Z" 
+                  stroke-width="2" 
+                  stroke-linecap="round" 
+                  stroke-linejoin="round" 
+                  stroke="#A78BFA"/>
+          </svg>
+        </a>
+      </div>
+        <progress
+          value="0"
+          max="100"
+          aria-label="진행 예정 비율">
+        </progress>
+        <span>0%</span>
+        <p class="caption">절반 이상의 퀘스트를 클리어했어요!</p>
+      </div>
+    </section>
+    <!-- 히어로 -->
+    <section></section>
+    <!-- 나의 퀘스트 -->
+    <section>
+      <!-- 툴바 -->
+      <!-- 칸반보드 -->
+      <!-- 진행 예정 -->
+      <!-- 진행 중 -->
+      <!-- 진행 완료 -->
+    </section>
 
     <!-- 푸터 -->
-    <footer></footer>
+    <footer>
+      <p>오늘도, 나의 속도로 모험하세요.</p>
+      <p>노는 게 제1조야 · PLAY QUEST</p>    
+    </footer>
   </body>
 </html>
