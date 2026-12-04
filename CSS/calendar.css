@@ -1,21 +1,9 @@
 /* 1440px 시안에서 본문 좌우 여백은 24px이다. */
 .calendar-page {
-  --page: #141322;
-  --panel: #211f35;
-  --card: #2c2944;
-  --line: #3d3956;
-  --text: #f5f3ff;
-  --muted: #a1a1b5;
-  --accent: #a78bfa;
-  --complete: #bef264;
   box-sizing: border-box;
   padding: 32px max(24px, calc((100% - 1392px) / 2)) 64px;
-  background: var(--page);
-  color: var(--text);
-  font:
-    16px/1.5 "Noto Sans KR",
-    "Malgun Gothic",
-    sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
 }
 .calendar-page *,
 .calendar-page *::before,
@@ -32,13 +20,12 @@
 .calendar-page button {
   border: 0;
   padding: 0;
-  background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 .calendar-page button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--color-primary);
   outline-offset: -2px;
 }
 .calendar-page .sr-only {
@@ -56,8 +43,9 @@ body > .calendar-page:only-child {
   min-height: 100vh;
 }
 .calendar-page .intro p:first-child {
-  color: var(--accent);
-  font: bold 15px/1.5 monospace;
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: 1px;
 }
 .calendar-page h1 {
@@ -65,7 +53,7 @@ body > .calendar-page:only-child {
   font-size: 32px;
 }
 .calendar-page .intro p:last-child {
-  color: var(--muted);
+  color: var(--color-muted);
   font-size: 14px;
 }
 .calendar-page h2 {
@@ -81,9 +69,9 @@ body > .calendar-page:only-child {
   height: 668px;
   min-width: 0;
   padding: 20px 16px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: var(--panel);
+  background: var(--color-surface);
 }
 .calendar-page .month-head,
 .calendar-page .controls,
@@ -103,29 +91,19 @@ body > .calendar-page:only-child {
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: var(--card);
-  color: var(--muted);
+  background: var(--color-card);
+  color: var(--color-muted);
 }
 .calendar-page .controls button:first-child {
   width: 60px;
   margin-right: 10px;
-  color: var(--accent);
+  color: var(--color-primary);
   font-size: 13px;
 }
 .calendar-page .chevron {
-  display: grid;
-  place-items: center;
   width: 16px;
   height: 16px;
-  color: var(--muted);
-}
-.calendar-page .chevron::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border: solid currentColor;
-  border-width: 1px 1px 0 0;
-  transform: rotate(45deg);
+  padding: 1.5px 4.5px;
 }
 .calendar-page .prev {
   transform: rotate(180deg);
@@ -142,11 +120,11 @@ body > .calendar-page:only-child {
   height: 40px;
   font-size: 12px;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--color-muted);
 }
 .calendar-page td {
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border);
   vertical-align: top;
 }
 .calendar-page .day {
@@ -164,16 +142,16 @@ body > .calendar-page:only-child {
   font-size: 14px;
 }
 .calendar-page .day[aria-pressed="true"] {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--color-primary);
   outline-offset: -2px;
-  background: var(--card);
+  background: var(--color-card);
 }
 .calendar-page .day[aria-pressed="true"] time {
-  color: var(--accent);
+  color: var(--color-primary);
   font-weight: 700;
 }
 .calendar-page .outside {
-  color: #514d64;
+  color: var(--color-muted);
 }
 .calendar-page .summary {
   grid-column: 1 / -1;
@@ -181,20 +159,16 @@ body > .calendar-page:only-child {
   gap: 4px;
   align-items: center;
   margin-top: 8px;
-  color: var(--muted);
+  color: var(--color-muted);
   font-size: 11px;
 }
 .calendar-page .done,
 .calendar-page .legend li:last-child {
-  color: var(--complete);
+  color: var(--color-success);
 }
 .calendar-page .tick {
-  display: inline-block;
-  width: 12px;
-  height: 7px;
-  border: solid currentColor;
-  border-width: 0 0 2px 2px;
-  transform: translateY(-2px) rotate(-45deg);
+  width: 16px;
+  height: 16px;
 }
 .calendar-page .deadline {
   display: inline-flex;
@@ -203,22 +177,18 @@ body > .calendar-page:only-child {
   margin-left: 8px;
   padding: 2px 4px;
   border-radius: 4px;
-  color: var(--accent);
-  background: var(--card);
+  color: var(--color-primary);
+  background: var(--color-card);
   font-size: 9px;
   vertical-align: middle;
 }
-.calendar-page .deadline svg {
-  width: 14px;
-  height: 14px;
-  fill: #aa8bff;
-}
+
 .calendar-page .project {
   position: absolute;
   inset: auto 0 12px;
   height: 18px;
   padding-inline: 8px;
-  background: var(--accent);
+  background: var(--color-primary);
   font-size: 10px;
   line-height: 18px;
 }
@@ -234,7 +204,7 @@ body > .calendar-page:only-child {
   margin-top: 20px;
   padding: 7px 0 3px;
   font-size: 11px;
-  color: var(--muted);
+  color: var(--color-muted);
 }
 .calendar-page .legend li {
   display: flex;
@@ -242,17 +212,7 @@ body > .calendar-page:only-child {
   align-items: center;
 }
 .calendar-page .legend li:nth-child(2) {
-  color: var(--accent);
-}
-.calendar-page .legend li:nth-child(-n + 2)::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.calendar-page .legend .tick {
-  margin-inline: 2px;
+  color: var(--color-primary);
 }
 
 /* 제목과 추가 버튼 사이에서 목록만 스크롤된다. */
@@ -263,12 +223,12 @@ body > .calendar-page:only-child {
 }
 .calendar-page #quest-summary {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--color-muted);
 }
 .calendar-page .progress-row {
   gap: 26px;
   height: 24px;
-  color: var(--accent);
+  color: var(--color-primary);
 }
 .calendar-page progress {
   flex: 1;
@@ -278,23 +238,23 @@ body > .calendar-page:only-child {
   border-radius: 3px;
   overflow: hidden;
   appearance: none;
-  background: var(--line);
+  background: var(--color-border);
 }
 .calendar-page progress::-webkit-progress-bar {
-  background: var(--line);
+  background: var(--color-border);
 }
 .calendar-page progress::-webkit-progress-value {
-  background: var(--accent);
+  background: var(--color-primary);
   border-radius: 3px;
 }
 .calendar-page progress::-moz-progress-bar {
-  background: var(--accent);
+  background: var(--color-primary);
   border-radius: 3px;
 }
 .calendar-page .quest-list {
   flex: 1;
   min-height: 0;
-  overflow-y: scroll;
+  overflow-y: auto;
   padding-right: 7px;
   scrollbar-gutter: stable;
 }
@@ -302,10 +262,10 @@ body > .calendar-page:only-child {
   width: 4px;
 }
 .calendar-page .quest-list::-webkit-scrollbar-track {
-  background: var(--line);
+  background: var(--color-border);
 }
 .calendar-page .quest-list::-webkit-scrollbar-thumb {
-  background: #69657d;
+  background: var(--color-muted);
   border-radius: 2px;
 }
 .calendar-page .quest-list li + li {
@@ -321,7 +281,7 @@ body > .calendar-page:only-child {
   min-height: 80px;
   padding: 14px 24px;
   border-radius: 10px;
-  background: var(--card);
+  background: var(--color-card);
   text-align: left;
 }
 .calendar-page .quest .chevron {
@@ -336,56 +296,43 @@ body > .calendar-page:only-child {
   line-height: 20px;
 }
 .calendar-page .quest-copy small {
-  color: var(--muted);
+  color: var(--color-muted);
   font-size: 10px;
   line-height: 15px;
 }
-.calendar-page .quest-copy b {
-  color: var(--accent);
-  font-size: 14px;
-  vertical-align: middle;
-}
 .calendar-page .status {
-  position: relative;
   width: 20px;
   height: 20px;
-  border: 2px solid var(--accent);
+}
+.calendar-page .quest-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.calendar-page .meta-dot {
+  width: 2px;
+  height: 2px;
   border-radius: 50%;
+  background: var(--color-muted);
 }
-.calendar-page [data-status="active"] .status::after {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: 2px;
-  width: 6px;
-  height: 7px;
-  border: solid var(--accent);
-  border-width: 0 0 2px 2px;
-}
-.calendar-page [data-status="complete"] .status {
-  border-color: var(--complete);
-}
-.calendar-page [data-status="complete"] .status::after {
-  content: "";
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 8px;
-  height: 5px;
-  border: solid var(--complete);
-  border-width: 0 0 2px 2px;
-  transform: rotate(-45deg);
+.calendar-page .quest-meta img {
+  width: 15px;
+  height: 15px;
 }
 .calendar-page [data-status="complete"] strong {
-  color: var(--muted);
+  color: var(--color-muted);
   text-decoration: line-through;
 }
 .calendar-page .add {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
   min-height: 38px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--page);
-  font-size: 13px;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-size: 12px;
   font-weight: 700;
 }
 @media (max-width: 960px) {
@@ -416,9 +363,7 @@ body > .calendar-page:only-child {
     margin: 0;
     padding: 0 2px;
   }
-  .calendar-page .deadline svg {
-    width: 10px;
-  }
+
   .calendar-page .summary {
     font-size: 10px;
     margin-top: 2px;
