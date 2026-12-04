@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>퀘스트 캘린더 | PLAY QUEST</title>
+    <link rel="stylesheet" href="CSS/calendar.css" />
+  </head>
+  <body style="margin: 0">
+    <main class="calendar-page">
+      <div class="intro">
+        <p>QUEST CALENDAR</p>
+        <h1>퀘스트 캘린더</h1>
+        <p>날짜별 퀘스트를 확인하고, 다음 모험을 준비하세요.</p>
+      </div>
+      <div class="calendar-layout">
+        <section class="month panel" aria-labelledby="month-title">
+          <div class="month-head">
+            <h2 id="month-title">
+              <time datetime="2026-12">2026년 12월</time>
+            </h2>
+            <div class="controls">
+              <button type="button" data-action="today">오늘</button>
+              <button
+                type="button"
+                data-action="prev-month"
+                aria-label="이전 달"
+              >
+                <span class="chevron prev"></span>
+              </button>
+              <button
+                type="button"
+                data-action="next-month"
+                aria-label="다음 달"
+              >
+                <span class="chevron"></span>
+              </button>
+            </div>
+          </div>
+          <div class="month-grid">
+            <table aria-labelledby="month-title">
+              <thead>
+                <tr>
+                  <th scope="col">일</th>
+                  <th scope="col">월</th>
+                  <th scope="col">화</th>
+                  <th scope="col">수</th>
+                  <th scope="col">목</th>
+                  <th scope="col">금</th>
+                  <th scope="col">토</th>
+                </tr>
+              </thead>
+              <tbody id="calendar-days">
+                <tr>
+                  <td>
+                    <button
+                      type="button"
+                      class="day outside"
+                      data-date="2026-11-29"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-11-29" aria-label="11월 29일"
+                        >29</time
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day outside"
+                      data-date="2026-11-30"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-11-30" aria-label="11월 30일"
+                        >30</time
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-01"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-01" aria-label="12월 1일">1</time>
+                      <span class="summary done"
+                        ><i class="tick"></i>전체 완료</span
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-02"
+                      aria-pressed="true"
+                    >
+                      <time datetime="2026-12-02" aria-label="12월 2일">2</time>
+                      <span class="summary">5개 · 3개 완료</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-03"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-03" aria-label="12월 3일">3</time>
+                      <span class="summary">1개의 퀘스트</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-04"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-04" aria-label="12월 4일">4</time>
+                      <span class="summary done"
+                        ><i class="tick"></i>전체 완료</span
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-05"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-05" aria-label="12월 5일">5</time>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-06"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-06" aria-label="12월 6일">6</time>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-07"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-07" aria-label="12월 7일">7</time>
+                      <span class="summary">2개의 퀘스트</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-08"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-08" aria-label="12월 8일">8</time>
+                      <span class="summary">3개의 퀘스트</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-09"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-09" aria-label="12월 9일">9</time>
+                      <span class="summary">1개의 퀘스트</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-10"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-10" aria-label="12월 10일"
+                        >10</time
+                      >
+                      <span class="summary">2개의 퀘스트</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-11"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-11" aria-label="12월 11일"
+                        >11</time
+                      >
+                      <span class="summary">3개의 퀘스트</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-12"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-12" aria-label="12월 12일"
+                        >12</time
+                      >
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-13"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-13" aria-label="12월 13일"
+                        >13</time
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-14"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-14" aria-label="12월 14일"
+                        >14</time
+                      >
+                      <span class="summary">3개의 퀘스트</span>
+                      <span class="project start">포트폴리오</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-15"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-15" aria-label="12월 15일"
+                        >15</time
+                      >
+                      <span class="summary">1개의 퀘스트</span>
+                      <span class="project middle"
+                        ><span class="sr-only">포트폴리오</span></span
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-16"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-16" aria-label="12월 16일"
+                        >16</time
+                      >
+                      <span class="summary">2개의 퀘스트</span>
+                      <span class="project middle"
+                        ><span class="sr-only">포트폴리오</span></span
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-17"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-17" aria-label="12월 17일"
+                        >17</time
+                      >
+                      <span class="summary">3개의 퀘스트</span>
+                      <span class="project middle"
+                        ><span class="sr-only">포트폴리오</span></span
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-18"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-18" aria-label="12월 18일"
+                        >18</time
+                      >
+                      <span class="deadline"
+                        ><svg viewBox="0 0 14 14" aria-hidden="true">
+                          <path
+                            d="M2 2v10h1.3V7c3-1 5 2 8.5.3V2.6C8 4 6 .8 3.3 2Z"
+                          /></svg
+                        >마감</span
+                      >
+                      <span class="summary">1개의 퀘스트</span>
+                      <span class="project end"
+                        ><span class="sr-only">포트폴리오</span></span
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-19"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-19" aria-label="12월 19일"
+                        >19</time
+                      >
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-20"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-20" aria-label="12월 20일"
+                        >20</time
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-21"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-21" aria-label="12월 21일"
+                        >21</time
+                      >
+                      <span class="summary">1개의 퀘스트</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-22"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-22" aria-label="12월 22일"
+                        >22</time
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-23"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-23" aria-label="12월 23일"
+                        >23</time
+                      >
+                      <span class="summary">3개의 퀘스트</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-24"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-24" aria-label="12월 24일"
+                        >24</time
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-25"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-25" aria-label="12월 25일"
+                        >25</time
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-26"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-26" aria-label="12월 26일"
+                        >26</time
+                      >
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-27"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-27" aria-label="12월 27일"
+                        >27</time
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-28"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-28" aria-label="12월 28일"
+                        >28</time
+                      >
+                      <span class="summary">2개의 퀘스트</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-29"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-29" aria-label="12월 29일"
+                        >29</time
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-30"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-30" aria-label="12월 30일"
+                        >30</time
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day"
+                      data-date="2026-12-31"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2026-12-31" aria-label="12월 31일"
+                        >31</time
+                      >
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day outside"
+                      data-date="2027-01-01"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2027-01-01" aria-label="1월 1일">1</time>
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="day outside"
+                      data-date="2027-01-02"
+                      aria-pressed="false"
+                    >
+                      <time datetime="2027-01-02" aria-label="1월 2일">2</time>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="legend" aria-label="퀘스트 상태">
+            <li>진행 예정</li>
+            <li>진행 중</li>
+            <li><i class="tick"></i>전체 완료</li>
+          </ul>
+        </section>
+        <section class="day-panel panel" aria-labelledby="selected-date">
+          <h2 id="selected-date">
+            <time datetime="2026-12-02">12월 2일 수요일</time>
+          </h2>
+          <p id="quest-summary">오늘 · 전체 5개 / 완료 3개</p>
+          <div class="progress-row">
+            <progress
+              id="quest-progress"
+              value="3"
+              max="5"
+              aria-label="선택한 날짜의 퀘스트 완료율"
+            >
+              60%
+            </progress>
+            <strong id="quest-percent">60%</strong>
+          </div>
+          <ul
+            class="quest-list"
+            id="day-quests"
+            aria-label="선택한 날짜의 퀘스트"
+          >
+            <li data-quest-id="quest-1" data-status="planned">
+              <button type="button" class="quest" data-action="quest-details">
+                <span class="status"
+                  ><span class="sr-only">진행 예정</span></span
+                >
+                <span class="quest-copy"
+                  ><strong>JavaScript 배열 메서드 정리</strong
+                  ><small>공부 · S등급 높음</small></span
+                >
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li data-quest-id="quest-2" data-status="active">
+              <button type="button" class="quest" data-action="quest-details">
+                <span class="status"><span class="sr-only">진행 중</span></span>
+                <span class="quest-copy"
+                  ><strong>JavaScript 배열 메서드 정리</strong
+                  ><small>공부 · S등급 높음</small></span
+                >
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li data-quest-id="quest-3" data-status="complete">
+              <button type="button" class="quest" data-action="quest-details">
+                <span class="status"><span class="sr-only">완료</span></span>
+                <span class="quest-copy"
+                  ><strong>알고리즘 문제 2개 풀기</strong
+                  ><small
+                    >공부 · 매일 반복 <b aria-hidden="true">⇄</b></small
+                  ></span
+                >
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li data-quest-id="quest-4" data-status="complete">
+              <button type="button" class="quest" data-action="quest-details">
+                <span class="status"><span class="sr-only">완료</span></span>
+                <span class="quest-copy"
+                  ><strong>알고리즘 문제 2개 풀기</strong
+                  ><small
+                    >공부 · 매일 반복 <b aria-hidden="true">⇄</b></small
+                  ></span
+                >
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li data-quest-id="quest-5" data-status="complete">
+              <button type="button" class="quest" data-action="quest-details">
+                <span class="status"><span class="sr-only">완료</span></span>
+                <span class="quest-copy"
+                  ><strong>알고리즘 문제 2개 풀기</strong
+                  ><small
+                    >공부 · 매일 반복 <b aria-hidden="true">⇄</b></small
+                  ></span
+                >
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+          <button type="button" class="add" data-action="add-quest">
+            ＋ 이 날짜에 퀘스트 추가
+          </button>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
