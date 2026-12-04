@@ -11,3 +11,369 @@
   --color-muted: #a1a1b5;
   --color-border: #3d3956;
 }
+
+/* 퀘스트 등록 모달 */
+#quest-create-dialog {
+  margin: auto;
+  width: 580px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+}
+
+#quest-create-dialog > form {
+  display: flex;
+  flex-direction: column;
+}
+
+.quest-modal-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 25px;
+}
+
+.quest-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.quest-modal-header button svg {
+  color: var(--color-muted);
+}
+
+.quest-modal-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quest-modal-header > div h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.quest-modal-header > div p {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.quest-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+fieldset.quest-field > legend {
+  margin-bottom: 8px;
+}
+
+.quest-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.quest-field > :first-child {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#quest-title {
+  width: 100%;
+  height: 48px;
+  padding: 14px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+#quest-title::placeholder,
+#quest-description::placeholder,
+#new-category::placeholder {
+  color: var(--color-text);
+  opacity: 1;
+}
+#quest-title:focus::placeholder,
+#quest-description:focus::placeholder,
+#new-category:focus::placeholder {
+  opacity: 0.5;
+}
+
+#quest-title:focus,
+#quest-description:focus,
+#new-category:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.quest-field-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+#quest-description {
+  width: 100%;
+  height: 118px;
+  padding: 14px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-size: 13px;
+  resize: none;
+}
+
+.quest-category-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quest-category-list > label,
+.quest-category-list > div {
+  padding: 7px 12px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--color-muted);
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+}
+
+.quest-category-list > label:has(input:checked),
+.quest-category-list > div:has(input:checked),
+.quest-priority-list > label:has(input:checked) {
+  border-color: var(--color-primary);
+  background-color: var(--color-card);
+  color: var(--color-primary);
+}
+
+.quest-category-list > div svg {
+  color: var(--color-muted);
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.quest-category-list input,
+.quest-priority-list input {
+  position: absolute;
+  opacity: 0;
+}
+
+.quest-category-add {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#new-category {
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.quest-category-add button {
+  padding: 12px 40px;
+  background-color: var(--color-card);
+  color: var(--color-text);
+  border-radius: 10px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#quest-category-help {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.quest-priority-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  place-items: center;
+  width: 100%;
+}
+
+.quest-priority-list label {
+  background-color: var(--color-background);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  padding: 12px 0;
+  font-size: 12px;
+  width: 100%;
+  text-align: center;
+}
+
+.quest-priority-list label:has(> input[value="high"]) {
+  color: var(--color-danger);
+}
+
+.quest-priority-list label:has(> input[value="normal"]) {
+  color: var(--color-warning);
+}
+
+.quest-priority-list label:has(> input[value="low"]) {
+  color: var(--color-info);
+}
+
+#quest-status,
+#quest-date {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+#quest-status:focus-visible,
+#quest-date:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+#quest-repeat-help {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.quest-checkbox input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.quest-checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  width: fit-content;
+}
+.quest-checkbox-track {
+  width: 42px;
+  height: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-muted);
+}
+.quest-checkbox-track::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 4px;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+#repeat:checked ~ label .quest-checkbox-track {
+  background: var(--color-background);
+}
+#repeat:checked ~ label .quest-checkbox-track::before {
+  transform: translateX(18px);
+  background: var(--color-primary);
+}
+#repeat:focus-visible ~ label {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.quest-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+  padding: 20px 30px;
+  border-top: 1px solid var(--color-border);
+}
+
+.quest-modal-actions button:first-child {
+  background-color: var(--color-card);
+  color: var(--color-text);
+  text-align: center;
+  padding: 10px 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.quest-modal-actions button:last-child {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  text-align: center;
+  padding: 10px 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.quest-status-picker {
+  position: relative;
+}
+
+#quest-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+}
+
+#quest-status > svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+
+.quest-status-picker[open] > #quest-status > svg {
+  transform: rotate(180deg);
+}
+
+.quest-status-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-background);
+}
+
+.quest-status-options > button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 13px;
+  text-align: left;
+}
+
+.quest-status-options > button:hover,
+.quest-status-options > button:focus-visible {
+  background-color: var(--color-card);
+}
+
+#quest-date {
+  color-scheme: dark;
+}
+/* 퀘스트 등록 모달 끝 */
