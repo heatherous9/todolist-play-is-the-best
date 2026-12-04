@@ -324,7 +324,6 @@ fieldset.quest-field > legend {
   font-weight: 700;
 }
 
-/* 진행 상태 버튼과 오른쪽 화살표 */
 .quest-status-picker {
   position: relative;
 }
@@ -347,7 +346,6 @@ fieldset.quest-field > legend {
   transform: rotate(180deg);
 }
 
-/* 펼쳐지는 메뉴 */
 .quest-status-options {
   position: absolute;
   top: calc(100% + 4px);
@@ -378,3 +376,4 @@ fieldset.quest-field > legend {
 #quest-date {
   color-scheme: dark;
 }
+/* 퀘스트 등록 모달 끝 */
