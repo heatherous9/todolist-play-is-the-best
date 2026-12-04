@@ -1,0 +1,79 @@
+.progress-info {
+  overflow: hidden;
+  width: 100%;
+  height: 12px;
+  background-color: #fce7f3;
+  border-radius: 6px;
+}
+
+.progress-bar {
+  width: 65%;
+  height: 100%;
+  background-color: #ec4899;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+.adventure {
+  font-size: 11px;
+  font-family: Press Start 2P;
+  color: #a78bfa;
+}
+.my-adventure {
+  font-size: 32px;
+  color: #f5f3ff;
+  font-family: Noto Sans KR;
+}
+.reward {
+  font-size: 14px;
+  font-family: noto sans kr;
+  color: #a1a1b5;
+}
+.mypage-more {
+  display: flex;
+  gap: 24px;
+}
+.profile-img {
+  width: 145px;
+  height: 129px;
+}
+.mypage-name-png {
+  border: 1px solid #3b3754;
+  background: #3d3956;
+  border-radius: 14px;
+  width: 320px;
+  height: 720px;
+  padding: 24px 16px 14px;
+}
+.name-one {
+  font-size: 12px;
+  font-family: Noto Sans KR;
+  color: #a78bfa;
+  display: flex;
+  justify-content: center;
+  border: 1px solid #a7aabd;
+  border-radius: 6px;
+  width: 112px;
+  background: #2c2944;
+}
+.name-two {
+  font-size: 25px;
+  font-family: Noto Sans KR;
+  color: #f5f3ff;
+  font-weight: 700;
+}
+.name-three {
+  font-size: 14px;
+  font-family: Noto Sans KR;
+  color: #a1a1b5;
+}
+.achievement-section {
+  font-size: 13px;
+  color: #a1a1b5;
+  font-family: Noto Sans KR;
+}
+.achievement-percent {
+  font-size: 23px;
+  font-family: Noto Sans KR;
+  font-weight: 700;
+  color: #a78bfa;
+}
