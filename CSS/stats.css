@@ -140,7 +140,7 @@
   justify-content: center;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: conic-gradient(var(--color-primary) var(--percent), #3b3754 0);
+  background: conic-gradient(var(--color-success) var(--percent), #3b3754 0);
 }
 
 .stats-achievement-rate div {
@@ -200,7 +200,7 @@
 .progress-bar {
   width: 50%;
   height: 100%;
-  background-color: var(--color-primary);
+  background-color: var(--color-success);
   border-radius: inherit;
   transition: width 0.3s ease;
 }
@@ -270,9 +270,13 @@
 .status-progress-bar {
   width: 20%;
   height: 100%;
-  background-color: var(--color-muted);
+  background-color: var(--color-info);
   border-radius: inherit;
   transition: width 0.3s ease;
+}
+
+.scheduled-text {
+  color: var(--color-info);
 }
 
 .in-progress {
@@ -375,4 +379,58 @@
 .stats-message a:hover {
   color: var(--color-text);
   background-color: var(--color-primary);
+}
+
+/* 반응형 */
+/* tablet */
+@media (min-width: 769px) and (max-width: 1140px) {
+  .stats-detail-panel:first-child {
+    display: none;
+  }
+}
+/* mobile */
+@media (max-width: 768px) {
+  .main-title h2 {
+    font-size: 24px;
+  }
+
+  .main-title span:first-child {
+    font-size: 10px;
+  }
+
+  .stats-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .stats-list > div {
+    padding: 20px 16px;
+  }
+
+  .stats-list dt {
+    font-size: 11px;
+  }
+
+  .stats-list dd {
+    font-size: 22px;
+  }
+
+  .stats-message,
+  .stats-detail-panel:first-child,
+  .main-title span:last-child {
+    display: none;
+  }
+
+  .stats-detail-panel {
+    padding: 14px 16px;
+    gap: 20px;
+  }
+
+  .quest-status {
+    gap: 25px;
+  }
+
+  .main-container {
+    gap: 20px;
+  }
 }
