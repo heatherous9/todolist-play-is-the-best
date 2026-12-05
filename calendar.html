@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>퀘스트 캘린더 | PLAY QUEST</title>
+    <link rel="stylesheet" href="CSS/reset.css" />
+    <link rel="stylesheet" href="CSS/common.css" />
     <link rel="stylesheet" href="CSS/calendar.css" />
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/common.css" />
   </head>
-  <body style="margin: 0">
+  <body>
     <main class="calendar-page">
       <div class="intro">
         <p>QUEST CALENDAR</p>
@@ -28,14 +28,26 @@
                 data-action="prev-month"
                 aria-label="이전 달"
               >
-                <span class="chevron prev"></span>
+                <img
+                  class="chevron prev"
+                  src="assets/arrow.svg"
+                  width="16"
+                  height="16"
+                  alt=""
+                />
               </button>
               <button
                 type="button"
                 data-action="next-month"
                 aria-label="다음 달"
               >
-                <span class="chevron"></span>
+                <img
+                  class="chevron"
+                  src="assets/arrow.svg"
+                  width="16"
+                  height="16"
+                  alt=""
+                />
               </button>
             </div>
           </div>
@@ -87,7 +99,13 @@
                     >
                       <time datetime="2026-12-01" aria-label="12월 1일">1</time>
                       <span class="summary done"
-                        ><i class="tick"></i>전체 완료</span
+                        ><img
+                          class="tick"
+                          src="assets/done_check.svg"
+                          width="16"
+                          height="16"
+                          alt=""
+                        />전체 완료</span
                       >
                     </button>
                   </td>
@@ -122,7 +140,13 @@
                     >
                       <time datetime="2026-12-04" aria-label="12월 4일">4</time>
                       <span class="summary done"
-                        ><i class="tick"></i>전체 완료</span
+                        ><img
+                          class="tick"
+                          src="assets/done_check.svg"
+                          width="16"
+                          height="16"
+                          alt=""
+                        />전체 완료</span
                       >
                     </button>
                   </td>
@@ -305,13 +329,15 @@
                       <time datetime="2026-12-18" aria-label="12월 18일"
                         >18</time
                       >
-                      <span class="deadline"
-                        ><svg viewBox="0 0 14 14" aria-hidden="true">
-                          <path
-                            d="M2 2v10h1.3V7c3-1 5 2 8.5.3V2.6C8 4 6 .8 3.3 2Z"
-                          /></svg
-                        >마감</span
-                      >
+                      <span class="deadline">
+                        <img
+                          src="assets/deadline-flag.svg"
+                          width="10"
+                          height="10"
+                          alt=""
+                        />
+                        마감
+                      </span>
                       <span class="summary">1개의 퀘스트</span>
                       <span class="project end"
                         ><span class="sr-only">포트폴리오</span></span
@@ -506,9 +532,22 @@
             </table>
           </div>
           <ul class="legend" aria-label="퀘스트 상태">
-            <li>진행 예정</li>
-            <li>진행 중</li>
-            <li><i class="tick"></i>전체 완료</li>
+            <li>
+              <img src="assets/todo_dot.svg" width="7" height="7" alt="" />진행
+              예정
+            </li>
+            <li>
+              <img src="assets/doing_dot.svg" width="7" height="7" alt="" />진행
+              중
+            </li>
+            <li>
+              <img
+                src="assets/done_check.svg"
+                width="16"
+                height="16"
+                alt=""
+              />전체 완료
+            </li>
           </ul>
         </section>
         <section class="day-panel panel" aria-labelledby="selected-date">
@@ -534,65 +573,182 @@
           >
             <li data-quest-id="quest-1" data-status="planned">
               <button type="button" class="quest" data-action="quest-details">
-                <span class="status"
-                  ><span class="sr-only">진행 예정</span></span
-                >
-                <span class="quest-copy"
-                  ><strong>JavaScript 배열 메서드 정리</strong
-                  ><small>공부 · S등급 높음</small></span
-                >
-                <span class="chevron" aria-hidden="true"></span>
+                <img
+                  class="status"
+                  src="assets/todo_circle.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+                <span class="sr-only">진행 예정</span>
+                <span class="quest-copy">
+                  <strong>JavaScript 배열 메서드 정리</strong>
+                  <small>공부 · S등급 높음</small>
+                </span>
+                <img
+                  class="chevron"
+                  src="assets/arrow.svg"
+                  width="16"
+                  height="16"
+                  alt=""
+                />
               </button>
             </li>
             <li data-quest-id="quest-2" data-status="active">
               <button type="button" class="quest" data-action="quest-details">
-                <span class="status"><span class="sr-only">진행 중</span></span>
-                <span class="quest-copy"
-                  ><strong>JavaScript 배열 메서드 정리</strong
-                  ><small>공부 · S등급 높음</small></span
-                >
-                <span class="chevron" aria-hidden="true"></span>
+                <img
+                  class="status"
+                  src="assets/doing_circle.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+                <span class="sr-only">진행 중</span>
+                <span class="quest-copy">
+                  <strong>JavaScript 배열 메서드 정리</strong>
+                  <small>공부 · S등급 높음</small>
+                </span>
+                <img
+                  class="chevron"
+                  src="assets/arrow.svg"
+                  width="16"
+                  height="16"
+                  alt=""
+                />
               </button>
             </li>
             <li data-quest-id="quest-3" data-status="complete">
               <button type="button" class="quest" data-action="quest-details">
-                <span class="status"><span class="sr-only">완료</span></span>
-                <span class="quest-copy"
-                  ><strong>알고리즘 문제 2개 풀기</strong
-                  ><small
-                    >공부 · 매일 반복 <b aria-hidden="true">⇄</b></small
-                  ></span
-                >
-                <span class="chevron" aria-hidden="true"></span>
+                <img
+                  class="status"
+                  src="assets/done_circle.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+                <span class="sr-only">완료</span>
+                <span class="quest-copy">
+                  <strong>알고리즘 문제 2개 풀기</strong>
+                  <small class="quest-meta">
+                    공부<span class="meta-dot" aria-hidden="true"></span>매일
+                    반복
+                    <img
+                      src="assets/repeat.svg"
+                      width="15"
+                      height="15"
+                      alt=""
+                    />
+                  </small>
+                </span>
+                <img
+                  class="chevron"
+                  src="assets/arrow.svg"
+                  width="16"
+                  height="16"
+                  alt=""
+                />
               </button>
             </li>
             <li data-quest-id="quest-4" data-status="complete">
               <button type="button" class="quest" data-action="quest-details">
-                <span class="status"><span class="sr-only">완료</span></span>
-                <span class="quest-copy"
-                  ><strong>알고리즘 문제 2개 풀기</strong
-                  ><small
-                    >공부 · 매일 반복 <b aria-hidden="true">⇄</b></small
-                  ></span
-                >
-                <span class="chevron" aria-hidden="true"></span>
+                <img
+                  class="status"
+                  src="assets/done_circle.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+                <span class="sr-only">완료</span>
+                <span class="quest-copy">
+                  <strong>알고리즘 문제 2개 풀기</strong>
+                  <small class="quest-meta">
+                    공부<span class="meta-dot" aria-hidden="true"></span>매일
+                    반복
+                    <img
+                      src="assets/repeat.svg"
+                      width="15"
+                      height="15"
+                      alt=""
+                    />
+                  </small>
+                </span>
+                <img
+                  class="chevron"
+                  src="assets/arrow.svg"
+                  width="16"
+                  height="16"
+                  alt=""
+                />
               </button>
             </li>
             <li data-quest-id="quest-5" data-status="complete">
               <button type="button" class="quest" data-action="quest-details">
-                <span class="status"><span class="sr-only">완료</span></span>
-                <span class="quest-copy"
-                  ><strong>알고리즘 문제 2개 풀기</strong
-                  ><small
-                    >공부 · 매일 반복 <b aria-hidden="true">⇄</b></small
-                  ></span
-                >
-                <span class="chevron" aria-hidden="true"></span>
+                <img
+                  class="status"
+                  src="assets/done_circle.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+                <span class="sr-only">완료</span>
+                <span class="quest-copy">
+                  <strong>알고리즘 문제 2개 풀기</strong>
+                  <small class="quest-meta">
+                    공부<span class="meta-dot" aria-hidden="true"></span>매일
+                    반복
+                    <img
+                      src="assets/repeat.svg"
+                      width="15"
+                      height="15"
+                      alt=""
+                    />
+                  </small>
+                </span>
+                <img
+                  class="chevron"
+                  src="assets/arrow.svg"
+                  width="16"
+                  height="16"
+                  alt=""
+                />
+              </button>
+            </li>
+            <li data-quest-id="quest-6" data-status="complete">
+              <button type="button" class="quest" data-action="quest-details">
+                <img
+                  class="status"
+                  src="assets/done_circle.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+                <span class="sr-only">완료</span>
+                <span class="quest-copy">
+                  <strong>알고리즘 문제 2개 풀기</strong>
+                  <small class="quest-meta">
+                    공부<span class="meta-dot" aria-hidden="true"></span>매일
+                    반복
+                    <img
+                      src="assets/repeat.svg"
+                      width="15"
+                      height="15"
+                      alt=""
+                    />
+                  </small>
+                </span>
+                <img
+                  class="chevron"
+                  src="assets/arrow.svg"
+                  width="16"
+                  height="16"
+                  alt=""
+                />
               </button>
             </li>
           </ul>
           <button type="button" class="add" data-action="add-quest">
-            ＋ 이 날짜에 퀘스트 추가
+            <img src="assets/Icon/Frame.svg" width="15" height="15" alt="" />
+            이 날짜에 퀘스트 추가
           </button>
         </section>
       </div>
