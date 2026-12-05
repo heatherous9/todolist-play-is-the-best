@@ -7,12 +7,24 @@
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/common.css" />
     <link rel="stylesheet" href="./css/index.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <!-- 헤더 -->
-    <header>
-      <div class="logo">
-        <a href="#">
+    <header class="header-outline">
+      <div class="logo-name">
+        <a href="#" class="logo-link">
           <svg
             width="26"
             height="26"
@@ -28,11 +40,11 @@
               stroke="#A78BFA"
             />
           </svg>
-          <h1>PLAY QUEST</h1>
+          <h1 class="play-quest">PLAY QUEST</h1>
         </a>
       </div>
-      <nav>
-        <a href="#">
+      <nav class="menu-bar">
+        <a href="#" class="menu">
           <svg
             width="16"
             height="15"
@@ -50,7 +62,7 @@
           </svg>
           <span>홈</span>
         </a>
-        <a href="#">
+        <a href="#" class="menu">
           <svg
             width="13"
             height="17"
@@ -68,7 +80,7 @@
           </svg>
           <span>캘린더</span>
         </a>
-        <a href="#">
+        <a href="#" class="menu">
           <svg
             width="14"
             height="14"
@@ -86,7 +98,7 @@
           </svg>
           <span>통계</span>
         </a>
-        <a href="#">
+        <a href="#" class="menu">
           <svg
             width="14"
             height="16"
@@ -105,8 +117,8 @@
           <span>마이 페이지</span>
         </a>
       </nav>
-      <div>
-        <a href="#">
+      <div class="right-buttons">
+        <a href="#" class="button">
           <svg
             width="15"
             height="15"
@@ -134,29 +146,32 @@
         <a href="#" class="logout">로그아웃</a>
       </div>
     </header>
-
-    <main>
+<!--헤더 끝-->
+    <main class="main">
       <!-- 인트로 -->
-      <div>
-        <p class="">PLAY QUEST / QUEST BOARD</p>
-        <h2 class="">오늘의 모험을 시작해 볼까요?</h2>
-        <p class="">작은 퀘스트 하나가, 더 가벼운 내일을 만듭니다.</p>
+      <div class="intro">
+        <p class="intro-category">PLAY QUEST / QUEST BOARD</p>
+        <h2 class="intro-title">오늘의 모험을 시작해 볼까요?</h2>
+        <p class="intro-description">작은 퀘스트 하나가, 더 가벼운 내일을 만듭니다.</p>
       </div>
       <!-- 히어로 -->
-      <section>
-        <div>
-          <img class="hero" src="./assets/Icon/character.svg" alt="hero" />
+      <section class="hero-section">
+        <div class="hero-images">
+          <img 
+            class="hero-character" 
+            src="./assets/Icon/character.svg" 
+            alt="캐릭터" />
           <img
             class="treasure-chest"
             src="./assets/Icon/box.svg"
             alt="treasure chest"
           />
         </div>
-        <div>
-          <p>YOUR DAILY ADVENTURE</p>
-          <h2>오늘의 퀘스트를 클리어하고 <br />자유시간을 해금하세요!</h2>
+        <div class="hero-content">
+          <p class="hero-category">YOUR DAILY ADVENTURE</p>
+          <h2 class="hero-title">오늘의 퀘스트를 클리어하고 <br />자유시간을 해금하세요!</h2>
         </div>
-        <div>
+        <div class="hero-edit">
           <a href="#">
             <span>목표 수정</span>
             <svg
@@ -176,10 +191,10 @@
             </svg>
           </a>
         </div>
-        <div>
+        <div class="hero-progress">
           <progress value="0" max="100" aria-label="진행 예정 비율"></progress>
-          <span>0%</span>
-          <p class="caption">절반 이상의 퀘스트를 클리어했어요!</p>
+          <span class="progress-percent">0%</span>
+          <p class="progress-caption">절반 이상의 퀘스트를 클리어했어요!</p>
         </div>
       </section>
 
