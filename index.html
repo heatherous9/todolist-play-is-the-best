@@ -274,12 +274,13 @@
     <footer>
       <p>오늘도, 나의 속도로 모험하세요.</p>
       <p>노는 게 제1조아 · PLAY QUEST</p>
+      <button type="button" data-open-quest-detail>상세 보기</button>
     </footer>
-    <!-- 모달 -->
+    <!-- 퀘스트 등록 모달 -->
     <dialog id="quest-create-dialog" aria-labelledby="quest-create-title">
       <form>
-        <div class="quest-modal-container">
-          <div class="quest-modal-header">
+        <div class="modal-container">
+          <div class="modal-header">
             <div>
               <h2 id="quest-create-title">새로운 퀘스트 등록</h2>
               <p>작은 미션부터, 새로운 모험을 시작해 보세요.</p>
@@ -338,19 +339,15 @@
                   checked
                 />공부</label
               >
-
               <label
                 ><input type="radio" name="category" value="업무" />업무</label
               >
-
               <label
                 ><input type="radio" name="category" value="일상" />일상</label
               >
-
               <label
                 ><input type="radio" name="category" value="건강" />건강</label
               >
-
               <!-- 추가되는 카테고리 샘플 -->
               <div>
                 <label
@@ -476,12 +473,82 @@
             <p id="quest-repeat-help">매일 새로운 퀘스트로 자동 등록됩니다.</p>
           </div>
         </div>
-        <div class="quest-modal-actions">
+        <div class="modal-actions">
           <button type="button" data-close-quest>취소</button>
           <button type="submit">등록하기</button>
         </div>
       </form>
     </dialog>
+    <!-- 퀘스트 상세 보기 모달 -->
+    <dialog id="quest-detail-dialog" aria-labelledby="quest-detail-title">
+      <div>
+        <div class="modal-container">
+          <div class="modal-header">
+            <h2 id="quest-detail-title">퀘스트 상세 보기</h2>
+            <button type="button" aria-label="등록창 닫기" data-close-quest>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-x preview-icon"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="quest-detail-body">
+            <div class="quest-detail-body">
+              <div class="quest-detail-tags">
+                <span>A등급 · 보통</span>
+                <span>업무</span>
+                <span>진행 중</span>
+              </div>
+              <h3 class="quest-detail-name">퀘스트 제목 들어갈 자리</h3>
+              <div class="quest-detail-description">
+                <p>퀘스트에 대한 상세 메모 들어갈 자리</p>
+              </div>
+              <dl class="quest-detail-info">
+                <dt>수행 날짜</dt>
+                <dd>2026.12.02</dd>
+                <dt>프로젝트 시작일 / 마감일</dt>
+                <dd>장기 프로젝트가 아닙니다</dd>
+                <dt>매일 반복</dt>
+                <dd>아니요</dd>
+                <dt>오늘의 퀘스트</dt>
+                <dd>자동 포함 · 수행일이 오늘</dd>
+                <dt>완료일시</dt>
+                <dd>미완료</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions quest-detail-actions">
+          <div class="quest-detail-action-row">
+            <select class="quest-detail-status" aria-label="퀘스트 진행 상태">
+              <option value="pending">진행 예정</option>
+              <option value="in-progress" selected>진행 중</option>
+              <option value="completed">완료</option>
+            </select>
+            <button type="button">클리어하기</button>
+          </div>
+          <div class="quest-detail-action-row">
+            <button type="button">수정하기</button>
+            <button type="button">삭제하기</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <!-- 보상 설정 모달 -->
+    <dialog></dialog>
+    <!-- 퀘스트 포기 -->
+    <dialog></dialog>
     <!-- 퀘스트 등록 수정 삭제 토스트 -->
     <div id="quest-toast" role="status"></div>
   </body>
