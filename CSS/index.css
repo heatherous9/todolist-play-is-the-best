@@ -3,7 +3,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 20px;
 }
 .main-quest-title {
   font-size: 24px;
@@ -27,22 +26,44 @@
   justify-content: space-between;
   width: 100%;
   height: 46px;
-  padding: 0;
-  margin-bottom: 24px;
+}
+.main-search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.main-search-wrap::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  width: 16px;
+  height: 16px;
+  background-image: url("../assets/magnifier.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 .main-quest-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  width: auto;
-  height: auto;
   padding: 11px 87px;
   background: var(--color-primary);
   color: var(--color-background);
   border-radius: 10px;
   font-weight: bold;
 }
+.main-quest-button::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-image: url("../assets/plus.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  vertical-align: middle;
+}
+
 .main-toolbar-search,
 .main-toolbar-select {
   height: 46px;
@@ -53,8 +74,9 @@
 .main-toolbar-search {
   flex: none;
   width: 490px;
-  padding: 12px 14px;
+  padding: 12px 14px 12px 40px;
 }
+
 .main-toolbar-select {
   width: 150px;
   padding: 10px 12px;
@@ -71,14 +93,13 @@
 /* 칸반보드 */
 .main-kanbanboard {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 440px));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-content: space-between;
 }
 .column {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0;
   width: 100%;
   height: 560px;
   padding: 10px 8px;
@@ -87,7 +108,8 @@
   border-radius: 12px;
 }
 .main-column-head {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
   align-items: center;
   gap: 8px;
   width: 100%;
@@ -100,6 +122,7 @@
   align-items: center;
   gap: 6px;
   font-size: 15px;
+  white-space: nowrap;
 }
 .main-column-count {
   padding: 10px 4px;
@@ -110,7 +133,7 @@
 }
 .main-column-add {
   position: relative;
-  margin-left: auto;
+  margin-left: end;
   width: 12px;
   height: 12px;
   font-size: 0;
@@ -136,11 +159,11 @@
   height: 12px;
 }
 .main-card-list {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   width: 100%;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
   gap: 12px;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -279,7 +302,7 @@
   background-image: url("../assets/status-dot.svg");
 }
 .main-column-doing .main-column-title::before {
-  background-image: url("../assets/status-dot.svg");
+  background-image: url("../assets/status-dot-purple.svg");
 }
 .main-column-done .main-column-title::before {
   background-image: url("../assets/status-dot-green.svg");
