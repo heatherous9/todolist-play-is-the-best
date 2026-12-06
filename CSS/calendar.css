@@ -1,7 +1,5 @@
 /* 1440px 시안에서 본문 좌우 여백은 24px이다. */
 .calendar-page {
-  box-sizing: border-box;
-  padding: 32px max(24px, calc((100% - 1392px) / 2)) 64px;
   background: var(--color-background);
   color: var(--color-text);
 }
@@ -37,16 +35,16 @@
   white-space: nowrap;
 }
 .calendar-page .intro {
-  margin-bottom: 32px;
+  align-self: flex-start;
 }
 body > .calendar-page:only-child {
   min-height: 100vh;
 }
 .calendar-page .intro p:first-child {
   color: var(--color-primary);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 11px;
   letter-spacing: 1px;
+  font-family: "Press Start 2P", sans-serif;
 }
 .calendar-page h1 {
   margin: 8px 0 6px;
