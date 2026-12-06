@@ -29,15 +29,47 @@
     background-color: #211F35
 }
 /* 로고 */
+.header-background {
+  background-color: #211f35;
+}
+.container {
+  width: 100%;
+  margin: auto;
+  max-width: 1440px;
+}
+
+.main-container {
+  padding: 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  margin: 0 auto;
+}
+
+.header-outline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 98px;
+  padding: 0 36px;
+}
+.logo-name {
+  display: flex;
+  align-items: center;
+}
 .logo-link {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
 }
 .logo-name {
     font-size: 17px;
     font-family: "Press Start 2P", sans-serif;
+.play-quest {
+  font-size: 17px;
+  font-family: "Press Start 2P", sans-serif;
 }
 /* 메뉴바 */
 .menu-bar {
@@ -68,6 +100,23 @@
     font-size: 12px;
     color: #A1A1B5;
     white-space: nowrap;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  min-height: 44px;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  gap: 8px;
+  text-decoration: none;
 }
 /*퀘스트등록 로그아웃 버튼 */
 .right-buttons {
@@ -136,6 +185,46 @@
   gap: 8px;
   display: flex;
   flex-direction: column;  
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 20px;
+  text-decoration: none;
+}
+.logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 16px;
+  text-decoration: none;
+}
+/* =========================
+   인트로 영역*/
+
+.main-intro {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro-category {
+  color: #a78bfa;
+  font-size: 11px;
+  font-family: "Press Start 2P", sans-serif;
+}
+
+.intro-title {
+  color: #f8f7ff;
+  font-size: 32px;
 }
 
 .intro-text1 {
@@ -155,6 +244,8 @@
   font-size: 14px;
 }
 /* 히어로 */
+/* =========================
+   히어로 영역*/
 
 /* 히어로 전체 영역 */
 .hero-section {
@@ -171,6 +262,21 @@
 }
 
 /* 왼쪽 이미지 영역 */
+
+  margin: 0 36px;
+  padding: 40px;
+
+  min-height: 240px;
+  width: 100%;
+
+  background-color: #211f35;
+  border: 1px solid #3b3853;
+  border-radius: 16px;
+}
+
+/* =========================
+   이미지 영역*/
+
 .hero-images {
   display: flex;
   align-items: center;
@@ -202,6 +308,10 @@
 
 /* 카테고리와 제목 */
 .hero-top-left {
+/* =========================
+   문구 영역*/
+
+.hero-content {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -221,6 +331,14 @@
 }
 .hero-text5 {
   color: var(--color-primary);
+
+/* =========================
+   목표 수정 버튼 */
+
+.hero-edit {
+  position: absolute;
+  top: 20px;
+  right: 20px;
 }
 
 /* 목표 수정 버튼*/
@@ -246,6 +364,12 @@
 
 /* 진행바 */
 .progress-bar {
+/* =========================
+   진행바 영역 */
+
+.hero-progress {
+  grid-column: 2;
+
   display: grid;
   grid-template-columns: 1fr auto;
   row-gap: 10px;
@@ -321,6 +445,9 @@
 
 /* 퀘스트 등록 모달 */
 #quest-create-dialog {
+/* 모달 레이아웃 */
+#quest-create-dialog,
+#quest-detail-dialog {
   margin: auto;
   width: 580px;
   background-color: var(--color-surface);
@@ -329,41 +456,42 @@
   border-radius: 20px;
 }
 
-#quest-create-dialog > form {
-  display: flex;
-  flex-direction: column;
-}
-
-.quest-modal-container {
+.modal-container {
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 25px;
 }
 
-.quest-modal-header {
+.modal-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   width: 100%;
 }
 
-.quest-modal-header button svg {
+/* 퀘스트 등록 모달 */
+#quest-create-dialog > form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header button svg {
   color: var(--color-muted);
 }
 
-.quest-modal-header > div {
+.modal-header > div {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.quest-modal-header > div h2 {
+.modal-header h2 {
   font-size: 24px;
   font-weight: 700;
 }
 
-.quest-modal-header > div p {
+.modal-header > div p {
   font-size: 13px;
   color: var(--color-muted);
 }
@@ -603,7 +731,7 @@ fieldset.quest-field > legend {
   outline-offset: 4px;
 }
 
-.quest-modal-actions {
+.modal-actions {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 12px;
@@ -611,7 +739,7 @@ fieldset.quest-field > legend {
   border-top: 1px solid var(--color-border);
 }
 
-.quest-modal-actions button:first-child {
+.modal-actions button:first-child {
   background-color: var(--color-card);
   color: var(--color-text);
   text-align: center;
@@ -621,7 +749,7 @@ fieldset.quest-field > legend {
   font-weight: 700;
 }
 
-.quest-modal-actions button:last-child {
+.modal-actions button:last-child {
   background-color: var(--color-primary);
   color: var(--color-background);
   text-align: center;
@@ -684,3 +812,5 @@ fieldset.quest-field > legend {
   color-scheme: dark;
 }
 /* 퀘스트 등록 모달 끝 */
+
+/* 퀘스트 수정 모달 */

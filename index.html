@@ -7,18 +7,6 @@
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/common.css" />
     <link rel="stylesheet" href="./css/index.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
-      rel="stylesheet"
-    />
     <script src="./js/index.js" defer></script>
   </head>
   <body>
@@ -203,61 +191,250 @@
           </div>
         </div>  
       </section>
-
-      <!-- 나의 퀘스트 -->
-
-      <section class="main-quest">
-        <div class="main-quest-head">
-          <h2 class="main-quest-title">나의 퀘스트</h2>
-          <span class="main-quest-count" id="mainTotalCount"></span>
+    <header class="header-background">
+      <div class="container header-outline">
+        <div class="logo-name">
+          <a href="./index.html" class="logo-link">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 26 26"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M4.33333 14.0833L11.9167 21.6667M2.16667 23.8333L6.5 19.5M5.41667 20.5833L20.5833 5.41667L21.6667 2.16667L18.4167 3.25L3.25 18.4167L5.41667 20.5833Z"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#A78BFA"
+              />
+            </svg>
+            <h1 class="play-quest">PLAY QUEST</h1>
+          </a>
         </div>
-        <p class="main-quest-description">
-          퀘스트를 작성하고 리워드에 가까워지세요!
-        </p>
-
-        <!-- 툴바 -->
-        <div class="main-toolbar">
-          <button type="button" class="btn main-quest-button" data-open-quest>
-            퀘스트 등록
+        <nav class="menu-bar">
+          <a href="./index.html" class="menu">
+            <svg
+              width="16"
+              height="15"
+              viewBox="0 0 16 15"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0.899902 6.9L7.6499 0.900002L14.3999 6.9V13.65H9.8999V9.15H5.3999V13.65H0.899902V6.9Z"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#A1A1B5"
+              />
+            </svg>
+            <span>홈</span>
+          </a>
+          <a href="./calendar.html" class="menu">
+            <svg
+              width="13"
+              height="17"
+              viewBox="0 0 13 17"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M3.15002 0.900002V5.4M9.15002 0.900002V5.4M0.900024 6.9H11.4M0.900024 3.15H11.4V15.15H0.900024V3.15Z"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#A1A1B5"
+              />
+            </svg>
+            <span>캘린더</span>
+          </a>
+          <a href="./stats.html" class="menu">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0.900024 12.9V5.4H3.90002V12.9M5.40002 12.9V0.900002H8.40002V12.9M9.90002 12.9V7.65H12.9V12.9"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#A1A1B5"
+              />
+            </svg>
+            <span>통계</span>
+          </a>
+          <a href="./mypage.html" class="menu">
+            <svg
+              width="14"
+              height="16"
+              viewBox="0 0 14 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0.900024 14.4V12.15C0.900024 10.9565 1.53217 9.81193 2.65738 8.96802C3.7826 8.12411 5.30873 7.65 6.90002 7.65C8.49132 7.65 10.0174 8.12411 11.1427 8.96802C12.2679 9.81193 12.9 10.9565 12.9 12.15V14.4M9.90002 3.9C9.90002 4.69565 9.58395 5.45871 9.02134 6.02132C8.45874 6.58393 7.69567 6.9 6.90002 6.9C6.10437 6.9 5.34131 6.58393 4.7787 6.02132C4.21609 5.45871 3.90002 4.69565 3.90002 3.9C3.90002 3.10435 4.21609 2.34129 4.7787 1.77868C5.34131 1.21607 6.10437 0.900002 6.90002 0.900002C7.69567 0.900002 8.45874 1.21607 9.02134 1.77868C9.58395 2.34129 9.90002 3.10435 9.90002 3.9Z"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#A1A1B5"
+              />
+            </svg>
+            <span>마이 페이지</span>
+          </a>
+        </nav>
+        <div class="right-buttons">
+          <button type="button" class="button">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 15 15"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M3.125 7.5H11.875"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#141322"
+              />
+              <path
+                d="M7.5 3.125V11.875"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#141322"
+              />
+            </svg>
+            <span data-open-quest>퀘스트 등록</span>
           </button>
-          <input
-            type="text"
-            class="main-toolbar-search"
-            placeholder="제목·상세 내용 검색"
-          />
-          <select class="main-toolbar-select">
-            <option>우선순위</option>
-          </select>
-          <select class="main-toolbar-select">
-            <option>등록일</option>
-          </select>
-          <select class="main-toolbar-select">
-            <option>카테고리</option>
-          </select>
-          <button type="button" class="btn main-button-reset">초기화</button>
+          <a href="#" class="logout">로그아웃</a>
         </div>
+      </div>
+    </header>
+    <!--헤더 끝-->
+    <main>
+      <div class="container main-container">
+        <!-- 인트로 -->
+        <div class="main-intro">
+          <p class="intro-category">PLAY QUEST / QUEST BOARD</p>
+          <h2 class="intro-title">오늘의 모험을 시작해 볼까요?</h2>
+          <p class="intro-description">
+            작은 퀘스트 하나가, 더 가벼운 내일을 만듭니다.
+          </p>
+        </div>
+        <!-- 히어로 -->
+        <section class="hero-section">
+          <div class="hero-images">
+            <img
+              class="hero-character"
+              src="./assets/Icon/character.svg"
+              alt="캐릭터"
+            />
+            <img
+              class="treasure-chest"
+              src="./assets/Icon/box.svg"
+              alt="treasure chest"
+            />
+          </div>
+          <div class="hero-content">
+            <p class="hero-category">YOUR DAILY ADVENTURE</p>
+            <h2 class="hero-title">
+              오늘의 퀘스트를 클리어하고 <br />자유시간을 해금하세요!
+            </h2>
+          </div>
+          <div class="hero-edit">
+            <a href="#">
+              <span>목표 수정</span>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 15 15"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12.9837 4.00774C13.3142 3.67738 13.4998 3.22928 13.4999 2.76202C13.4999 2.29476 13.3144 1.84662 12.984 1.51618C12.6537 1.18573 12.2056 1.00006 11.7383 1C11.271 0.999941 10.8229 1.1855 10.4925 1.51586L2.15121 9.85899C2.0061 10.0037 1.89878 10.1818 1.83871 10.3777L1.01308 13.0977C0.996931 13.1518 0.995711 13.2092 1.00955 13.2639C1.0234 13.3186 1.05178 13.3685 1.09171 13.4084C1.13163 13.4482 1.1816 13.4765 1.23631 13.4903C1.29102 13.504 1.34843 13.5027 1.40246 13.4865L4.12308 12.6615C4.31882 12.602 4.49694 12.4953 4.64183 12.3509L12.9837 4.00774Z"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#A78BFA"
+                />
+              </svg>
+            </a>
+          </div>
+          <div class="hero-progress">
+            <progress
+              value="0"
+              max="100"
+              aria-label="진행 예정 비율"
+            ></progress>
+            <span class="progress-percent">0%</span>
+            <p class="progress-caption">절반 이상의 퀘스트를 클리어했어요!</p>
+          </div>
+        </section>
 
-        <!-- 칸반보드 -->
-        <div class="main-kanbanboard">
-          <!-- 진행 예정 -->
-          <article class="column main-column-todo">
-            <header class="main-column-head">
-              <h3 class="main-column-title">진행 예정</h3>
-              <span class="main-column-count" id="mainCountTodo"></span>
-              <button type="button" class="main-column-add">+</button>
-            </header>
-            <ul class="main-card-list" id="mainListTodo"></ul>
-          </article>
+        <!-- 나의 퀘스트 -->
 
-          <!-- 진행 중 -->
-          <article class="column main-column-doing">
-            <header class="main-column-head">
-              <h3 class="main-column-title">진행 중</h3>
-              <span class="main-column-count" id="mainCountDoing"></span>
-              <button type="button" class="main-column-add">+</button>
-            </header>
-            <ul class="main-card-list" id="mainListDoing"></ul>
-          </article>
+        <section class="main-quest">
+          <div class="main-quest-head">
+            <h2 class="main-quest-title">나의 퀘스트</h2>
+            <span class="main-quest-count" id="mainTotalCount"></span>
+          </div>
+          <p class="main-quest-description">
+            퀘스트를 작성하고 리워드에 가까워지세요!
+          </p>
+
+          <!-- 툴바 -->
+          <div class="main-toolbar">
+            <button type="button" class="btn main-quest-button" data-open-quest>
+              퀘스트 등록
+            </button>
+            <div class="main-search-wrap">
+              <input
+                type="text"
+                class="main-toolbar-search"
+                placeholder="제목·상세 내용 검색"
+              />
+            </div>
+            <select class="main-toolbar-select">
+              <option>우선순위</option>
+            </select>
+            <select class="main-toolbar-select">
+              <option>등록일</option>
+            </select>
+            <select class="main-toolbar-select">
+              <option>카테고리</option>
+            </select>
+            <button type="button" class="btn main-button-reset">초기화</button>
+          </div>
+
+          <!-- 칸반보드 -->
+          <div class="main-kanbanboard">
+            <!-- 진행 예정 -->
+            <article class="column main-column-todo">
+              <header class="main-column-head">
+                <h3 class="main-column-title">진행 예정</h3>
+                <span class="main-column-count" id="mainCountTodo"></span>
+                <button type="button" class="main-column-add">+</button>
+              </header>
+              <ul class="main-card-list" id="mainListTodo"></ul>
+            </article>
+
+            <!-- 진행 중 -->
+            <article class="column main-column-doing">
+              <header class="main-column-head">
+                <h3 class="main-column-title">진행 중</h3>
+                <span class="main-column-count" id="mainCountDoing"></span>
+                <button type="button" class="main-column-add">+</button>
+              </header>
+              <ul class="main-card-list" id="mainListDoing"></ul>
+            </article>
 
           <!-- 진행 완료 -->
           <article class="column main-column-done">
@@ -274,10 +451,31 @@
     </main>
 
     <!-- 모달 -->
+            <!-- 진행 완료 -->
+            <article class="column main-column-done">
+              <header class="main-column-head">
+                <h3 class="main-column-title">진행 완료</h3>
+                <span class="main-column-count" id="mainCountDone"></span>
+                <button type="button" class="main-column-add">+</button>
+              </header>
+              <ul class="main-card-list" id="mainListDone"></ul>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+      <p>오늘도, 나의 속도로 모험하세요.</p>
+      <p>노는 게 제1조아 · PLAY QUEST</p>
+      <button type="button" data-open-quest-detail>상세 보기</button>
+    </footer>
+    <!-- 퀘스트 등록 모달 -->
     <dialog id="quest-create-dialog" aria-labelledby="quest-create-title">
       <form>
-        <div class="quest-modal-container">
-          <div class="quest-modal-header">
+        <div class="modal-container">
+          <div class="modal-header">
             <div>
               <h2 id="quest-create-title">새로운 퀘스트 등록</h2>
               <p>작은 미션부터, 새로운 모험을 시작해 보세요.</p>
@@ -336,19 +534,15 @@
                   checked
                 />공부</label
               >
-
               <label
                 ><input type="radio" name="category" value="업무" />업무</label
               >
-
               <label
                 ><input type="radio" name="category" value="일상" />일상</label
               >
-
               <label
                 ><input type="radio" name="category" value="건강" />건강</label
               >
-
               <!-- 추가되는 카테고리 샘플 -->
               <div>
                 <label
@@ -474,12 +668,82 @@
             <p id="quest-repeat-help">매일 새로운 퀘스트로 자동 등록됩니다.</p>
           </div>
         </div>
-        <div class="quest-modal-actions">
+        <div class="modal-actions">
           <button type="button" data-close-quest>취소</button>
           <button type="submit">등록하기</button>
         </div>
       </form>
     </dialog>
+    <!-- 퀘스트 상세 보기 모달 -->
+    <dialog id="quest-detail-dialog" aria-labelledby="quest-detail-title">
+      <div>
+        <div class="modal-container">
+          <div class="modal-header">
+            <h2 id="quest-detail-title">퀘스트 상세 보기</h2>
+            <button type="button" aria-label="등록창 닫기" data-close-quest>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-x preview-icon"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="quest-detail-body">
+            <div class="quest-detail-body">
+              <div class="quest-detail-tags">
+                <span>A등급 · 보통</span>
+                <span>업무</span>
+                <span>진행 중</span>
+              </div>
+              <h3 class="quest-detail-name">퀘스트 제목 들어갈 자리</h3>
+              <div class="quest-detail-description">
+                <p>퀘스트에 대한 상세 메모 들어갈 자리</p>
+              </div>
+              <dl class="quest-detail-info">
+                <dt>수행 날짜</dt>
+                <dd>2026.12.02</dd>
+                <dt>프로젝트 시작일 / 마감일</dt>
+                <dd>장기 프로젝트가 아닙니다</dd>
+                <dt>매일 반복</dt>
+                <dd>아니요</dd>
+                <dt>오늘의 퀘스트</dt>
+                <dd>자동 포함 · 수행일이 오늘</dd>
+                <dt>완료일시</dt>
+                <dd>미완료</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions quest-detail-actions">
+          <div class="quest-detail-action-row">
+            <select class="quest-detail-status" aria-label="퀘스트 진행 상태">
+              <option value="pending">진행 예정</option>
+              <option value="in-progress" selected>진행 중</option>
+              <option value="completed">완료</option>
+            </select>
+            <button type="button">클리어하기</button>
+          </div>
+          <div class="quest-detail-action-row">
+            <button type="button">수정하기</button>
+            <button type="button">삭제하기</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <!-- 보상 설정 모달 -->
+    <dialog></dialog>
+    <!-- 퀘스트 포기 -->
+    <dialog></dialog>
     <!-- 퀘스트 등록 수정 삭제 토스트 -->
     <div id="quest-toast" role="status"></div>
      <!-- 푸터 -->
