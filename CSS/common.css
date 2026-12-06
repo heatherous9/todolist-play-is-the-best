@@ -36,7 +36,7 @@
   align-items: center;
   justify-content: space-between;
   height: 98px;
-  padding: 0 28px;
+  padding: 0 36px;
 }
 .logo-name {
   display: flex;
@@ -243,8 +243,10 @@
   font-size: 14px;
   margin: 12px 0 0;
 }
-/* 퀘스트 등록 모달 */
-#quest-create-dialog {
+
+/* 모달 레이아웃 */
+#quest-create-dialog,
+#quest-detail-dialog {
   margin: auto;
   width: 580px;
   background-color: var(--color-surface);
@@ -253,41 +255,42 @@
   border-radius: 20px;
 }
 
-#quest-create-dialog > form {
-  display: flex;
-  flex-direction: column;
-}
-
-.quest-modal-container {
+.modal-container {
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 25px;
 }
 
-.quest-modal-header {
+.modal-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   width: 100%;
 }
 
-.quest-modal-header button svg {
+/* 퀘스트 등록 모달 */
+#quest-create-dialog > form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header button svg {
   color: var(--color-muted);
 }
 
-.quest-modal-header > div {
+.modal-header > div {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.quest-modal-header > div h2 {
+.modal-header h2 {
   font-size: 24px;
   font-weight: 700;
 }
 
-.quest-modal-header > div p {
+.modal-header > div p {
   font-size: 13px;
   color: var(--color-muted);
 }
@@ -527,7 +530,7 @@ fieldset.quest-field > legend {
   outline-offset: 4px;
 }
 
-.quest-modal-actions {
+.modal-actions {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 12px;
@@ -535,7 +538,7 @@ fieldset.quest-field > legend {
   border-top: 1px solid var(--color-border);
 }
 
-.quest-modal-actions button:first-child {
+.modal-actions button:first-child {
   background-color: var(--color-card);
   color: var(--color-text);
   text-align: center;
@@ -545,7 +548,7 @@ fieldset.quest-field > legend {
   font-weight: 700;
 }
 
-.quest-modal-actions button:last-child {
+.modal-actions button:last-child {
   background-color: var(--color-primary);
   color: var(--color-background);
   text-align: center;
@@ -608,3 +611,5 @@ fieldset.quest-field > legend {
   color-scheme: dark;
 }
 /* 퀘스트 등록 모달 끝 */
+
+/* 퀘스트 수정 모달 */
