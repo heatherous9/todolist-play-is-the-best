@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/common.css" />
     <link rel="stylesheet" href="./css/index.css" />
+    <script src="./js/modal.js" defer></script>
     <script src="./js/index.js" defer></script>
   </head>
   <body>
@@ -165,12 +166,13 @@
           <div class="hero-content">
             <p class="hero-category">YOUR DAILY ADVENTURE</p>
             <h2 class="hero-title">
-              오늘의 퀘스트를 클리어하고 <br />자유시간을 해금하세요!
+              오늘의 퀘스트를 클리어하고 <br /><strong>자유시간</strong>을
+              해금하세요!
             </h2>
           </div>
           <div class="hero-edit">
-            <a href="#">
-              <span>목표 수정</span>
+            <button type="button" data-open-quest-reward>
+              <span>해금 보상 수정</span>
               <svg
                 width="15"
                 height="15"
@@ -186,7 +188,7 @@
                   stroke="#A78BFA"
                 />
               </svg>
-            </a>
+            </button>
           </div>
           <div class="hero-progress">
             <progress
@@ -393,7 +395,7 @@
             </div>
             <p id="quest-category-help">
               이름 최대 10자 · 최대 12개 (현재
-              <span id="quest-category-count">2</span>/12) · 기본 카테고리는
+              <span id="quest-category-count">5</span> / 12) · 기본 카테고리는
               삭제할 수 없어요.
             </p>
           </fieldset>
@@ -429,7 +431,6 @@
             </div> -->
             <div class="quest-field">
               <span id="quest-status-label">진행 상태</span>
-
               <details class="quest-status-picker">
                 <summary
                   id="quest-status"
@@ -475,7 +476,7 @@
         </div>
         <div class="modal-actions">
           <button type="button" data-close-quest>취소</button>
-          <button type="submit">등록하기</button>
+          <button type="submit" class="modal-button-right">등록하기</button>
         </div>
       </form>
     </dialog>
@@ -485,7 +486,7 @@
         <div class="modal-container">
           <div class="modal-header">
             <h2 id="quest-detail-title">퀘스트 상세 보기</h2>
-            <button type="button" aria-label="등록창 닫기" data-close-quest>
+            <button type="button" aria-label="상세 보기 닫기" data-close-quest>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -503,52 +504,209 @@
               </svg>
             </button>
           </div>
+
           <div class="quest-detail-body">
-            <div class="quest-detail-body">
-              <div class="quest-detail-tags">
-                <span>A등급 · 보통</span>
-                <span>업무</span>
-                <span>진행 중</span>
-              </div>
-              <h3 class="quest-detail-name">퀘스트 제목 들어갈 자리</h3>
-              <div class="quest-detail-description">
-                <p>퀘스트에 대한 상세 메모 들어갈 자리</p>
-              </div>
-              <dl class="quest-detail-info">
-                <dt>수행 날짜</dt>
-                <dd>2026.12.02</dd>
-                <dt>프로젝트 시작일 / 마감일</dt>
-                <dd>장기 프로젝트가 아닙니다</dd>
-                <dt>매일 반복</dt>
-                <dd>아니요</dd>
-                <dt>오늘의 퀘스트</dt>
-                <dd>자동 포함 · 수행일이 오늘</dd>
-                <dt>완료일시</dt>
-                <dd>미완료</dd>
-              </dl>
+            <div class="quest-detail-tags">
+              <span class="quest-detail-priority">A등급 · 보통</span>
+              <span class="quest-detail-category">업무</span>
+              <span class="quest-detail-status-tag">진행 중</span>
             </div>
+            <h3 class="quest-detail-name">퀘스트 제목 들어갈 자리</h3>
+            <p class="quest-detail-description">
+              퀘스트에 대한 상세 메모 들어갈 자리 퀘스트에 대한 상세 메모 들어갈
+              자리 퀘스트에 대한 상세 메모 들어갈 자리 퀘스트에 대한 상세 메모
+              들어갈 자리 퀘스트에 대한 상세 메모 들어갈 자리
+            </p>
+            <dl class="quest-detail-info">
+              <dt>수행 날짜</dt>
+              <dd>2026.12.02</dd>
+              <dt>프로젝트 시작일 / 마감일</dt>
+              <dd>장기 프로젝트가 아닙니다</dd>
+              <dt>매일 반복</dt>
+              <dd>아니요</dd>
+              <dt>오늘의 퀘스트</dt>
+              <dd>자동 포함 · 수행일이 오늘</dd>
+              <dt>완료일시</dt>
+              <dd>미완료</dd>
+            </dl>
           </div>
         </div>
         <div class="modal-actions quest-detail-actions">
-          <div class="quest-detail-action-row">
-            <select class="quest-detail-status" aria-label="퀘스트 진행 상태">
-              <option value="pending">진행 예정</option>
-              <option value="in-progress" selected>진행 중</option>
-              <option value="completed">완료</option>
-            </select>
-            <button type="button">클리어하기</button>
+          <div id="quest-detail-action-row" class="quest-detail-action-row">
+            <details class="quest-status-picker">
+              <summary
+                id="detail-quest-status"
+                aria-labelledby="detail-quest-status-text"
+              >
+                <span id="detail-quest-status-text">진행 중</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-chevron-down preview-icon"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div id="quest-status-options" class="quest-status-options">
+                <button type="button" data-status="todo">진행 예정</button>
+                <button type="button" data-status="doing">진행 중</button>
+                <button type="button" data-status="done">완료</button>
+              </div>
+              <input type="hidden" name="status" value="doing" />
+            </details>
+            <button type="button" class="modal-button-right">클리어하기</button>
           </div>
-          <div class="quest-detail-action-row">
+          <div id="quest-detail-action-row">
             <button type="button">수정하기</button>
-            <button type="button">삭제하기</button>
+            <button type="button" data-open-quest-delete>삭제하기</button>
           </div>
         </div>
       </div>
     </dialog>
     <!-- 보상 설정 모달 -->
-    <dialog></dialog>
+    <dialog id="quest-reward-dialog" aria-labelledby="quest-reward-title">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h2 id="quest-reward-title">오늘의 보상을 설정하세요!</h2>
+          <button type="button" aria-label="등록창 닫기" data-close-quest>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-x preview-icon"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <form id="quest-reward-form" class="quest-field">
+          <label for="quest-reward-name">해금하고 싶은 보상</label>
+          <input
+            id="quest-reward-name"
+            name="reward"
+            type="text"
+            value="자유시간"
+            aria-describedby="quest-reward-examples quest-reward-help"
+            required
+          />
+          <p id="quest-reward-examples">게임, 넷플릭스, 치킨, 낮잠 등</p>
+          <p id="quest-reward-help">
+            보상을 변경해도 퀘스트와 달성률은 유지됩니다.
+          </p>
+        </form>
+      </div>
+      <div class="modal-actions">
+        <button type="button" data-close-quest>취소</button>
+        <button type="submit" class="modal-button-right">저장하기</button>
+      </div>
+    </dialog>
     <!-- 퀘스트 포기 -->
-    <dialog></dialog>
+    <dialog id="quest-delete-dialog" aria-labelledby="quest-delete-title">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h2 id="quest-delete-title">퀘스트 포기</h2>
+          <button type="button" aria-label="등록창 닫기" data-close-quest>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-x preview-icon"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-header">
+          <h2 id="quest-abandon-title-check">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-triangle-exclamation-point preview-icon"
+            >
+              <path
+                d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+              />
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+            </svg>
+            <span>
+              정말 이 퀘스트를<br />
+              포기하시겠습니까?
+            </span>
+          </h2>
+        </div>
+        <div class="quest-abandon-body">
+          <p>"<span>퀘스트 제목 들어갈 자리</span>"</p>
+          <p class="quest-abandon-warning">삭제한 퀘스트는 복구할 수 없어요.</p>
+          <div class="quest-abandon-repeat-note">
+            <p>
+              반복 퀘스트의 경우 이번 퀘스트만 삭제되며, 다음 퀘스트는 예정대로
+              생성됩니다.
+            </p>
+            <p>
+              앞으로의 반복을 중단하려면
+              <button
+                type="button"
+                class="quest-abandon-manage"
+                data-open-quest-repeat
+              >
+                <span>반복 퀘스트 관리</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-up-right preview-icon"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </button>
+              에서 반복을 종료해 주세요.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" data-close-quest>취소</button>
+        <button type="button" class="modal-button-right abandon">
+          삭제하기
+        </button>
+      </div>
+    </dialog>
     <!-- 퀘스트 등록 수정 삭제 토스트 -->
     <div id="quest-toast" role="status"></div>
   </body>
