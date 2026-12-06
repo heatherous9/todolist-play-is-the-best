@@ -13,229 +13,312 @@
 }
 
 /*공통 헤더 */
-.header-outline {
+.header-container {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
+
     max-width: 1440px;
+    width: 100%;
     height: 98px;
+
     padding: 0 28px;
     margin: 0 auto;
     box-sizing: border-box;
+    border: 1px solid var(--color-border);
     background-color: #211F35
 }
-.logo-name {
-    display: flex;
-    align-items: center;
-}
+/* 로고 */
 .logo-link {
     display: flex;
     align-items: center;
     gap: 6px;
     text-decoration: none;
 }
-.play-quest {
+.logo-name {
     font-size: 17px;
     font-family: "Press Start 2P", sans-serif;
 }
+/* 메뉴바 */
 .menu-bar {
     display: flex;
     align-items: center;
-    width: 100%;
     max-width: 400px;
-    min-height: 44px;
+    width: 100%;
+    height: 44px;
     padding: 4px;
     box-sizing: border-box;
+    background-color: #141322;
+    border-radius: 12px;
 }
 .menu {
     display: flex;
     align-items: center;
     justify-content: center;
     flex: 1;
-    min-width: 0;
-    min-height: 36px;
-    gap: 8px;
+
+    width: 98px;
+    height: 36px;
+    gap: 6px;
+    
     text-decoration: none;
+    border-radius: 8px;
 }
+.menu-text {
+    font-size: 12px;
+    color: #A1A1B5;
+    white-space: nowrap;
+}
+/*퀘스트등록 로그아웃 버튼 */
 .right-buttons {
     display: flex;
     align-items: center;
+    max-width: 225px;
+    width: 100%;
+    height: 52px;
+    padding: 4px;
     gap: 12px;
 }
-.button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-
-    padding: 12px 20px;
-    text-decoration: none;
-}
-.logout {
+.quest-button {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    padding: 12px 16px;
+    gap: 2.5px;
+   
+    width: 100%;
+    max-width: 134px;
+    height: 40px;
+    text-decoration: none;
+    background-color: #a78bfa;
+    border-radius: 10px;
+}
+.quest-text {
+    font-weight: bold;
+    font-size: 13px;
+    color: #141322;
+}
+.logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 79px;
+    height: 44px;
+
+    font-size: 13px;
+    color: #a78bfa;
+    background-color: #2c2944;
+    
+    border-radius: 10px;
     text-decoration: none;
 }
-/* =========================
-   인트로 영역
-.main {
- width: 1440px;
- height: 1152px;
-}
-.intro {
-  margin: 24px 36px 30px;
+
+/* 메인 전체 영역 */
+.home-main {
+  max-width: 1440px;
+  width: 100%;
+  min-height: 1152px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  gap: 25px;
+  
 }
 
-.intro-category {
-  color: #a78bfa;
-  font-size: 16px;
+/* 인트로 영역 */
+.intro-container {
+  width: 100%;
+  max-width: 1392px;
+  height: 102px;
+  margin: 24px 0 30px;
+  gap: 8px;
+  display: flex;
+  flex-direction: column;  
+}
+
+.intro-text1 {
+  font-size: 11px;
+  font-family: "Press Start 2P", sans-serif;
+  color: var(--color-primary);
+}
+
+.intro-text2 {
+  color: var(--color-text);
+  font-size: 32px;
   font-weight: bold;
-  margin-bottom: 14px;
 }
 
-.intro-title {
-  color: #f8f7ff;
-  font-size: 36px;
-  margin-bottom: 12px;
+.intro-text3 {
+  color: var(--color-muted);
+  font-size: 14px;
 }
+/* 히어로 */
 
-.intro-description {
-  color: #a1a1aa;
-  font-size: 16px;
-  margin: 0;
-}
-
-
-/* =========================
-   히어로 영역
-
+/* 히어로 전체 영역 */
 .hero-section {
-  position: relative;
-
-  display: grid;
-  grid-template-columns: 36% minmax(0, 1fr);
-  grid-template-rows: auto auto;
-
+  display: flex;
   align-items: center;
-
-  margin: 0 36px;
-  padding: 40px;
-
-  min-height: 240px;
-
-  background-color: #211f35;
-  border: 1px solid #3b3853;
-  border-radius: 16px;
+  width: 100%;
+  max-width: 1392px;
+  height: 211px;
+  padding: 18px 11px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
 
-
-/* =========================
-   이미지 영역
-
+/* 왼쪽 이미지 영역 */
 .hero-images {
   display: flex;
   align-items: center;
-  justify-content: space-around;
-  gap: 30px;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 418px;
+  height: 173px;
+  gap: 79px;
 }
 
-.hero-character {
-  width: 110px;
-  height: 140px;
-  object-fit: contain;
-}
-
-.treasure-chest {
-  width: 150px;
-  height: 140px;
-  object-fit: contain;
-}
-
-
-/* =========================
-   문구 영역
-
-.hero-content {
+/* 오른쪽 전체 영역 */
+.hero-right {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  justify-content: space-between;
+  padding: 0 20px 0 0;
+  box-sizing: border-box;
 }
 
-.hero-category {
-  color: #a78bfa;
-  font-size: 16px;
+/* 오른쪽 상단 영역 */
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* 카테고리와 제목 */
+.hero-top-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-text3 {
+  color: var(--color-primary);
+  font-size: 10px;
+  font-family: "Press Start 2P", sans-serif;
+}
+
+.hero-text4 {
+  color: var(--color-text);
+  font-size: 30px;
   font-weight: bold;
-  margin: 0;
-}
-
-.hero-title {
-  color: #f8f7ff;
-  font-size: 34px;
   line-height: 1.5;
-  margin: 0;
+}
+.hero-text5 {
+  color: var(--color-primary);
 }
 
-
-/* =========================
-   목표 수정 버튼
-
-.hero-edit {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-}
-
-.hero-edit a {
+/* 목표 수정 버튼*/
+.hero-top-right-button {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 6px;
 
-  padding: 10px;
+  padding: 8px 12px;
+
+  background-color: var(--color-card);
   border-radius: 8px;
 
-  color: #a78bfa;
-  background-color: #302d47;
   text-decoration: none;
-  font-size: 14px;
 }
 
+.edit-goal-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
 
-/* =========================
-   진행바 영역
-
-.hero-progress {
-  grid-column: 2;
-
+/* 진행바 */
+.progress-bar {
   display: grid;
   grid-template-columns: 1fr auto;
+  row-gap: 10px;
   align-items: center;
-  column-gap: 15px;
-
-  margin-top: 24px;
 }
 
-.hero-progress progress {
+.progress-bar progress {
+  grid-column: 1 / -1;
+
   width: 100%;
   height: 8px;
-  accent-color: #a78bfa;
+
+  appearance: none;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar progress::-webkit-progress-bar {
+  background-color: var(--color-border);
+  border-radius: 10px;
+}
+
+.progress-bar progress::-webkit-progress-value {
+  background-color: var(--color-primary);
+  border-radius: 10px;
+}
+
+.progress-bar progress::-moz-progress-bar {
+  background-color: var(--color-primary);
+  border-radius: 10px;
 }
 
 .progress-percent {
-  color: #a78bfa;
-  font-size: 14px;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  font-size: 12px;
 }
 
 .progress-caption {
   grid-column: 1 / -1;
-
-  color: #a1a1aa;
-  font-size: 14px;
-  margin: 12px 0 0;
+  margin: 0;
+  font-size: 12px;
+  color: #A1A1B5;
 }
+/* 히어로 끝 */
+/* 공동 푸터 */
+.footer-container {
+   display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: 1440px;
+    width: 100%;
+    height: 98px;
+
+    padding: 0 28px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.footer-text1 {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.footer-text2 {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+
+
 /* 퀘스트 등록 모달 */
 #quest-create-dialog {
   margin: auto;
