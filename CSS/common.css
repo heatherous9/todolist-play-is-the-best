@@ -337,6 +337,24 @@
 }
 -------------------------------------------------------------------------------
 
+/* 푸터 */
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 20px 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+footer p {
+  margin: 0;
+  min-width: 0;
+  padding: 45px 51px;
+}
 /* 모달 레이아웃 */
 #quest-create-dialog,
 #quest-detail-dialog,
