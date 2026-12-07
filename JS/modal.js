@@ -27,7 +27,7 @@ modalOpen.forEach(([selector, modal]) => {
   });
 });
 
-// 퀘스트 등록 모달에서 처음엔 반복 해제상태로 두기
+// 퀘스트 등록 모달에서 처음엔 반복해제상태로 두기
 document.querySelectorAll("[data-open-quest]").forEach((button) => {
   button.addEventListener("click", () => {
     dialog.querySelector("#repeat").checked = false;
