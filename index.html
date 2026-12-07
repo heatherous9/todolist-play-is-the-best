@@ -207,7 +207,8 @@
           <p class="main-quest-description">
             퀘스트를 작성하고 리워드에 가까워지세요!
           </p>
-          <!-- 툴바 -->
+
+          <!-- pc 툴바 -->
           <div class="main-toolbar">
             <button type="button" class="btn main-quest-button" data-open-quest>
               퀘스트 등록
@@ -219,10 +220,13 @@
                 placeholder="제목·상세 내용 검색"
               />
             </div>
-            <select class="main-toolbar-select">
+            <select id="mainPriorityFilter" class="main-toolbar-select">
               <option>우선순위</option>
+              <option>S등급· 높음</option>
+              <option>A등급· 보통</option>
+              <option>B등급· 낮음</option>
             </select>
-            <select class="main-toolbar-select">
+            <select id="" class="main-toolbar-select">
               <option>등록일</option>
             </select>
             <select class="main-toolbar-select">
@@ -239,7 +243,16 @@
                 <span class="main-column-count" id="mainCountTodo"></span>
                 <button type="button" class="main-column-add">+</button>
               </header>
-              <ul class="main-card-list" id="mainListTodo"></ul>
+              <ul class="main-card-list" id="mainListTodo">
+                <li class="">
+                  <div>
+                    <div>
+                      <span></span>
+                      <span></span>
+                    </div>
+                  </div>
+                </li>
+              </ul>
             </article>
 
             <!-- 진행 중 -->

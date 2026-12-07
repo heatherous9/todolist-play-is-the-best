@@ -1,4 +1,11 @@
 /* 나의퀘스트 */
+.main-quest {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .main-quest-head {
   display: flex;
   align-items: center;
@@ -8,6 +15,7 @@
   font-size: 24px;
 }
 .main-quest-count {
+  order: -1;
   padding: 4px 10px;
   background: var(--color-card);
   border-radius: 6px;
@@ -92,15 +100,16 @@
 
 /* 칸반보드 */
 .main-kanbanboard {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  display: flex;
+  margin-top: 25px;
   justify-content: space-between;
 }
 .column {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
+  width: 440px;
   height: 560px;
   padding: 10px 8px;
   background: var(--color-surface);
@@ -108,8 +117,7 @@
   border-radius: 12px;
 }
 .main-column-head {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
+  display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
@@ -133,7 +141,7 @@
 }
 .main-column-add {
   position: relative;
-  margin-left: end;
+  margin-left: auto;
   width: 12px;
   height: 12px;
   font-size: 0;
@@ -271,15 +279,15 @@
 }
 .badge--s {
   color: var(--color-danger);
-  background: 453044;
+  background: #453044;
 }
 .badge--a {
   color: var(--color-warning);
-  background: 443A36;
+  background: #443a36;
 }
 .badge--b {
   color: var(--color-info);
-  background: 293853;
+  background: #293853;
 }
 .card-clear {
   margin-left: auto;
@@ -307,8 +315,8 @@
 .main-column-done .main-column-title::before {
   background-image: url("../assets/status-dot-green.svg");
 }
-.margin-column-doing .main-column-title::before {
-  color: var(-color-primary);
+.main-column-doing .main-column-title::before {
+  color: var(--color-primary);
 }
 .main-column-done .main-column-title::before {
   color: var(--color-success);
