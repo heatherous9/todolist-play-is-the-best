@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/common.css" />
     <link rel="stylesheet" href="./css/stats.css" />
+    <script src="./js/modal.js" defer></script>
+    <script src="./js/storage.js" defer></script>
+    <script src="./js/stats.js" defer></script>
   </head>
   <body>
     <header class="header-background">
@@ -163,7 +166,7 @@
               </svg>
               전체 퀘스트
             </dt>
-            <dd>10</dd>
+            <dd id="stats-total-count">0</dd>
           </div>
           <div>
             <dt class="stats-list-complete">
@@ -184,7 +187,7 @@
               </svg>
               완료 퀘스트
             </dt>
-            <dd>5</dd>
+            <dd id="stats-completed-count">0</dd>
           </div>
           <div>
             <dt class="stats-list-progress">
@@ -205,7 +208,7 @@
               </svg>
               진행 중 퀘스트
             </dt>
-            <dd>3</dd>
+            <dd id="stats-in-progress-count">0</dd>
           </div>
           <div>
             <dt class="stats-list-achievement">
@@ -226,7 +229,7 @@
               </svg>
               전체 달성률
             </dt>
-            <dd>50%</dd>
+            <dd id="stats-completion-percent">0%</dd>
           </div>
         </dl>
         <div class="stats-detail">
@@ -236,23 +239,28 @@
             </div>
             <div>
               <div class="stats-achievement-rate">
-                <div><strong>50%</strong> <span>전체 달성률</span></div>
+                <div>
+                  <strong id="stats-donut-percent">0%</strong>
+                  <span>전체 달성률</span>
+                </div>
               </div>
               <div class="stats-achievement-progress">
                 <div>
-                  <p>10개의 퀘스트 중</p>
-                  <p><strong>5개를 클리어했어요!</strong></p>
+                  <p id="stats-total-text">0개의 퀘스트 중</p>
+                  <p>
+                    <strong id="stats-cleared-text">0개를 클리어했어요!</strong>
+                  </p>
                 </div>
                 <div class="stats-achievement-progress-bar">
                   <div class="progress-container">
                     <div class="progress-bar"></div>
                   </div>
                   <div class="stats-achievement-count">
-                    <span>완료 5개</span>
-                    <span>남은 퀘스트 5개</span>
+                    <span id="stats-completed-text">완료 0개</span>
+                    <span id="stats-remaining-text">남은 퀘스트 0개</span>
                   </div>
                 </div>
-                <a class="stats-achievement-message" href="./index.html">
+                <a class="stats-achievement-message" href="./calendar.html">
                   <p>남은 퀘스트를 하나씩 이어가 볼까요?</p>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -296,12 +304,12 @@
                     진행 예정</span
                   >
                   <div>
-                    <strong>2개</strong>
-                    <div>(20%)</div>
+                    <strong id="todo-count">0개</strong>
+                    <div id="todo-percent">(0%)</div>
                   </div>
                 </div>
                 <div class="status-progress-container">
-                  <div class="status-progress-bar scheduled"></div>
+                  <div class="status-progress-bar todo"></div>
                 </div>
               </li>
               <li>
@@ -324,8 +332,8 @@
                     진행 중</span
                   >
                   <div>
-                    <strong>3개</strong>
-                    <div>(30%)</div>
+                    <strong id="in-progress-count">0개</strong>
+                    <div id="in-progress-percent">(0%)</div>
                   </div>
                 </div>
                 <div class="status-progress-container">
@@ -352,12 +360,12 @@
                     완료</span
                   >
                   <div>
-                    <strong>5개</strong>
-                    <div>(50%)</div>
+                    <strong id="done-count">0개</strong>
+                    <div id="done-percent">(0%)</div>
                   </div>
                 </div>
                 <div class="status-progress-container">
-                  <div class="status-progress-bar completed"></div>
+                  <div class="status-progress-bar done"></div>
                 </div>
               </li>
             </ul>
@@ -382,7 +390,7 @@
             </svg>
             <div>
               <p><strong>완료율 100%가 되면, 자유시간이 해금됩니다.</strong></p>
-              <p>
+              <p id="stats-message-text">
                 숫자보다 중요한 건 오늘의 작은 실천이에요. 남은 5개의 퀘스트도
                 나의 페이스대로!
               </p>
@@ -409,6 +417,207 @@
         </aside>
       </div>
     </main>
-    <footer></footer>
+    <!-- 푸터 -->
+    <footer class="container footer-container">
+      <p class="footer-text1">오늘도, 나의 속도로 모험하세요.</p>
+      <p class="footer-text2">노는 게 제1조아 · PLAY QUEST</p>
+    </footer>
+    <!-- 퀘스트 등록 모달 -->
+    <dialog id="quest-create-dialog" aria-labelledby="quest-create-title">
+      <form id="quest-create-form">
+        <div class="modal-container">
+          <div class="modal-header">
+            <div>
+              <h2 id="quest-create-title">새로운 퀘스트 등록</h2>
+              <p>작은 미션부터, 새로운 모험을 시작해 보세요.</p>
+            </div>
+            <button type="button" aria-label="등록창 닫기" data-close-quest>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-x preview-icon"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="quest-field">
+            <label for="quest-title">퀘스트 제목 *</label>
+            <input
+              id="quest-title"
+              name="title"
+              type="text"
+              placeholder="새로운 퀘스트 제목을 입력하세요"
+              maxlength="60"
+              required
+            />
+            <div class="quest-field-meta">
+              <p>제목은 최대 60자까지 입력할 수 있어요.</p>
+              <span><span id="quest-title-count">0</span> / 60</span>
+            </div>
+          </div>
+          <div class="quest-field">
+            <label for="quest-description">상세 내용</label>
+            <textarea
+              id="quest-description"
+              name="description"
+              rows="3"
+              placeholder="퀘스트에 대한 메모를 자유롭게 남겨 보세요."
+            ></textarea>
+          </div>
+          <fieldset class="quest-field">
+            <legend>카테고리</legend>
+            <div class="quest-category-list">
+              <!-- 기본 카테고리 4개 -->
+              <label
+                ><input
+                  type="radio"
+                  name="category"
+                  value="공부"
+                  checked
+                />공부</label
+              >
+              <label
+                ><input type="radio" name="category" value="업무" />업무</label
+              >
+              <label
+                ><input type="radio" name="category" value="일상" />일상</label
+              >
+              <label
+                ><input type="radio" name="category" value="건강" />건강</label
+              >
+              <!-- 추가되는 카테고리 샘플 -->
+              <template id="quest-category-template">
+                <div>
+                  <label
+                    ><input type="radio" name="category" /><span
+                      class="quest-category-name"
+                    ></span
+                  ></label>
+                  <button
+                    type="button"
+                    data-remove-category
+                    aria-label="카테고리 삭제"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-x preview-icon"
+                    >
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </template>
+            </div>
+            <div class="quest-category-add">
+              <input
+                id="new-category"
+                type="text"
+                maxlength="10"
+                placeholder="새 카테고리 직접 입력"
+                aria-label="새 카테고리 이름"
+                aria-describedby="quest-category-help"
+              />
+              <button type="button" data-add-category>추가</button>
+            </div>
+            <p id="quest-category-help">
+              이름 최대 10자 · 최대 12개 (현재
+              <span id="quest-category-count">5</span> / 12)<span>
+                · 기본 카테고리는 삭제할 수 없어요.</span
+              >
+            </p>
+          </fieldset>
+          <fieldset class="quest-field">
+            <legend>중요도</legend>
+            <div class="quest-priority-list">
+              <label
+                ><input type="radio" name="priority" value="high" />S등급 ·
+                높음</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="priority"
+                  value="medium"
+                  checked
+                />A등급 · 보통</label
+              >
+              <label
+                ><input type="radio" name="priority" value="low" />B등급 ·
+                낮음</label
+              >
+            </div>
+          </fieldset>
+          <div class="quest-field-row">
+            <div class="quest-field">
+              <span id="quest-status-label">진행 상태</span>
+              <details class="quest-status-picker">
+                <summary
+                  id="quest-status"
+                  aria-labelledby="quest-status-label quest-status-text"
+                >
+                  <span id="quest-status-text">진행 예정</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-chevron-down preview-icon"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <div class="quest-status-options">
+                  <button type="button" data-status="todo">진행 예정</button>
+                  <button type="button" data-status="inProgress">
+                    진행 중
+                  </button>
+                  <button type="button" data-status="done">완료</button>
+                </div>
+                <input type="hidden" name="status" value="todo" />
+              </details>
+            </div>
+            <div class="quest-field">
+              <label for="quest-date">수행 날짜</label>
+              <input id="quest-date" name="date" type="date" />
+            </div>
+          </div>
+          <div class="quest-field quest-checkbox">
+            <input type="checkbox" id="repeat" name="repeat" />
+            <label for="repeat">
+              <span class="quest-checkbox-track" aria-hidden="true"></span>
+              매일 반복하기
+            </label>
+            <p id="quest-repeat-help">매일 새로운 퀘스트로 자동 등록됩니다.</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" data-close-quest>취소</button>
+          <button type="submit" class="modal-button-right">등록하기</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

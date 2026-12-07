@@ -56,7 +56,6 @@
 .menu-bar {
   display: flex;
   align-items: center;
-  gap: 4px;
   max-width: 400px;
   width: 100%;
   height: 44px;
@@ -95,15 +94,6 @@
   color: var(--color-primary);
 }
 
-.menu:hover {
-  border-radius: 8px;
-  background-color: var(--color-card);
-}
-
-.menu:hover .menu-text {
-  color: var(--color-primary);
-}
-
 /*퀘스트등록 로그아웃 버튼 */
 .right-buttons {
   display: flex;
@@ -125,13 +115,9 @@
   max-width: 134px;
   height: 40px;
   text-decoration: none;
-  background-color: var(--color-primary);
+  background-color: #a78bfa;
   border-radius: 10px;
 }
-.quest-button:hover {
-  background-color: #bda6ff;
-}
-
 .quest-text {
   font-weight: bold;
   font-size: 13px;
@@ -152,9 +138,6 @@
 
   border-radius: 10px;
   text-decoration: none;
-}
-.logout-button:hover {
-  background-color: #3b3758;
 }
 /*인트로 영역*/
 
@@ -265,10 +248,6 @@
   text-decoration: none;
 }
 
-.hero-top-right-button:hover {
-  background: #3b3758;
-}
-
 .edit-goal-text {
   font-size: 13px;
   font-weight: 500;
@@ -283,7 +262,6 @@
   align-items: center;
 }
 
-
 .progress-caption {
   grid-column: 1 / -1;
   margin: 0;
@@ -294,14 +272,14 @@
   overflow: hidden;
   width: 100%;
   height: 7px;
-  background-color: #3B3754;
+  background-color: #3b3754;
   border-radius: 6px;
 }
 
 .progress__bar {
   width: 0%;
   height: 100%;
-  background-color: #A78BFA;
+  background-color: #a78bfa;
   border-radius: inherit;
   transition: width 0.3s ease;
 }
@@ -314,47 +292,20 @@
 }
 /* 공동 푸터 */
 .footer-container {
-   display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    max-width: 1440px;
-    width: 100%;
-    height: 98px;
-
-    padding: 0 48px;
-    margin: 0 auto;
-    box-sizing: border-box;
-}
-
-.footer-text1 {
-  font-size: 12px;
-  color: var(--color-muted);
-}
-.footer-text2 {
-  font-size: 11px;
-  color: var(--color-muted);
-}
--------------------------------------------------------------------------------
-
-/* 푸터 */
-
-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
   width: 100%;
-  padding: 20px 0;
-  color: var(--color-muted);
-  font-size: 12px;
+  height: 108px;
+  padding: 0 36px;
 }
 
-footer p {
-  margin: 0;
-  min-width: 0;
-  padding: 45px 51px;
+.footer-text1,
+.footer-text2 {
+  font-size: 12px;
+  color: var(--color-muted);
 }
+
 /* 모달 레이아웃 */
 #quest-create-dialog,
 #quest-detail-dialog,
@@ -451,10 +402,6 @@ fieldset.quest-field > legend {
   font-size: 13px;
 }
 
-#quest-description {
-  color: var(--color-text);
-}
-
 #quest-title::placeholder,
 #quest-description::placeholder,
 #new-category::placeholder {
@@ -490,6 +437,7 @@ fieldset.quest-field > legend {
   border-radius: 10px;
   font-size: 13px;
   resize: none;
+  color: var(--color-text);
 }
 
 .quest-category-list {
@@ -761,6 +709,30 @@ fieldset.quest-field > legend {
   color: var(--color-primary);
 }
 
+#quest-detail-dialog[data-priority="high"] .quest-detail-priority {
+  color: var(--color-danger);
+}
+
+#quest-detail-dialog[data-priority="medium"] .quest-detail-priority {
+  color: var(--color-warning);
+}
+
+#quest-detail-dialog[data-priority="low"] .quest-detail-priority {
+  color: var(--color-info);
+}
+
+#quest-detail-dialog[data-quest-status="todo"] .quest-detail-status-tag {
+  color: var(--color-info);
+}
+
+#quest-detail-dialog[data-quest-status="inProgress"] .quest-detail-status-tag {
+  color: var(--color-primary);
+}
+
+#quest-detail-dialog[data-quest-status="done"] .quest-detail-status-tag {
+  color: var(--color-success);
+}
+
 .quest-detail-body {
   display: flex;
   flex-direction: column;
@@ -967,28 +939,22 @@ fieldset.quest-field > legend {
   color: var(--color-danger);
 }
 
-
-
-
 /* PC에서는 모바일 전용 요소 숨기기 */
 .logout-icon {
   display: none;
 }
 
-
 /* 모바일 */
 @media (max-width: 768px) {
-
- 
   .hero-section {
-  flex-direction: column;
-  width: 100%;
-  height: 304px;
-}
-.main-container {
-  padding-left: 20px;
-  padding-right: 20px;
-}
+    flex-direction: column;
+    width: 100%;
+    height: 304px;
+  }
+  .main-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 
   .logo-link {
     gap: 6px;
@@ -1033,116 +999,110 @@ fieldset.quest-field > legend {
     display: none;
   }
 
- 
- /* 모바일 텍스트 정렬 */
+  /* 모바일 텍스트 정렬 */
 
-
-.meda-title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
+  .meda-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
   /* 캐릭터와 상자는 가로 배치 */
   .hero-images {
-  flex-direction: row;
-  width: 100%;
-  height: auto;
-  gap: 40px;
-  margin-bottom: 24px;
-}
+    flex-direction: row;
+    width: 100%;
+    height: auto;
+    gap: 40px;
+    margin-bottom: 24px;
+  }
 
+  /* 캐릭터 이미지 크기 */
+  .hero-images img:first-child {
+    width: 62px;
+    height: 80px;
+    flex: 0 0 72px;
+    object-fit: contain;
+  }
 
-/* 캐릭터 이미지 크기 */
-.hero-images img:first-child {
-  width: 62px;
-  height: 80px;
-  flex: 0 0 72px;
-  object-fit: contain;
-}
+  /* 상자 */
+  .hero-images img:nth-child(2) {
+    width: 75px;
+    height: 63px;
+    flex: 0 0 90px;
+    object-fit: contain;
+  }
 
-/* 상자 */
-.hero-images img:nth-child(2) {
-  width: 75px;
-  height: 63px;
-  flex: 0 0 90px;
-  object-fit: contain;
-}
+  .hero-right {
+    width: 100%;
+    height: auto;
+  }
 
-.hero-right {
-  width: 100%;
-  height: auto;
-}
-  
+  .edit-goal-text {
+    display: none;
+  }
+  .hero-top-left {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
 
-.edit-goal-text {
-  display: none;
-}
-.hero-top-left {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
+  .hero-category {
+    font-size: 8px;
+    margin: 0;
+  }
 
-.hero-category {
-  font-size: 8px;
-  margin: 0;
-}
+  .hero-title {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .hero-category {
+    font-size: 8px;
+  }
+  .hero-title {
+    font-size: 20px;
+  }
+  .progress-caption {
+    font-size: 10px;
+  }
+  .progress-percent {
+    font-size: 10px;
+  }
+  .hero-top {
+    position: relative;
+    width: 100%;
+  }
 
-.hero-title {
-  font-size: 20px;
-  line-height: 1.5;
-  margin: 0;
-}
-.hero-category  {
-  font-size: 8px;
-}
-.hero-title {
-  font-size: 20px;
-}
-.progress-caption {
-  font-size: 10px;
-}
-.progress-percent {
-  font-size: 10px;
-}
-.hero-top {
-  position: relative;
-  width: 100%;
-}
+  .hero-top-right-button {
+    display: flex;
+    position: absolute;
+    top: 28px;
+    right: 0;
 
-.hero-top-right-button {
-  display: flex;
-  position: absolute;
-  top: 28px;
-  right: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
 
-  width: 40px;
-  height: 40px;
-  padding: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
 
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-}
+  .edit-goal-text {
+    display: none;
+  }
+  .footer-container {
+    display: none;
+  }
 
-.edit-goal-text {
-  display: none;
-}
-.footer-container{
-  display: none;
-}
-
-/* 카드 내부 내용만 아래로 이동 */
-.hero-images,
-.hero-right {
-  transform: translateY(13px);
-}
+  /* 카드 내부 내용만 아래로 이동 */
+  .hero-images,
+  .hero-right {
+    transform: translateY(13px);
+  }
 }
 
 @media (min-width: 769px) and (max-width: 1140px) {
-
   /* 헤더 */
   .header-outline {
     padding: 0 24px;
@@ -1186,84 +1146,87 @@ fieldset.quest-field > legend {
     flex-shrink: 0;
     gap: 8px;
   }
-/* 히어로 영역 */
-.hero-section {
-  height: auto;
-  min-height: 211px;
-}
+  /* 히어로 영역 */
+  .hero-section {
+    height: auto;
+    min-height: 211px;
+  }
 
-.hero-images {
-  width: 280px;
-  gap: 32px;
-}
+  .hero-images {
+    width: 280px;
+    gap: 32px;
+  }
 
-.hero-right {
-  height: auto;
-  min-width: 0;
-}
+  .hero-right {
+    height: auto;
+    min-width: 0;
+  }
 
-/* 문구와 버튼 영역 */
-.hero-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 12px;
-}
+  /* 문구와 버튼 영역 */
+  .hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+  }
 
-.hero-top-left {
-  min-width: 0;
-}
+  .hero-top-left {
+    min-width: 0;
+  }
 
-.hero-title {
-  font-size: 21px;
-  line-height: 1.5;
-  word-break: keep-all;
-}
+  .hero-title {
+    font-size: 21px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
 
-/* 해금 보상 수정 버튼 */
-.hero-top-right-button {
-  flex-shrink: 0;
-  white-space: nowrap;
-  padding: 8px 10px;
-}
+  /* 해금 보상 수정 버튼 */
+  .hero-top-right-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 10px;
+  }
 
+  .quest-text {
+    white-space: nowrap;
+  }
+  .quest-button {
+    width: 100%;
+    max-width: 134px;
+    min-width: 105px;
+    flex-shrink: 1;
+  }
 
-.quest-text {
-  white-space: nowrap;
-}
-.quest-button {
-  width: 100%;
-  max-width: 134px;
-  min-width: 105px;
-  flex-shrink: 1;
-}
-
-.logout-button {
-  display: none;
-}
-
+  .logout-button {
+    display: none;
+  }
 }
 /* 토스트 */
-#quest-toast {
+.app-toast {
   position: fixed;
   bottom: 24px;
   left: 0;
   right: 0;
-  margin-inline: auto;
+  margin: 0 auto;
   z-index: 100;
-  width: max-content;
-  max-width: calc(100% - 32px);
-  padding: 12px 16px;
-  background-color: var(--color-card);
-  border: 1px solid var(--color-success);
+  width: min(750px, calc(100% - 40px));
+  padding: 20px 16px;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
+  background: var(--color-card);
+  color: var(--color-text);
   font-size: 12px;
-  transition: opacity 0.2s;
-  opacity: 0;
+  pointer-events: none;
+  text-align: center;
 }
 
-#quest-toast.is-visible {
-  opacity: 1;
+.app-toast[data-type="success"] {
+  border-color: var(--color-success);
+}
+
+.app-toast[data-type="error"] {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
 }
 
 /* 모달 반응형 모바일 */

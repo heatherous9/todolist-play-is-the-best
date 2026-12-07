@@ -7,8 +7,9 @@
     <link rel="stylesheet" href="CSS/reset.css" />
     <link rel="stylesheet" href="CSS/common.css" />
     <link rel="stylesheet" href="CSS/calendar.css" />
-    <script src="JS/modal.js" defer></script>
-    <script src="JS/calendar.js" defer></script>
+    <script src="./js/storage.js" defer></script>
+    <script src="./js/modal.js" defer></script>
+    <script src="./js/calendar.js" defer></script>
   </head>
   <body>
     <header class="header-background">
@@ -237,7 +238,12 @@
           ></ul>
           <template id="calendar-card">
             <li>
-              <button type="button" class="quest" aria-haspopup="dialog">
+              <button
+                type="button"
+                class="quest"
+                aria-haspopup="dialog"
+                data-open-quest-detail
+              >
                 <img class="status" width="20" height="20" alt="" />
                 <span class="sr-only"></span>
                 <span class="quest-copy"><strong></strong><small></small></span>
@@ -263,9 +269,14 @@
         </section>
       </div>
     </main>
+    <!-- 푸터 -->
+    <footer class="container footer-container">
+      <p class="footer-text1">오늘도, 나의 속도로 모험하세요.</p>
+      <p class="footer-text2">노는 게 제1조아 · PLAY QUEST</p>
+    </footer>
     <!-- 퀘스트 등록 모달 -->
     <dialog id="quest-create-dialog" aria-labelledby="quest-create-title">
-      <form>
+      <form id="quest-create-form">
         <div class="modal-container">
           <div class="modal-header">
             <div>
@@ -336,36 +347,36 @@
                 ><input type="radio" name="category" value="건강" />건강</label
               >
               <!-- 추가되는 카테고리 샘플 -->
-              <div>
-                <label
-                  ><input
-                    type="radio"
-                    name="category"
-                    value="취미"
-                  />취미</label
-                >
-                <button
-                  type="button"
-                  data-remove-category="취미"
-                  aria-label="취미 카테고리 삭제"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-x preview-icon"
+              <template id="quest-category-template">
+                <div>
+                  <label
+                    ><input type="radio" name="category" /><span
+                      class="quest-category-name"
+                    ></span
+                  ></label>
+                  <button
+                    type="button"
+                    data-remove-category
+                    aria-label="카테고리 삭제"
                   >
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                  </svg>
-                </button>
-              </div>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-x preview-icon"
+                    >
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </template>
             </div>
             <div class="quest-category-add">
               <input
@@ -440,6 +451,10 @@
                 <input type="hidden" name="status" value="todo" />
               </details>
             </div>
+            <div class="quest-field">
+              <label for="quest-date">수행 날짜</label>
+              <input id="quest-date" name="date" type="date" />
+            </div>
           </div>
           <div class="quest-field quest-checkbox">
             <input type="checkbox" id="repeat" name="repeat" />
@@ -458,7 +473,7 @@
     </dialog>
     <!-- 퀘스트 상세 보기 모달 -->
     <dialog id="quest-detail-dialog" aria-labelledby="quest-detail-title">
-      <div>
+      <form id="quest-detail-form">
         <div class="modal-container">
           <div class="modal-header">
             <h2 id="quest-detail-title">퀘스트 상세 보기</h2>
@@ -532,63 +547,21 @@
               </summary>
               <div id="quest-status-options" class="quest-status-options">
                 <button type="button" data-status="todo">진행 예정</button>
-                <button type="button" data-status="doing">진행 중</button>
+                <button type="button" data-status="inProgress">진행 중</button>
                 <button type="button" data-status="done">완료</button>
               </div>
-              <input type="hidden" name="status" value="doing" />
+              <input type="hidden" name="status" value="todo" />
             </details>
-            <button type="button" class="modal-button-right">클리어하기</button>
+            <button type="button" class="modal-button-right" data-clear-quest>
+              클리어하기
+            </button>
           </div>
           <div id="quest-detail-action-row">
             <button type="button">수정하기</button>
             <button type="button" data-open-quest-delete>삭제하기</button>
           </div>
         </div>
-      </div>
-    </dialog>
-    <!-- 보상 설정 모달 -->
-    <dialog id="quest-reward-dialog" aria-labelledby="quest-reward-title">
-      <div class="modal-container">
-        <div class="modal-header">
-          <h2 id="quest-reward-title">오늘의 보상을 설정하세요!</h2>
-          <button type="button" aria-label="등록창 닫기" data-close-quest>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-x preview-icon"
-            >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </button>
-        </div>
-        <form id="quest-reward-form" class="quest-field">
-          <label for="quest-reward-name">해금하고 싶은 보상</label>
-          <input
-            id="quest-reward-name"
-            name="reward"
-            type="text"
-            value="자유시간"
-            aria-describedby="quest-reward-examples quest-reward-help"
-            required
-          />
-          <p id="quest-reward-examples">게임, 넷플릭스, 치킨, 낮잠 등</p>
-          <p id="quest-reward-help">
-            보상을 변경해도 퀘스트와 달성률은 유지됩니다.
-          </p>
-        </form>
-      </div>
-      <div class="modal-actions">
-        <button type="button" data-close-quest>취소</button>
-        <button type="submit" class="modal-button-right">저장하기</button>
-      </div>
+      </form>
     </dialog>
     <!-- 퀘스트 포기 -->
     <dialog id="quest-delete-dialog" aria-labelledby="quest-delete-title">
