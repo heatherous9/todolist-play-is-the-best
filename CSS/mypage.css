@@ -1,18 +1,31 @@
+/* 메인 페이지 전체 테두리 */
+.main-container {
+  padding-bottom: 230px;
+}
+.mypage-title {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+/* 프로필 바 */
 .progress-info {
   overflow: hidden;
   width: 100%;
-  height: 12px;
-  background-color: #fce7f3;
+  height: 8px;
+  background-color: #2c2944;
   border-radius: 6px;
 }
 
 .progress-bar {
   width: 65%;
   height: 100%;
-  background-color: #ec4899;
+  background-color: #a78bfa;
   border-radius: inherit;
   transition: width 0.3s ease;
 }
+/* 제목 */
 .adventure {
   font-size: 11px;
   font-family: "Press Start 2P", sans-serif;
@@ -28,33 +41,34 @@
   font-family: noto sans kr;
   color: #a1a1b5;
 }
+/* 프로필 전체 */
 .mypage-more {
   display: flex;
   gap: 24px;
+  width: 100%;
 }
-.profile-img {
-  width: 145px;
-  height: 129px;
-}
+
 .mypage-name-png {
-  border: 1px solid #3b3754;
-  background: #3d3956;
+  border: 1px solid #3d3956;
+  background: #211f35;
   border-radius: 14px;
-  width: 320px;
-  height: 720px;
   padding: 24px 16px 14px;
 }
-.name-one {
-  font-size: 12px;
-  font-family: Noto Sans KR;
-  color: #a78bfa;
+.name-name {
   display: flex;
   justify-content: center;
   border: 1px solid #a7aabd;
   border-radius: 6px;
   width: 112px;
   background: #2c2944;
+  padding: 5px 15px 5px;
 }
+.name-one {
+  font-size: 12px;
+  font-family: Noto Sans KR;
+  color: #a78bfa;
+}
+
 .name-two {
   font-size: 25px;
   font-family: Noto Sans KR;
@@ -77,3 +91,1023 @@
   font-weight: 700;
   color: #a78bfa;
 }
+.achievement-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+.category {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.completed {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.repeat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 75px;
+}
+.category-one {
+  font-size: 13px;
+  color: #a1a1b5;
+}
+.completed-one {
+  font-size: 13px;
+  color: #a1a1b5;
+}
+.repeat-one {
+  font-size: 13px;
+  color: #a1a1b5;
+}
+.category-number {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f5f3ff;
+}
+.completed-number {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f5f3ff;
+}
+.local-storage {
+  border: 1px solid #2c2944;
+  border-radius: 9px;
+  padding: 16px;
+  background: #2c2944;
+}
+.storage-one {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.storage-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f5f3ff;
+}
+.storage-text-two {
+  font-size: 11px;
+  color: #a1a1b5;
+}
+/* 프로필 이름 간격 */
+.profile-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 13px 10px;
+}
+.profile-name-media {
+  display: none;
+}
+.profile-name-2 {
+  display: none;
+}
+/* 프로필 밑에 설명 간격 */
+.description-one {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+/* 바 달성률 전체 박스 테두리,배경값 */
+.category-achievement {
+  border: 1px solid #3d3956;
+  width: 100%;
+  border-radius: 14px;
+  background: #211f35;
+  padding: 30px 24px 24px;
+}
+/* 달성률 제목 */
+.category-submit {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 19px;
+  align-items: center;
+}
+.view-all-quests {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #2c2944;
+  width: 139px;
+  background: #2c2944;
+  border-radius: 5px;
+  justify-content: center;
+  padding: 5px 15px 5px;
+}
+.category-name {
+  font-size: 21px;
+  font-weight: 700;
+  color: #f5f3ff;
+}
+.all-quests {
+  font-size: 12px;
+  color: #a78bfa;
+}
+/* 달성률 바 */
+.study-progress {
+  overflow: hidden;
+  width: 450px;
+  height: 8px;
+  background-color: #3b3754;
+  border-radius: 4px;
+}
+.progress-bar-one {
+  width: 65%;
+  height: 100%;
+  background-color: #a78bfa;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+.work-progress {
+  overflow: hidden;
+  width: 450px;
+  height: 8px;
+  background-color: #3b3754;
+  border-radius: 4px;
+}
+.progress-bar-two {
+  width: 65%;
+  height: 100%;
+  background-color: #a78bfa;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+.daily-life-progress {
+  overflow: hidden;
+  width: 450px;
+  height: 8px;
+  background-color: #3b3754;
+  border-radius: 4px;
+}
+.progress-bar-three {
+  width: 65%;
+  height: 100%;
+  background-color: #bef264;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+.health-progress {
+  overflow: hidden;
+  width: 450px;
+  height: 8px;
+  background-color: #3b3754;
+  border-radius: 4px;
+}
+.progress-bar-four {
+  width: 65%;
+  height: 100%;
+  background-color: #a78bfa;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+.others-progress {
+  overflow: hidden;
+  width: 450px;
+  height: 8px;
+  background-color: #3b3754;
+  border-radius: 4px;
+}
+.progress-bar-five {
+  width: 65%;
+  height: 100%;
+  background-color: #a78bfa;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+.side-projects-progress {
+  overflow: hidden;
+  width: 450px;
+  height: 8px;
+  background-color: #3b3754;
+  border-radius: 4px;
+}
+.progress-bar-six {
+  width: 65%;
+  height: 100%;
+  background-color: #a78bfa;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+/* 달성률 안에 내용 */
+.achievement-charts {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.study-work {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+/* 업무 아이콘 , 텍스트 값들 */
+.study-ikon {
+  display: flex;
+}
+.study-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.study-info {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.study-text-one {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5f3ff;
+}
+.is-completed {
+  font-size: 12px;
+  color: #a1a1b5;
+}
+/* 테투리 보더값 정렬 */
+.study-one {
+  background: #2c2944;
+  display: flex;
+  border: 1px solid #2c2944;
+  border-radius: 10px;
+  padding: 17px 50px 17px 30px;
+  justify-content: space-between;
+}
+/* 바 정렬 값 , 퍼센트 값*/
+.study-percent {
+  font-size: 18px;
+  font-weight: 700;
+  color: #a78bfa;
+  width: 37px;
+  white-space: nowrap;
+}
+.study-barda {
+  display: flex;
+  align-items: center;
+  gap: 46px;
+}
+
+/* 업무 정렬값 모음집 */
+
+/* 업무 아이콘 , 텍스트 값들 */
+.work-ikon {
+  display: flex;
+}
+.work-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.work-info {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.work-text-two {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5f3ff;
+}
+.is-completed-two {
+  font-size: 12px;
+  color: #a1a1b5;
+}
+/* 테투리 보더값 정렬 */
+.work-one {
+  background: #2c2944;
+  display: flex;
+  border: 1px solid #2c2944;
+  border-radius: 10px;
+  padding: 17px 50px 17px 30px;
+  justify-content: space-between;
+}
+/* 바 정렬 값 , 퍼센트 값*/
+.work-percent {
+  font-size: 18px;
+  font-weight: 700;
+  color: #a78bfa;
+  width: 37px;
+  white-space: nowrap;
+}
+.work-barda {
+  display: flex;
+  align-items: center;
+  gap: 46px;
+}
+/* 일상 정렬값 모음집 */
+
+/* 일상 아이콘 , 텍스트 값들 */
+.daily-life-ikon {
+  display: flex;
+}
+.daily-life-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.daily-info {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.daily-life-text-three {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5f3ff;
+}
+.is-completed-three {
+  font-size: 12px;
+  color: #a1a1b5;
+}
+/* 테투리 보더값 정렬 */
+.daily-life-one {
+  background: #2c2944;
+  display: flex;
+  border: 1px solid #2c2944;
+  border-radius: 10px;
+  padding: 17px 50px 17px 30px;
+  justify-content: space-between;
+}
+/* 바 정렬 값 , 퍼센트 값*/
+.daily-life-percent {
+  font-size: 18px;
+  font-weight: 700;
+  color: #bef264;
+  width: 37px;
+  white-space: nowrap;
+}
+.daily-barda {
+  display: flex;
+  align-items: center;
+  gap: 46px;
+}
+/* 건강 정렬값 모음집 */
+
+/* 건강 아이콘 , 텍스트 값들 */
+.health-ikon {
+  display: flex;
+}
+.health-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.health-info {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.health-text-four {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5f3ff;
+}
+.is-completed-four {
+  font-size: 12px;
+  color: #a1a1b5;
+}
+/* 테투리 보더값 정렬 */
+.health-one {
+  background: #2c2944;
+  display: flex;
+  border: 1px solid #2c2944;
+  border-radius: 10px;
+  padding: 17px 50px 17px 30px;
+  justify-content: space-between;
+}
+/* 바 정렬 값 , 퍼센트 값*/
+.health-percent {
+  font-size: 18px;
+  font-weight: 700;
+  color: #a78bfa;
+  width: 37px;
+  white-space: nowrap;
+}
+.health-barda {
+  display: flex;
+  align-items: center;
+  gap: 46px;
+}
+/* 기타 정렬값 모음집 */
+
+/* 기타 아이콘 , 텍스트 값들 */
+.others-ikon {
+  display: flex;
+}
+.others-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.others-info {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.others-text-five {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5f3ff;
+}
+.is-completed-five {
+  font-size: 12px;
+  color: #a1a1b5;
+}
+/* 테투리 보더값 정렬 */
+.others-one {
+  background: #2c2944;
+  display: flex;
+  border: 1px solid #2c2944;
+  border-radius: 10px;
+  padding: 17px 50px 17px 30px;
+  justify-content: space-between;
+}
+/* 바 정렬 값 , 퍼센트 값*/
+.others-barda {
+  display: flex;
+  align-items: center;
+  gap: 46px;
+}
+.others-percent {
+  display: flex;
+  width: 37px;
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 700;
+}
+/* 사이드 프로젝트 정렬값 모음집 */
+
+/* 사이드 프로젝트 아이콘 , 텍스트 값들 */
+.side-projects-ikon {
+  display: flex;
+}
+.side-projects-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.side-info {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.side-projects-text-six {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5f3ff;
+}
+.is-completed-six {
+  font-size: 12px;
+  color: #a1a1b5;
+}
+/* 테투리 보더값 정렬 */
+.side-projects-one {
+  background: #2c2944;
+  display: flex;
+  border: 1px solid #2c2944;
+  border-radius: 10px;
+  padding: 17px 50px 17px 30px;
+  justify-content: space-between;
+}
+/* 바 정렬 값 , 퍼센트 값*/
+.side-projects-percent {
+  font-size: 18px;
+  font-weight: 700;
+  color: #a78bfa;
+  width: 37px;
+  white-space: nowrap;
+}
+.side-barda {
+  display: flex;
+  align-items: center;
+  gap: 46px;
+}
+/* 마이페이지 모바일 */
+@media (max-width: 767px) {
+  /* 가로 스크롤 방지 화면 */
+  body {
+    overflow-x: hidden;
+  }
+  /* 메인 제목 */
+  .reward {
+    display: none;
+  }
+  /* 프로필 */
+  .mypage-name-png {
+    display: flex;
+    flex-direction: column;
+  }
+  .profile-img {
+    max-width: 100%;
+    height: auto;
+    width: 104px;
+  }
+  .profile-name {
+    display: none;
+  }
+  .name-media {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f5f3ff;
+  }
+  .name-media-1 {
+    display: flex;
+    justify-content: center;
+    border: 1px solid #a7aabd;
+    border-radius: 6px;
+    width: 68px;
+    background: #2c2944;
+    padding: 5px 15px 5px;
+    color: #a78bfa;
+    font-size: 11px;
+  }
+  .name-submit-media {
+    font-size: 10px;
+    color: #a1a1b5;
+  }
+  .profile-name-2 {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .mypage-name-media {
+    display: flex;
+    align-items: center;
+    padding-bottom: 20px;
+  }
+  /* 카테고리 달성률 바 안에 텍스트 크기 */
+  .study-text-one {
+    font-size: 13px;
+  }
+  .is-completed {
+    font-size: 11px;
+  }
+  .work-text-two {
+    font-size: 13px;
+  }
+  .is-completed-two {
+    font-size: 11px;
+  }
+  .daily-life-text-three {
+    font-size: 13px;
+  }
+  .is-completed-three {
+    font-size: 11px;
+  }
+  .health-text-four {
+    font-size: 13px;
+  }
+  .is-completed-four {
+    font-size: 11px;
+  }
+  .others-text-five {
+    font-size: 13px;
+  }
+  .others-text-five {
+    font-size: 11px;
+  }
+  .side-projects-text-six {
+    font-size: 13px;
+  }
+  .is-completed-six {
+    font-size: 11px;
+  }
+  /* 프로필 이름,설명 */
+  .profile-name-media {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    gap: 5px;
+  }
+  .description-one {
+    display: none;
+  }
+  .achievement-media {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid;
+    align-items: center;
+    padding: 20px 10px 0px;
+  }
+  .repeat-media {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2c2944;
+    padding: 3px 10px 3px;
+    border-radius: 7px;
+  }
+  .achievement-media-2 {
+    font-size: 13px;
+    color: #a1a1b5;
+  }
+  .achievement-media-percent {
+    font-size: 13px;
+    color: #a78bfa;
+  }
+  .repeat-media-2 {
+    font-size: 13px;
+    color: #a1a1b5;
+  }
+
+  /* 메인페이지 가로를 세로로 */
+  .mypage-more {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  /* 카테고리별 달성률 제목,버튼 */
+  .category-name::before {
+    content: "카테고리를 선택하면 해당 퀘스트로 이동해요.";
+    display: block;
+    font-size: 10px;
+    color: #a1a1b5;
+  }
+  .category-name {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 11px;
+    white-space: nowrap;
+  }
+  .view-all-quests {
+    display: none;
+  }
+  /* 카테고리 달성률 안에 내용,바*/
+  .study-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .study-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .study-percent {
+    font-size: 13px;
+  }
+  /* 프로필 업무 바,퍼센트*/
+  .work-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .work-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .work-percent {
+    font-size: 13px;
+  }
+  /* 프로필 데일리 바,퍼센트 */
+  .daily-life-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .daily-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .daily-life-percent {
+    font-size: 13px;
+  }
+  /* 프로필 건강 바,퍼센트 */
+  .health-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .health-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .health-percent {
+    font-size: 13px;
+  }
+  /* 프로필 기타 바,퍼센트 */
+  .others-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .others-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .others-percent {
+    font-size: 13px;
+  }
+  /* 프로필 사이드 프로젝트 바,퍼센트 */
+  .side-projects-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .side-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .side-projects-percent {
+    font-size: 13px;
+  }
+  /* 바 퍼센트만 */
+  .study-progress {
+    width: 100%;
+  }
+  .work-progress {
+    width: 100%;
+  }
+  .daily-life-progress {
+    width: 100%;
+  }
+  .health-progress {
+    width: 100%;
+  }
+  .others-progress {
+    width: 100%;
+  }
+  .side-projects-progress {
+    width: 100%;
+  }
+}
+
+/* Tablet 테블릿 */
+@media screen and (min-width: 768px) and (max-width: 1160px) {
+  .body {
+    overflow-x: hidden;
+  }
+  /* 메인 제목 */
+  .reward {
+    display: none;
+  }
+  /* 프로필 */
+  .mypage-name-png {
+    display: flex;
+    flex-direction: column;
+  }
+  .profile-img {
+    max-width: 100%;
+    height: auto;
+    width: 104px;
+  }
+  .profile-name {
+    display: none;
+  }
+  .name-media {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f5f3ff;
+  }
+  .name-media-1 {
+    display: flex;
+    justify-content: center;
+    border: 1px solid #a7aabd;
+    border-radius: 6px;
+    width: 68px;
+    background: #2c2944;
+    padding: 5px 15px 5px;
+    color: #a78bfa;
+    font-size: 11px;
+  }
+  .name-submit-media {
+    font-size: 10px;
+    color: #a1a1b5;
+  }
+  .profile-name-2 {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .mypage-name-media {
+    display: flex;
+    align-items: center;
+    padding-bottom: 20px;
+  }
+  /* 카테고리 달성률 바 안에 텍스트 크기 */
+  .study-text-one {
+    font-size: 13px;
+  }
+  .is-completed {
+    font-size: 11px;
+  }
+  .work-text-two {
+    font-size: 13px;
+  }
+  .is-completed-two {
+    font-size: 11px;
+  }
+  .daily-life-text-three {
+    font-size: 13px;
+  }
+  .is-completed-three {
+    font-size: 11px;
+  }
+  .health-text-four {
+    font-size: 13px;
+  }
+  .is-completed-four {
+    font-size: 11px;
+  }
+  .others-text-five {
+    font-size: 13px;
+  }
+  .others-text-five {
+    font-size: 11px;
+  }
+  .side-projects-text-six {
+    font-size: 13px;
+  }
+  .is-completed-six {
+    font-size: 11px;
+  }
+  /* 프로필 이름,설명 */
+  .profile-name-media {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    gap: 5px;
+  }
+  .description-one {
+    display: none;
+  }
+  .achievement-media {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid;
+    align-items: center;
+    padding: 20px 10px 0px;
+  }
+  .repeat-media {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2c2944;
+    padding: 3px 10px 3px;
+    border-radius: 7px;
+  }
+  .achievement-media-2 {
+    font-size: 13px;
+    color: #a1a1b5;
+  }
+  .achievement-media-percent {
+    font-size: 13px;
+    color: #a78bfa;
+  }
+  .repeat-media-2 {
+    font-size: 13px;
+    color: #a1a1b5;
+  }
+
+  /* 메인페이지 가로를 세로로 */
+  .mypage-more {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  /* 카테고리별 달성률 제목,버튼 */
+  .category-name::before {
+    content: "카테고리를 선택하면 해당 퀘스트로 이동해요.";
+    display: block;
+    font-size: 10px;
+    color: #a1a1b5;
+  }
+  .category-name {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 11px;
+    white-space: nowrap;
+  }
+  .view-all-quests {
+    display: none;
+  }
+  /* 카테고리 달성률 안에 내용,바*/
+  .study-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .study-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .study-percent {
+    font-size: 13px;
+  }
+  /* 프로필 업무 바,퍼센트*/
+  .work-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .work-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .work-percent {
+    font-size: 13px;
+  }
+  /* 프로필 데일리 바,퍼센트 */
+  .daily-life-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .daily-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .daily-life-percent {
+    font-size: 13px;
+  }
+  /* 프로필 건강 바,퍼센트 */
+  .health-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .health-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .health-percent {
+    font-size: 13px;
+  }
+  /* 프로필 기타 바,퍼센트 */
+  .others-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .others-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .others-percent {
+    font-size: 13px;
+  }
+  /* 프로필 사이드 프로젝트 바,퍼센트 */
+  .side-projects-one {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .side-barda {
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .side-projects-percent {
+    font-size: 13px;
+  }
+  /* 바 퍼센트만 */
+  .study-progress {
+    width: 100%;
+  }
+  .work-progress {
+    width: 100%;
+  }
+  .daily-life-progress {
+    width: 100%;
+  }
+  .health-progress {
+    width: 100%;
+  }
+  .others-progress {
+    width: 100%;
+  }
+  .side-projects-progress {
+    width: 100%;
+  }
+}
+
+/* 모달 바깥 배경 */
