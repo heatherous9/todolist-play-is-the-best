@@ -31,11 +31,11 @@
                 stroke="#A78BFA"
               />
             </svg>
-            <h1 class="play-quest">PLAY QUEST</h1>
+            <h1 class="logo-name">PLAY QUEST</h1>
           </a>
         </div>
         <nav class="menu-bar">
-          <a href="./index.html" class="menu">
+          <a href="./index.html" class="menu" aria-current="page">
             <svg
               width="16"
               height="15"
@@ -48,10 +48,10 @@
                 stroke-width="1.8"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke="#A1A1B5"
+                stroke="currentColor"
               />
             </svg>
-            <span>홈</span>
+            <span class="menu-text">홈</span>
           </a>
           <a href="./calendar.html" class="menu">
             <svg
@@ -69,7 +69,7 @@
                 stroke="#A1A1B5"
               />
             </svg>
-            <span>캘린더</span>
+            <span class="menu-text">캘린더</span>
           </a>
           <a href="./stats.html" class="menu">
             <svg
@@ -87,7 +87,7 @@
                 stroke="#A1A1B5"
               />
             </svg>
-            <span>통계</span>
+            <span class="menu-text">통계</span>
           </a>
           <a href="./mypage.html" class="menu">
             <svg
@@ -105,11 +105,11 @@
                 stroke="#A1A1B5"
               />
             </svg>
-            <span>마이 페이지</span>
+            <span class="menu-text">마이 페이지</span>
           </a>
         </nav>
         <div class="right-buttons">
-          <button type="button" class="button">
+          <button type="button" class="quest-button">
             <svg
               width="15"
               height="15"
@@ -132,9 +132,9 @@
                 stroke="#141322"
               />
             </svg>
-            <span data-open-quest>퀘스트 등록</span>
+            <span class="quest-text" data-open-quest>퀘스트 등록</span>
           </button>
-          <a href="#" class="logout">로그아웃</a>
+          <a href="#" class="logout-button">로그아웃</a>
         </div>
       </div>
     </header>
@@ -142,7 +142,7 @@
     <main>
       <div class="container main-container">
         <!-- 인트로 -->
-        <div class="main-intro">
+        <div class="intro-container">
           <p class="intro-category">PLAY QUEST / QUEST BOARD</p>
           <h2 class="intro-title">오늘의 모험을 시작해 볼까요?</h2>
           <p class="intro-description">
@@ -152,57 +152,53 @@
         <!-- 히어로 -->
         <section class="hero-section">
           <div class="hero-images">
-            <img
-              class="hero-character"
-              src="./assets/Icon/character.svg"
-              alt="캐릭터"
-            />
-            <img
-              class="treasure-chest"
-              src="./assets/Icon/box.svg"
-              alt="treasure chest"
-            />
+            <img src="./assets/Icon/character.svg" alt="캐릭터" />
+            <img src="./assets/Icon/box.svg" alt="상자" />
           </div>
-          <div class="hero-content">
-            <p class="hero-category">YOUR DAILY ADVENTURE</p>
-            <h2 class="hero-title">
-              오늘의 퀘스트를 클리어하고 <br /><strong>자유시간</strong>을
-              해금하세요!
-            </h2>
-          </div>
-          <div class="hero-edit">
-            <button type="button" data-open-quest-reward>
-              <span>해금 보상 수정</span>
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 15 15"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+          <div class="hero-right">
+            <div class="hero-top">
+              <div class="hero-top-left">
+                <p class="hero-category">YOUR DAILY ADVENTURE</p>
+                <h2 class="hero-title">
+                  오늘의 퀘스트를 클리어하고 <br /><strong>자유시간</strong>을
+                  해금하세요!
+                </h2>
+              </div>
+              <button
+                type="button"
+                class="hero-top-right-button"
+                data-open-quest-reward
               >
-                <path
-                  d="M12.9837 4.00774C13.3142 3.67738 13.4998 3.22928 13.4999 2.76202C13.4999 2.29476 13.3144 1.84662 12.984 1.51618C12.6537 1.18573 12.2056 1.00006 11.7383 1C11.271 0.999941 10.8229 1.1855 10.4925 1.51586L2.15121 9.85899C2.0061 10.0037 1.89878 10.1818 1.83871 10.3777L1.01308 13.0977C0.996931 13.1518 0.995711 13.2092 1.00955 13.2639C1.0234 13.3186 1.05178 13.3685 1.09171 13.4084C1.13163 13.4482 1.1816 13.4765 1.23631 13.4903C1.29102 13.504 1.34843 13.5027 1.40246 13.4865L4.12308 12.6615C4.31882 12.602 4.49694 12.4953 4.64183 12.3509L12.9837 4.00774Z"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke="#A78BFA"
-                />
-              </svg>
-            </button>
-          </div>
-          <div class="hero-progress">
-            <progress
-              value="0"
-              max="100"
-              aria-label="진행 예정 비율"
-            ></progress>
-            <span class="progress-percent">0%</span>
-            <p class="progress-caption">절반 이상의 퀘스트를 클리어했어요!</p>
+                <span class="edit-goal-text">해금 보상 수정</span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 15 15"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12.9837 4.00774C13.3142 3.67738 13.4998 3.22928 13.4999 2.76202C13.4999 2.29476 13.3144 1.84662 12.984 1.51618C12.6537 1.18573 12.2056 1.00006 11.7383 1C11.271 0.999941 10.8229 1.1855 10.4925 1.51586L2.15121 9.85899C2.0061 10.0037 1.89878 10.1818 1.83871 10.3777L1.01308 13.0977C0.996931 13.1518 0.995711 13.2092 1.00955 13.2639C1.0234 13.3186 1.05178 13.3685 1.09171 13.4084C1.13163 13.4482 1.1816 13.4765 1.23631 13.4903C1.29102 13.504 1.34843 13.5027 1.40246 13.4865L4.12308 12.6615C4.31882 12.602 4.49694 12.4953 4.64183 12.3509L12.9837 4.00774Z"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="#A78BFA"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="progress-bar">
+              <progress
+                value="0"
+                max="100"
+                aria-label="진행 예정 비율"
+              ></progress>
+              <span class="progress-percent">0%</span>
+              <p class="progress-caption">절반 이상의 퀘스트를 클리어했어요!</p>
+            </div>
           </div>
         </section>
-
         <!-- 나의 퀘스트 -->
-
         <section class="main-quest">
           <div class="main-quest-head">
             <h2 class="main-quest-title">나의 퀘스트</h2>
@@ -211,7 +207,6 @@
           <p class="main-quest-description">
             퀘스트를 작성하고 리워드에 가까워지세요!
           </p>
-
           <!-- 툴바 -->
           <div class="main-toolbar">
             <button type="button" class="btn main-quest-button" data-open-quest>
@@ -235,7 +230,6 @@
             </select>
             <button type="button" class="btn main-button-reset">초기화</button>
           </div>
-
           <!-- 칸반보드 -->
           <div class="main-kanbanboard">
             <!-- 진행 예정 -->
