@@ -1,0 +1,88 @@
+const QUEST_STORAGE_KEY = "play-quest-todos";
+
+// 저장한 배열읽고 빈배열 반환
+function loadTodos(throughDate = new Date()) {
+  const savedTodos = localStorage.getItem(QUEST_STORAGE_KEY);
+  const todos = JSON.parse(savedTodos ?? "[]");
+
+  if (addDueRepeatQuests(todos, throughDate)) {
+    saveTodos(todos);
+  }
+
+  return todos;
+}
+
+// 문자열로 바꿔서 저장
+function saveTodos(todos) {
+  localStorage.setItem(QUEST_STORAGE_KEY, JSON.stringify(todos));
+}
+
+// 보상 저장
+const REWARD_STORAGE_KEY = "play-quest-reward";
+
+function loadReward() {
+  return localStorage.getItem(REWARD_STORAGE_KEY) ?? "자유시간";
+}
+
+function saveReward(reward) {
+  localStorage.setItem(REWARD_STORAGE_KEY, reward);
+}
+
+// 추가한 카테고리 저장
+const CUSTOM_CATEGORY_KEY = "play-quest-custom-categories";
+
+function loadCustomCategories() {
+  return JSON.parse(localStorage.getItem(CUSTOM_CATEGORY_KEY) ?? "[]");
+}
+
+function saveCustomCategories(categories) {
+  localStorage.setItem(CUSTOM_CATEGORY_KEY, JSON.stringify(categories));
+}
+
+// 반복퀘스트 생성 저장
+const repeatDateFormatter = new Intl.DateTimeFormat("sv-SE");
+
+function addDueRepeatQuests(todos, throughDate) {
+  const timestamp = new Date().toISOString();
+  const throughDay = repeatDateFormatter.format(throughDate);
+  let changed = false;
+
+  // 처음 등록한 퀘스트 하나를 기준으로 이후 퀘스트를 만듦
+  const sources = todos.filter(
+    (todo) => todo.repeat && todo.endDate && !todo.repeatSourceId,
+  );
+
+  for (const source of sources) {
+    const { repeatGeneratedThrough, ...questFields } = source;
+    const lastDate = repeatGeneratedThrough ?? source.endDate;
+    const date = new Date(`${lastDate}T12:00:00`);
+
+    if (Number.isNaN(date.getTime())) continue;
+
+    // 수행날짜의 다음날부터 반복퀘스트 생성
+    date.setDate(date.getDate() + 1);
+
+    for (
+      let day = repeatDateFormatter.format(date);
+      day <= throughDay;
+      day = repeatDateFormatter.format(date)
+    ) {
+      todos.push({
+        ...questFields,
+        id: crypto.randomUUID(),
+        endDate: day,
+        questStatus: "todo",
+        createdAt: timestamp,
+        updatedAt: timestamp,
+        completedAt: null,
+        repeatSourceId: source.id,
+      });
+
+      source.repeatGeneratedThrough = day;
+      changed = true;
+      date.setDate(date.getDate() + 1);
+    }
+  }
+
+  return changed;
+}

@@ -512,6 +512,208 @@
         </div>
       </article>
     </main>
+    <!-- 푸터 -->
+    <footer class="container footer-container">
+      <p class="footer-text1">오늘도, 나의 속도로 모험하세요.</p>
+      <p class="footer-text2">노는 게 제1조아 · PLAY QUEST</p>
+    </footer>
+    <!-- 퀘스트 등록 모달 -->
+    <dialog id="quest-create-dialog" aria-labelledby="quest-create-title">
+      <form id="quest-create-form">
+        <div class="modal-container">
+          <div class="modal-header">
+            <div>
+              <h2 id="quest-create-title">새로운 퀘스트 등록</h2>
+              <p>작은 미션부터, 새로운 모험을 시작해 보세요.</p>
+            </div>
+            <button type="button" aria-label="등록창 닫기" data-close-quest>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-x preview-icon"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="quest-field">
+            <label for="quest-title">퀘스트 제목 *</label>
+            <input
+              id="quest-title"
+              name="title"
+              type="text"
+              placeholder="새로운 퀘스트 제목을 입력하세요"
+              maxlength="60"
+              required
+            />
+            <div class="quest-field-meta">
+              <p>제목은 최대 60자까지 입력할 수 있어요.</p>
+              <span><span id="quest-title-count">0</span> / 60</span>
+            </div>
+          </div>
+          <div class="quest-field">
+            <label for="quest-description">상세 내용</label>
+            <textarea
+              id="quest-description"
+              name="description"
+              rows="3"
+              placeholder="퀘스트에 대한 메모를 자유롭게 남겨 보세요."
+            ></textarea>
+          </div>
+          <fieldset class="quest-field">
+            <legend>카테고리</legend>
+            <div class="quest-category-list">
+              <!-- 기본 카테고리 4개 -->
+              <label
+                ><input
+                  type="radio"
+                  name="category"
+                  value="공부"
+                  checked
+                />공부</label
+              >
+              <label
+                ><input type="radio" name="category" value="업무" />업무</label
+              >
+              <label
+                ><input type="radio" name="category" value="일상" />일상</label
+              >
+              <label
+                ><input type="radio" name="category" value="건강" />건강</label
+              >
+              <!-- 추가되는 카테고리 샘플 -->
+              <template id="quest-category-template">
+                <div>
+                  <label
+                    ><input type="radio" name="category" /><span
+                      class="quest-category-name"
+                    ></span
+                  ></label>
+                  <button
+                    type="button"
+                    data-remove-category
+                    aria-label="카테고리 삭제"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-x preview-icon"
+                    >
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </template>
+            </div>
+            <div class="quest-category-add">
+              <input
+                id="new-category"
+                type="text"
+                maxlength="10"
+                placeholder="새 카테고리 직접 입력"
+                aria-label="새 카테고리 이름"
+                aria-describedby="quest-category-help"
+              />
+              <button type="button" data-add-category>추가</button>
+            </div>
+            <p id="quest-category-help">
+              이름 최대 10자 · 최대 12개 (현재
+              <span id="quest-category-count">5</span> / 12)<span>
+                · 기본 카테고리는 삭제할 수 없어요.</span
+              >
+            </p>
+          </fieldset>
+          <fieldset class="quest-field">
+            <legend>중요도</legend>
+            <div class="quest-priority-list">
+              <label
+                ><input type="radio" name="priority" value="high" />S등급 ·
+                높음</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="priority"
+                  value="medium"
+                  checked
+                />A등급 · 보통</label
+              >
+              <label
+                ><input type="radio" name="priority" value="low" />B등급 ·
+                낮음</label
+              >
+            </div>
+          </fieldset>
+          <div class="quest-field-row">
+            <div class="quest-field">
+              <span id="quest-status-label">진행 상태</span>
+              <details class="quest-status-picker">
+                <summary
+                  id="quest-status"
+                  aria-labelledby="quest-status-label quest-status-text"
+                >
+                  <span id="quest-status-text">진행 예정</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-chevron-down preview-icon"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <div class="quest-status-options">
+                  <button type="button" data-status="todo">진행 예정</button>
+                  <button type="button" data-status="inProgress">
+                    진행 중
+                  </button>
+                  <button type="button" data-status="done">완료</button>
+                </div>
+                <input type="hidden" name="status" value="todo" />
+              </details>
+            </div>
+            <div class="quest-field">
+              <label for="quest-date">수행 날짜</label>
+              <input id="quest-date" name="date" type="date" />
+            </div>
+          </div>
+          <div class="quest-field quest-checkbox">
+            <input type="checkbox" id="repeat" name="repeat" />
+            <label for="repeat">
+              <span class="quest-checkbox-track" aria-hidden="true"></span>
+              매일 반복하기
+            </label>
+            <p id="quest-repeat-help">매일 새로운 퀘스트로 자동 등록됩니다.</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" data-close-quest>취소</button>
+          <button type="submit" class="modal-button-right">등록하기</button>
+        </div>
+      </form>
+    </dialog>
     <!-- 매일 반복 퀘스트 관리 모달 -->
     <dialog id="quest-modal" aria-labelledby="quest-modal-title">
        <!-- 모달 제목 -->

@@ -262,3 +262,31 @@ document
       render();
     }
   });
+const rewardForm = document.getElementById("quest-reward-form");
+const rewardInput = document.getElementById("quest-reward-name");
+const heroRewardText = document.getElementById("hero-reward-text");
+const rewardEditDialog = rewardForm.closest("dialog");
+const savedReward = loadReward();
+heroRewardText.textContent = savedReward;
+
+// 해금 보상 설정 저장
+rewardForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const reward = rewardInput.value.trim();
+
+  // 공백만 있으면 리턴
+  if (!reward) {
+    alert("해금 보상을 입력해 주세요.");
+    rewardInput.focus();
+    return;
+  }
+  saveReward(reward);
+  heroRewardText.textContent = reward;
+  rewardEditDialog.close();
+});
+
+// 취소하고 다시 열면 빈 상태
+rewardEditDialog.addEventListener("close", () => {
+  rewardInput.value = "";
+});

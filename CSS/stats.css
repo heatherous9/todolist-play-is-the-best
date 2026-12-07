@@ -272,7 +272,7 @@
   color: var(--color-primary);
 }
 
-.completed {
+.done {
   width: 50%;
   background-color: var(--color-success);
 }
