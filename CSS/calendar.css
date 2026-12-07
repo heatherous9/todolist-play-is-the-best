@@ -1,18 +1,4 @@
 /* 1440px 시안에서 본문 좌우 여백은 24px이다. */
-.calendar-page {
-  box-sizing: border-box;
-  padding: 32px max(24px, calc((100% - 1392px) / 2)) 64px;
-  background: var(--color-background);
-  color: var(--color-text);
-}
-.calendar-page *,
-.calendar-page *::before,
-.calendar-page *::after {
-  box-sizing: border-box;
-}
-.calendar-page :where(h1, h2, p, ul) {
-  margin: 0;
-}
 .calendar-page ul {
   list-style: none;
   padding: 0;
@@ -37,26 +23,28 @@
   white-space: nowrap;
 }
 .calendar-page .intro {
-  margin-bottom: 32px;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 body > .calendar-page:only-child {
   min-height: 100vh;
 }
 .calendar-page .intro p:first-child {
   color: var(--color-primary);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-size: 11px;
+  font-family: "Press Start 2P", sans-serif;
 }
-.calendar-page h1 {
-  margin: 8px 0 6px;
+.calendar-page h2 {
   font-size: 32px;
+  font-weight: 700;
 }
 .calendar-page .intro p:last-child {
   color: var(--color-muted);
   font-size: 14px;
 }
-.calendar-page h2 {
+.calendar-page h3 {
   font-size: 22px;
   line-height: 33px;
 }

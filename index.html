@@ -389,24 +389,25 @@
             </div>
             <p id="quest-category-help">
               이름 최대 10자 · 최대 12개 (현재
-              <span id="quest-category-count">5</span> / 12) · 기본 카테고리는
-              삭제할 수 없어요.
+              <span id="quest-category-count">5</span> / 12)<span>
+                · 기본 카테고리는 삭제할 수 없어요.</span
+              >
             </p>
           </fieldset>
           <fieldset class="quest-field">
             <legend>중요도</legend>
             <div class="quest-priority-list">
               <label
+                ><input type="radio" name="priority" value="high" />S등급 ·
+                높음</label
+              >
+              <label
                 ><input
                   type="radio"
                   name="priority"
-                  value="high"
+                  value="medium"
                   checked
-                />S등급 · 높음</label
-              >
-              <label
-                ><input type="radio" name="priority" value="normal" />A등급 ·
-                보통</label
+                />A등급 · 보통</label
               >
               <label
                 ><input type="radio" name="priority" value="low" />B등급 ·
@@ -415,14 +416,6 @@
             </div>
           </fieldset>
           <div class="quest-field-row">
-            <!-- <div class="quest-field">
-              <label for="quest-status">진행 상태</label>
-              <select id="quest-status" name="status">
-                <option value="todo">진행 예정</option>
-                <option value="doing">진행 중</option>
-                <option value="done">완료</option>
-              </select>
-            </div> -->
             <div class="quest-field">
               <span id="quest-status-label">진행 상태</span>
               <details class="quest-status-picker">
@@ -448,7 +441,9 @@
                 </summary>
                 <div class="quest-status-options">
                   <button type="button" data-status="todo">진행 예정</button>
-                  <button type="button" data-status="doing">진행 중</button>
+                  <button type="button" data-status="inProgress">
+                    진행 중
+                  </button>
                   <button type="button" data-status="done">완료</button>
                 </div>
                 <input type="hidden" name="status" value="todo" />
@@ -514,12 +509,12 @@
             <dl class="quest-detail-info">
               <dt>수행 날짜</dt>
               <dd>2026.12.02</dd>
-              <dt>프로젝트 시작일 / 마감일</dt>
-              <dd>장기 프로젝트가 아닙니다</dd>
               <dt>매일 반복</dt>
               <dd>아니요</dd>
-              <dt>오늘의 퀘스트</dt>
-              <dd>자동 포함 · 수행일이 오늘</dd>
+              <dt>최초 등록일시</dt>
+              <dd>2026.12.01</dd>
+              <dt>마지막 수정일시</dt>
+              <dd>2026.12.02</dd>
               <dt>완료일시</dt>
               <dd>미완료</dd>
             </dl>
@@ -543,9 +538,9 @@
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="lucide lucide-chevron-down preview-icon"
+                  class="lucide lucide-chevron-up preview-icon"
                 >
-                  <path d="m6 9 6 6 6-6" />
+                  <path d="m18 15-6-6-6 6" />
                 </svg>
               </summary>
               <div id="quest-status-options" class="quest-status-options">
@@ -632,7 +627,7 @@
           </button>
         </div>
         <div class="modal-header">
-          <h2 id="quest-abandon-title-check">
+          <h2 id="quest-delete-title-check">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -667,11 +662,7 @@
             </p>
             <p>
               앞으로의 반복을 중단하려면
-              <button
-                type="button"
-                class="quest-abandon-manage"
-                data-open-quest-repeat
-              >
+              <a href="./mypage.html" class="quest-abandon-manage">
                 <span>반복 퀘스트 관리</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -688,7 +679,7 @@
                   <path d="M7 7h10v10" />
                   <path d="M7 17 17 7" />
                 </svg>
-              </button>
+              </a>
               에서 반복을 종료해 주세요.
             </p>
           </div>
