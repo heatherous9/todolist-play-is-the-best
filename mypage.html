@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./css/common.css" />
     <link rel="stylesheet" href="./CSS/mypage.css" />
     <script src="./js/modal.js" defer></script>
+    <script src="./js/mypage.js" defer></script>
   </head>
   <body>
     <header class="header-background">
@@ -147,20 +148,46 @@
       <article class="mypage-more">
         <div class="mypage-profile">
           <div class="mypage-name-png">
-            <div class="profile-img">
-              <img src="./assets/frame-img.png" alt="profile-png" />
-            </div>
-            <div class="profile-name">
-              <div class="name-name">
-                <p class="name-one">서성원</p>
+            <div class="mypage-name-media">
+              <div class="profile-img">
+                <img src="./assets/frame-img.png" alt="profile-png" />
               </div>
-              <h2 class="name-two">노는 게 제1조아</h2>
-              <p class="name-three">오늘도 나의 속도로 레벨 업!</p>
+              <div class="profile-name">
+               <div class="name-name">
+                  <p class="name-one">서성원</p>
+                </div>
+                <h2 class="name-two">노는 게 제1조아</h2>
+                <p class="name-three">오늘도 나의 속도로 레벨 업!</p>
+              </div>
+              <div class="profile-name-media">
+                <p class="name-media-1">서성원</p>
+                <h2 class="name-media">오늘도 모험 중!</h2>
+                <p class="name-submit-media">나만의 페이스로,하나씩 클리어해요.</p>
+              </div>
             </div>
-            <div class="profile-name-media">
-              <h2>오늘도 모험 중!</h2>
-              <p>나만의 페이스로,하나씩 클리어해요.</p>
-            </div>
+              <div class="profile-name-2">
+                <div class="achievement-media">
+                  <p class="achievement-media-2">전체 달성률</p>
+                  <p class="achievement-media-percent">42%</p>
+                </div>
+                <button class="repeat-media">
+                  <p class="repeat-media-2">매일 반복 퀘스트 관리</p>
+                  <div class="arrow-2">
+                      <svg
+                      width="4"
+                      height="9"
+                      viewBox="0 0 4 9"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M0.799805 8.31999L-0.000195265 7.69999L2.6398 4.17999L-0.000195265 0.679987L0.799805 -1.23978e-05L3.8398 3.47999V4.85999L0.799805 8.31999Z"
+                        fill="#A1A1B5"
+                      />
+                      </svg>
+                  </div>
+                </button>
+              </div>
             <div class="profile-frame-two">
               <div class="description-one">
                 <div class="achievement-more">
@@ -486,7 +513,28 @@
       </article>
     </main>
     <!-- 매일 반복 퀘스트 관리 모달 -->
-    <dialog></dialog>
+    <dialog id="quest-modal" aria-labelledby="quest-modal-title">
+       <!-- 모달 제목 -->
+      <div class="modal-header">
+        <h2 id="quest-modal-title">매일 반복 퀘스트 관리</h2>
+        <button class="close-btn" id="closeModal" type="button">✕</button>
+      </div>
+           <p class="modal-description">
+            매일 접속하면 오늘의 퀘스트가 새로 생성돼요.
+          </p>
+
+          <!-- 퀘스트 목록 -->
+      <div class="quest-card">
+        <div class="quest-info">
+          <h3>알고리즘 문제 2개 풀기</h3>
+          <p>공부 · S등급 높음</p>
+        </div>
+        <button class="stop-btn">반복 종료</button>
+      </div>
+  
+    </dialog>
+
+    </dialog>
     <!-- 매일 반복 종료 확인 모달 -->
     <dialog></dialog>
   </body>

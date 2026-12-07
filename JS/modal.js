@@ -55,3 +55,26 @@ document.querySelectorAll("[data-open-quest]").forEach((button) => {
     }
   });
 });
+
+//마이페이지 반복 퀘스트 관리 모달
+// 매일 반복 퀘스트 관리 모달
+const repeatBtn = document.querySelector(".repeat");
+const questModal = document.querySelector("#quest-modal");
+const closeModal = document.querySelector("#closeModal");
+
+// 모달 열기
+repeatBtn.addEventListener("click", () => {
+  questModal.showModal();
+});
+
+// 모달 닫기
+closeModal.addEventListener("click", () => {
+  questModal.close();
+});
+
+// 모달 바깥 클릭 시 닫기
+questModal.addEventListener("click", (e) => {
+  if (e.target === questModal) {
+    questModal.close();
+  }
+});

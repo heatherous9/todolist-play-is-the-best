@@ -1,0 +1,79 @@
+// 프로필에 있는 진행률
+const bar1 = document.querySelector(".progress-bar");
+const output1 = document.querySelector(".achievement-percent");
+
+// 카테고리 달성률 공부
+const bar2 = document.querySelector(".progress-bar-one");
+const output2 = document.querySelector(".study-percent");
+
+// 카테고리 달성률 업무
+const bar3 = document.querySelector(".progress-bar-two");
+const output3 = document.querySelector(".work-percent");
+
+// 카테고리 달성률 일상
+const bar4 = document.querySelector(".progress-bar-three");
+const output4 = document.querySelector(".daily-life-percent");
+
+// 카테고리 달성률 건강
+const bar5 = document.querySelector(".progress-bar-four");
+const output5 = document.querySelector(".health-percent");
+
+// 카테고리 달성률 기타
+const bar6 = document.querySelector(".progress-bar-five");
+const output6 = document.querySelector(".others-percent");
+
+// 카테고리 달성률 사이드 프로젝트
+const bar7 = document.querySelector(".progress-bar-six");
+const output7 = document.querySelector(".side-projects-percent");
+
+// 공통 함수
+// 공통 함수
+function updateProgress(bar, output, percent) {
+  bar.style.width = `${percent}%`;
+  output.textContent = `${percent}%`;
+
+  if (percent === 100) {
+    bar.style.backgroundColor = "#BEF264";
+    output.style.color = "#BEF264";
+  } else {
+    bar.style.backgroundColor = "#A78BFA";
+    output.style.color = "#A78BFA";
+  }
+}
+
+// 상태별 진행률
+function changeStatus(bar, output, status) {
+  if (status === "30") {
+    updateProgress(bar, output, 30);
+  } else if (status === "60") {
+    updateProgress(bar, output, 60);
+  } else if (status === "90") {
+    updateProgress(bar, output, 90);
+  } else if (status === "100") {
+    updateProgress(bar, output, 100);
+  }
+}
+
+// 초기 진행률
+updateProgress(bar1, output1, 45);
+updateProgress(bar2, output2, 30);
+updateProgress(bar3, output3, 60);
+updateProgress(bar4, output4, 100);
+updateProgress(bar5, output5, 33);
+updateProgress(bar6, output6, 0);
+updateProgress(bar7, output7, 0);
+
+// 등록한 카테고리
+const categoryNumber = document.querySelector(".category-number");
+
+// 완료된 작업 개수
+const completedNumber = document.querySelector(".completed-number");
+
+// 개수 변경 함수
+function updateCount(element, count) {
+  element.textContent = `${count}개`;
+}
+
+// 초기 개수
+updateCount(categoryNumber, 6);
+updateCount(completedNumber, 5);
