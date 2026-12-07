@@ -154,5 +154,286 @@ document
   .querySelector('[data-action="today"]')
   .addEventListener("click", () => selectDate(new Date()));
 
+const questList = document.getElementById("day-quests");
+
+const cardTemplate = document.getElementById("calendar-card");
+const createDialog = document.getElementById("quest-create-dialog");
+const questForm = createDialog.querySelector("form");
+const fields = questForm.elements;
+const repeatBox = questForm.querySelector("#repeat");
+const titleCount = questForm.querySelector("#quest-title-count");
+const statusText = questForm.querySelector("#quest-status-text");
+const categoryList = questForm.querySelector(".quest-category-list");
+const categoryTemplate = categoryList.querySelector("div").cloneNode(true);
+const categoryInput = questForm.querySelector("#new-category");
+const storageKey = "todos";
+const statusInfo = {
+  todo: ["planned", "진행 예정", "todo_circle"],
+  inProgress: ["active", "진행 중", "doing_circle"],
+  done: ["complete", "완료", "done_circle"],
+};
+const ranks = {
+  high: "S등급 높음",
+  medium: "A등급 보통",
+  low: "B등급 낮음",
+};
+
+function readQuests() {
+  return JSON.parse(localStorage.getItem(storageKey) || "[]");
+}
+
+function questRow(quest, status) {
+  const row = cardTemplate.content.firstElementChild.cloneNode(true);
+  const [state, label, icon] = statusInfo[status];
+  row.dataset.questId = quest.id;
+  row.dataset.status = state;
+  row.querySelector(".status").src = "assets/" + icon + ".svg";
+  row.querySelector(".sr-only").textContent = label;
+  row.querySelector("strong").textContent = quest.title;
+  const meta = row.querySelector("small");
+  meta.textContent = quest.category + " · " + ranks[quest.priority];
+  if (quest.repeat) {
+    meta.classList.add("quest-meta");
+    const repeatIcon = document.createElement("img");
+    repeatIcon.src = "assets/repeat.svg";
+    repeatIcon.alt = "";
+    meta.append(" · 매일 반복 ", repeatIcon);
+  }
+  return row;
+}
+
+const markerSource = {
+  planned: "assets/todo_dot.svg",
+  active: "assets/doing_dot.svg",
+  complete: "assets/done_check.svg",
+};
+
+let editingId = null;
+
+function renderQuestPanel(key, today) {
+  const todos = readQuests();
+  const markers = new Map();
+  const rows = [];
+  for (const todo of todos) {
+    const created = new Date(todo.createdAt);
+    if (!todo.createdAt || Number.isNaN(created.getTime())) continue;
+    const day = dateKey(created);
+    if (!markers.has(day)) markers.set(day, []);
+    markers.get(day).push(todo.status);
+    if (day === key || (today && day < key))
+      rows.push(questRow(todo, todo.status));
+  }
+  for (const button of tbody.querySelectorAll(".day")) {
+    const states = markers.get(button.dataset.date);
+    if (!states) continue;
+    const group = document.createElement("span");
+    group.className = "date-markers";
+    for (const status of states) {
+      const [state, label] = statusInfo[status];
+      const icon = document.createElement("img");
+      icon.src = markerSource[state];
+      icon.alt = label;
+      group.append(icon);
+    }
+    button.append(group);
+  }
+  questList.replaceChildren(...rows);
+  const complete = rows.filter(
+    (row) => row.dataset.status === "complete",
+  ).length;
+  const percent = rows.length ? Math.round((100 * complete) / rows.length) : 0;
+  document.getElementById("quest-summary").textContent =
+    (today ? "오늘 · " : "") +
+    "전체 " +
+    rows.length +
+    "개 / 완료 " +
+    complete +
+    "개";
+  const progress = document.getElementById("quest-progress");
+  progress.max = rows.length || 1;
+  progress.value = complete;
+  progress.textContent = document.getElementById("quest-percent").textContent =
+    percent + "%";
+}
+
+function prepareForm(quest) {
+  questForm.reset();
+  editingId = quest?.id || null;
+
+  fields.title.setCustomValidity("");
+  categoryInput.setCustomValidity("");
+  questForm.querySelector("details").open = false;
+  document.getElementById("quest-create-title").textContent = quest
+    ? "퀘스트 수정하기"
+    : "새로운 퀘스트 등록";
+  questForm.querySelector('[type="submit"]').textContent = quest
+    ? "수정하기"
+    : "등록하기";
+  questForm
+    .querySelector(".modal-header [data-close-quest]")
+    .setAttribute("aria-label", quest ? "수정창 닫기" : "등록창 닫기");
+
+  fields.title.value = quest?.title || "";
+  titleCount.textContent = fields.title.value.length;
+  fields.description.value = quest?.description || "";
+  fields.status.value = quest?.status || "todo";
+  statusText.textContent = statusInfo[fields.status.value][1];
+  if (quest) {
+    fields.priority.value = quest.priority;
+    if (
+      !Array.from(categoryList.querySelectorAll("input")).some(
+        (input) => input.value === quest.category,
+      )
+    ) {
+      appendCategory(quest.category);
+      updateCategories();
+    }
+    fields.category.value = quest.category;
+  }
+  repeatBox.checked = Boolean(quest?.repeat);
+}
+
+questList.addEventListener("click", (event) => {
+  const row = event.target.closest("[data-quest-id]");
+  if (!row) return;
+  const todo = readQuests().find(
+    (item) => String(item.id) === row.dataset.questId,
+  );
+  if (!todo) return;
+  prepareForm(todo);
+  createDialog.showModal();
+});
+
+document.querySelectorAll("[data-open-quest]").forEach((button) => {
+  button.addEventListener("click", () => prepareForm(null));
+});
+
+fields.title.addEventListener("input", () => {
+  titleCount.textContent = fields.title.value.length;
+  fields.title.setCustomValidity("");
+});
+questForm.querySelectorAll(".quest-status-options button").forEach((option) => {
+  option.addEventListener("click", () => {
+    fields.status.value = option.dataset.status;
+    statusText.textContent = option.textContent.trim();
+    option.closest("details").open = false;
+    questForm.querySelector("summary").focus();
+  });
+});
+
+function updateCategories() {
+  questForm.querySelector("#quest-category-count").textContent =
+    categoryList.querySelectorAll("input").length;
+  categoryInput.setCustomValidity("");
+}
+categoryInput.addEventListener("input", () =>
+  categoryInput.setCustomValidity(""),
+);
+function appendCategory(name) {
+  const item = categoryTemplate.cloneNode(true);
+  const input = item.querySelector("input");
+  input.value = name;
+  item.querySelector("label").replaceChildren(input, name);
+  const remove = item.querySelector("button");
+  remove.dataset.removeCategory = name;
+  remove.setAttribute("aria-label", name + " 카테고리 삭제");
+  categoryList.append(item);
+  input.checked = true;
+}
+
+function addCategory() {
+  const name = categoryInput.value.trim();
+  const choices = Array.from(categoryList.querySelectorAll("input"));
+  const existing = choices.find((input) => input.value === name);
+  if (existing) {
+    existing.checked = true;
+  } else if (!name || choices.length >= 12) {
+    categoryInput.setCustomValidity(
+      name ? "카테고리는 최대 12개예요." : "이름을 입력하세요.",
+    );
+    categoryInput.reportValidity();
+    return;
+  } else {
+    appendCategory(name);
+  }
+  categoryInput.value = "";
+  updateCategories();
+}
+questForm
+  .querySelector("[data-add-category]")
+  .addEventListener("click", addCategory);
+categoryInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.isComposing) {
+    event.preventDefault();
+    addCategory();
+  }
+});
+categoryList.addEventListener("click", (event) => {
+  const remove = event.target.closest("[data-remove-category]");
+  if (!remove) return;
+  remove.parentElement.remove();
+  if (!fields.category.value)
+    categoryList.querySelector("input").checked = true;
+  updateCategories();
+});
+
+questForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const title = fields.title.value.trim();
+  if (!title) {
+    fields.title.setCustomValidity("퀘스트 제목을 입력하세요.");
+    fields.title.reportValidity();
+    return;
+  }
+  const formData = new FormData(questForm);
+  const timestamp = new Date().toISOString();
+  try {
+    const todos = readQuests();
+    const index = todos.findIndex((todo) => todo.id === editingId);
+    const previous = todos[index];
+    if (editingId && !previous) {
+      window.alert("이미 삭제된 퀘스트예요.");
+      createDialog.close();
+      selectDate(selectedDate);
+      return;
+    }
+    const status = formData.get("status") || "todo";
+    const todo = {
+      id: previous?.id ?? crypto.randomUUID(),
+      title,
+      description: formData.get("description") || "",
+      category: formData.get("category") || "공부",
+      priority: formData.get("priority") || "medium",
+      status,
+      createdAt: previous?.createdAt ?? timestamp,
+      updatedAt: timestamp,
+      completedAt:
+        status === "done"
+          ? (previous?.status === "done" && previous.completedAt) || timestamp
+          : null,
+      repeat: formData.has("repeat"),
+    };
+    if (previous) todos[index] = todo;
+    else todos.push(todo);
+    localStorage.setItem(storageKey, JSON.stringify(todos));
+  } catch {
+    window.alert(
+      "퀘스트를 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.",
+    );
+    return;
+  }
+  createDialog.close();
+  selectDate(editingId ? selectedDate : new Date());
+});
+
+window.addEventListener("storage", (event) => {
+  if (
+    event.storageArea === localStorage &&
+    (event.key === storageKey || event.key === null)
+  ) {
+    selectDate(selectedDate);
+  }
+});
+
 // 함수만 만들어두면 실행이 될까용?? 아뉘아뉘 아뉘져~~~ 페이지 열리자마자 오늘 날짜로 한 번 그려주라고 한번 호출!✨
 selectDate(selectedDate);
