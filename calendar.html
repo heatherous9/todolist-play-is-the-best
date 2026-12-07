@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="CSS/reset.css" />
     <link rel="stylesheet" href="CSS/common.css" />
     <link rel="stylesheet" href="CSS/calendar.css" />
+    <script src="JS/modal.js" defer></script>
     <script src="JS/calendar.js" defer></script>
   </head>
   <body>
@@ -107,7 +108,7 @@
           </a>
         </nav>
         <div class="right-buttons">
-          <button type="button" class="quest-button">
+          <button type="button" class="quest-button" data-open-quest>
             <svg
               width="15"
               height="15"
@@ -130,7 +131,7 @@
                 stroke="#141322"
               />
             </svg>
-            <span class="quest-text" data-open-quest>퀘스트 등록</span>
+            <span class="quest-text">퀘스트 등록</span>
           </button>
           <a href="#" class="logout-button">로그아웃</a>
         </div>
@@ -191,471 +192,7 @@
                   <th scope="col">토</th>
                 </tr>
               </thead>
-              <tbody id="calendar-days">
-                <tr>
-                  <td>
-                    <button
-                      type="button"
-                      class="day outside"
-                      data-date="2026-11-29"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-11-29" aria-label="11월 29일"
-                        >29</time
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day outside"
-                      data-date="2026-11-30"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-11-30" aria-label="11월 30일"
-                        >30</time
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-01"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-01" aria-label="12월 1일">1</time>
-                      <span class="summary done"
-                        ><img
-                          class="tick"
-                          src="assets/done_check.svg"
-                          width="16"
-                          height="16"
-                          alt=""
-                        />전체 완료</span
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-02"
-                      aria-pressed="true"
-                    >
-                      <time datetime="2026-12-02" aria-label="12월 2일">2</time>
-                      <span class="summary">5개 · 3개 완료</span>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-03"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-03" aria-label="12월 3일">3</time>
-                      <span class="summary">1개의 퀘스트</span>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-04"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-04" aria-label="12월 4일">4</time>
-                      <span class="summary done"
-                        ><img
-                          class="tick"
-                          src="assets/done_check.svg"
-                          width="16"
-                          height="16"
-                          alt=""
-                        />전체 완료</span
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-05"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-05" aria-label="12월 5일">5</time>
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-06"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-06" aria-label="12월 6일">6</time>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-07"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-07" aria-label="12월 7일">7</time>
-                      <span class="summary">2개의 퀘스트</span>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-08"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-08" aria-label="12월 8일">8</time>
-                      <span class="summary">3개의 퀘스트</span>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-09"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-09" aria-label="12월 9일">9</time>
-                      <span class="summary">1개의 퀘스트</span>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-10"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-10" aria-label="12월 10일"
-                        >10</time
-                      >
-                      <span class="summary">2개의 퀘스트</span>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-11"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-11" aria-label="12월 11일"
-                        >11</time
-                      >
-                      <span class="summary">3개의 퀘스트</span>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-12"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-12" aria-label="12월 12일"
-                        >12</time
-                      >
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-13"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-13" aria-label="12월 13일"
-                        >13</time
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-14"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-14" aria-label="12월 14일"
-                        >14</time
-                      >
-                      <span class="summary">3개의 퀘스트</span>
-                      <span class="project start">포트폴리오</span>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-15"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-15" aria-label="12월 15일"
-                        >15</time
-                      >
-                      <span class="summary">1개의 퀘스트</span>
-                      <span class="project middle"
-                        ><span class="sr-only">포트폴리오</span></span
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-16"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-16" aria-label="12월 16일"
-                        >16</time
-                      >
-                      <span class="summary">2개의 퀘스트</span>
-                      <span class="project middle"
-                        ><span class="sr-only">포트폴리오</span></span
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-17"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-17" aria-label="12월 17일"
-                        >17</time
-                      >
-                      <span class="summary">3개의 퀘스트</span>
-                      <span class="project middle"
-                        ><span class="sr-only">포트폴리오</span></span
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-18"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-18" aria-label="12월 18일"
-                        >18</time
-                      >
-                      <span class="deadline">
-                        <img
-                          src="assets/deadline-flag.svg"
-                          width="10"
-                          height="10"
-                          alt=""
-                        />
-                        마감
-                      </span>
-                      <span class="summary">1개의 퀘스트</span>
-                      <span class="project end"
-                        ><span class="sr-only">포트폴리오</span></span
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-19"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-19" aria-label="12월 19일"
-                        >19</time
-                      >
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-20"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-20" aria-label="12월 20일"
-                        >20</time
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-21"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-21" aria-label="12월 21일"
-                        >21</time
-                      >
-                      <span class="summary">1개의 퀘스트</span>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-22"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-22" aria-label="12월 22일"
-                        >22</time
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-23"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-23" aria-label="12월 23일"
-                        >23</time
-                      >
-                      <span class="summary">3개의 퀘스트</span>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-24"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-24" aria-label="12월 24일"
-                        >24</time
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-25"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-25" aria-label="12월 25일"
-                        >25</time
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-26"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-26" aria-label="12월 26일"
-                        >26</time
-                      >
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-27"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-27" aria-label="12월 27일"
-                        >27</time
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-28"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-28" aria-label="12월 28일"
-                        >28</time
-                      >
-                      <span class="summary">2개의 퀘스트</span>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-29"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-29" aria-label="12월 29일"
-                        >29</time
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-30"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-30" aria-label="12월 30일"
-                        >30</time
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day"
-                      data-date="2026-12-31"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2026-12-31" aria-label="12월 31일"
-                        >31</time
-                      >
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day outside"
-                      data-date="2027-01-01"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2027-01-01" aria-label="1월 1일">1</time>
-                    </button>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="day outside"
-                      data-date="2027-01-02"
-                      aria-pressed="false"
-                    >
-                      <time datetime="2027-01-02" aria-label="1월 2일">2</time>
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody id="calendar-days"></tbody>
             </table>
           </div>
           <ul class="legend" aria-label="퀘스트 상태">
@@ -681,204 +218,468 @@
           <h3 id="selected-date">
             <time datetime="2026-12-02">12월 2일 수요일</time>
           </h3>
-          <p id="quest-summary">오늘 · 전체 5개 / 완료 3개</p>
+          <p id="quest-summary">전체 0개 / 완료 0개</p>
           <div class="progress-row">
             <progress
               id="quest-progress"
-              value="3"
-              max="5"
+              value="0"
+              max="1"
               aria-label="선택한 날짜의 퀘스트 완료율"
             >
-              60%
+              0%
             </progress>
-            <strong id="quest-percent">60%</strong>
+            <strong id="quest-percent">0%</strong>
           </div>
           <ul
             class="quest-list"
             id="day-quests"
             aria-label="선택한 날짜의 퀘스트"
+          ></ul>
+          <template id="calendar-card">
+            <li>
+              <button type="button" class="quest" aria-haspopup="dialog">
+                <img class="status" width="20" height="20" alt="" />
+                <span class="sr-only"></span>
+                <span class="quest-copy"><strong></strong><small></small></span>
+                <img
+                  class="chevron"
+                  src="assets/arrow.svg"
+                  width="16"
+                  height="16"
+                  alt=""
+                />
+              </button>
+            </li>
+          </template>
+          <button
+            type="button"
+            class="add"
+            data-action="add-quest"
+            data-open-quest
           >
-            <li data-quest-id="quest-1" data-status="planned">
-              <button type="button" class="quest" data-action="quest-details">
-                <img
-                  class="status"
-                  src="assets/todo_circle.svg"
-                  width="20"
-                  height="20"
-                  alt=""
-                />
-                <span class="sr-only">진행 예정</span>
-                <span class="quest-copy">
-                  <strong>JavaScript 배열 메서드 정리</strong>
-                  <small>공부 · S등급 높음</small>
-                </span>
-                <img
-                  class="chevron"
-                  src="assets/arrow.svg"
-                  width="16"
-                  height="16"
-                  alt=""
-                />
-              </button>
-            </li>
-            <li data-quest-id="quest-2" data-status="active">
-              <button type="button" class="quest" data-action="quest-details">
-                <img
-                  class="status"
-                  src="assets/doing_circle.svg"
-                  width="20"
-                  height="20"
-                  alt=""
-                />
-                <span class="sr-only">진행 중</span>
-                <span class="quest-copy">
-                  <strong>JavaScript 배열 메서드 정리</strong>
-                  <small>공부 · S등급 높음</small>
-                </span>
-                <img
-                  class="chevron"
-                  src="assets/arrow.svg"
-                  width="16"
-                  height="16"
-                  alt=""
-                />
-              </button>
-            </li>
-            <li data-quest-id="quest-3" data-status="complete">
-              <button type="button" class="quest" data-action="quest-details">
-                <img
-                  class="status"
-                  src="assets/done_circle.svg"
-                  width="20"
-                  height="20"
-                  alt=""
-                />
-                <span class="sr-only">완료</span>
-                <span class="quest-copy">
-                  <strong>알고리즘 문제 2개 풀기</strong>
-                  <small class="quest-meta">
-                    공부<span class="meta-dot" aria-hidden="true"></span>매일
-                    반복
-                    <img
-                      src="assets/repeat.svg"
-                      width="15"
-                      height="15"
-                      alt=""
-                    />
-                  </small>
-                </span>
-                <img
-                  class="chevron"
-                  src="assets/arrow.svg"
-                  width="16"
-                  height="16"
-                  alt=""
-                />
-              </button>
-            </li>
-            <li data-quest-id="quest-4" data-status="complete">
-              <button type="button" class="quest" data-action="quest-details">
-                <img
-                  class="status"
-                  src="assets/done_circle.svg"
-                  width="20"
-                  height="20"
-                  alt=""
-                />
-                <span class="sr-only">완료</span>
-                <span class="quest-copy">
-                  <strong>알고리즘 문제 2개 풀기</strong>
-                  <small class="quest-meta">
-                    공부<span class="meta-dot" aria-hidden="true"></span>매일
-                    반복
-                    <img
-                      src="assets/repeat.svg"
-                      width="15"
-                      height="15"
-                      alt=""
-                    />
-                  </small>
-                </span>
-                <img
-                  class="chevron"
-                  src="assets/arrow.svg"
-                  width="16"
-                  height="16"
-                  alt=""
-                />
-              </button>
-            </li>
-            <li data-quest-id="quest-5" data-status="complete">
-              <button type="button" class="quest" data-action="quest-details">
-                <img
-                  class="status"
-                  src="assets/done_circle.svg"
-                  width="20"
-                  height="20"
-                  alt=""
-                />
-                <span class="sr-only">완료</span>
-                <span class="quest-copy">
-                  <strong>알고리즘 문제 2개 풀기</strong>
-                  <small class="quest-meta">
-                    공부<span class="meta-dot" aria-hidden="true"></span>매일
-                    반복
-                    <img
-                      src="assets/repeat.svg"
-                      width="15"
-                      height="15"
-                      alt=""
-                    />
-                  </small>
-                </span>
-                <img
-                  class="chevron"
-                  src="assets/arrow.svg"
-                  width="16"
-                  height="16"
-                  alt=""
-                />
-              </button>
-            </li>
-            <li data-quest-id="quest-6" data-status="complete">
-              <button type="button" class="quest" data-action="quest-details">
-                <img
-                  class="status"
-                  src="assets/done_circle.svg"
-                  width="20"
-                  height="20"
-                  alt=""
-                />
-                <span class="sr-only">완료</span>
-                <span class="quest-copy">
-                  <strong>알고리즘 문제 2개 풀기</strong>
-                  <small class="quest-meta">
-                    공부<span class="meta-dot" aria-hidden="true"></span>매일
-                    반복
-                    <img
-                      src="assets/repeat.svg"
-                      width="15"
-                      height="15"
-                      alt=""
-                    />
-                  </small>
-                </span>
-                <img
-                  class="chevron"
-                  src="assets/arrow.svg"
-                  width="16"
-                  height="16"
-                  alt=""
-                />
-              </button>
-            </li>
-          </ul>
-          <button type="button" class="add" data-action="add-quest">
             <img src="assets/Icon/Frame.svg" width="15" height="15" alt="" />
-            이 날짜에 퀘스트 추가
+            퀘스트 추가
           </button>
         </section>
       </div>
     </main>
+    <!-- 퀘스트 등록 모달 -->
+    <dialog id="quest-create-dialog" aria-labelledby="quest-create-title">
+      <form>
+        <div class="modal-container">
+          <div class="modal-header">
+            <div>
+              <h2 id="quest-create-title">새로운 퀘스트 등록</h2>
+              <p>작은 미션부터, 새로운 모험을 시작해 보세요.</p>
+            </div>
+            <button type="button" aria-label="등록창 닫기" data-close-quest>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-x preview-icon"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="quest-field">
+            <label for="quest-title">퀘스트 제목 *</label>
+            <input
+              id="quest-title"
+              name="title"
+              type="text"
+              placeholder="새로운 퀘스트 제목을 입력하세요"
+              maxlength="60"
+              required
+            />
+            <div class="quest-field-meta">
+              <p>제목은 최대 60자까지 입력할 수 있어요.</p>
+              <span><span id="quest-title-count">0</span> / 60</span>
+            </div>
+          </div>
+          <div class="quest-field">
+            <label for="quest-description">상세 내용</label>
+            <textarea
+              id="quest-description"
+              name="description"
+              rows="3"
+              placeholder="퀘스트에 대한 메모를 자유롭게 남겨 보세요."
+            ></textarea>
+          </div>
+          <fieldset class="quest-field">
+            <legend>카테고리</legend>
+            <div class="quest-category-list">
+              <!-- 기본 카테고리 4개 -->
+              <label
+                ><input
+                  type="radio"
+                  name="category"
+                  value="공부"
+                  checked
+                />공부</label
+              >
+              <label
+                ><input type="radio" name="category" value="업무" />업무</label
+              >
+              <label
+                ><input type="radio" name="category" value="일상" />일상</label
+              >
+              <label
+                ><input type="radio" name="category" value="건강" />건강</label
+              >
+              <!-- 추가되는 카테고리 샘플 -->
+              <div>
+                <label
+                  ><input
+                    type="radio"
+                    name="category"
+                    value="취미"
+                  />취미</label
+                >
+                <button
+                  type="button"
+                  data-remove-category="취미"
+                  aria-label="취미 카테고리 삭제"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-x preview-icon"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="quest-category-add">
+              <input
+                id="new-category"
+                type="text"
+                maxlength="10"
+                placeholder="새 카테고리 직접 입력"
+                aria-label="새 카테고리 이름"
+                aria-describedby="quest-category-help"
+              />
+              <button type="button" data-add-category>추가</button>
+            </div>
+            <p id="quest-category-help">
+              이름 최대 10자 · 최대 12개 (현재
+              <span id="quest-category-count">5</span> / 12)<span>
+                · 기본 카테고리는 삭제할 수 없어요.</span
+              >
+            </p>
+          </fieldset>
+          <fieldset class="quest-field">
+            <legend>중요도</legend>
+            <div class="quest-priority-list">
+              <label
+                ><input type="radio" name="priority" value="high" />S등급 ·
+                높음</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="priority"
+                  value="medium"
+                  checked
+                />A등급 · 보통</label
+              >
+              <label
+                ><input type="radio" name="priority" value="low" />B등급 ·
+                낮음</label
+              >
+            </div>
+          </fieldset>
+          <div class="quest-field-row">
+            <div class="quest-field">
+              <span id="quest-status-label">진행 상태</span>
+              <details class="quest-status-picker">
+                <summary
+                  id="quest-status"
+                  aria-labelledby="quest-status-label quest-status-text"
+                >
+                  <span id="quest-status-text">진행 예정</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-chevron-down preview-icon"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <div class="quest-status-options">
+                  <button type="button" data-status="todo">진행 예정</button>
+                  <button type="button" data-status="inProgress">
+                    진행 중
+                  </button>
+                  <button type="button" data-status="done">완료</button>
+                </div>
+                <input type="hidden" name="status" value="todo" />
+              </details>
+            </div>
+          </div>
+          <div class="quest-field quest-checkbox">
+            <input type="checkbox" id="repeat" name="repeat" />
+            <label for="repeat">
+              <span class="quest-checkbox-track" aria-hidden="true"></span>
+              매일 반복하기
+            </label>
+            <p id="quest-repeat-help">매일 새로운 퀘스트로 자동 등록됩니다.</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" data-close-quest>취소</button>
+          <button type="submit" class="modal-button-right">등록하기</button>
+        </div>
+      </form>
+    </dialog>
+    <!-- 퀘스트 상세 보기 모달 -->
+    <dialog id="quest-detail-dialog" aria-labelledby="quest-detail-title">
+      <div>
+        <div class="modal-container">
+          <div class="modal-header">
+            <h2 id="quest-detail-title">퀘스트 상세 보기</h2>
+            <button type="button" aria-label="상세 보기 닫기" data-close-quest>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-x preview-icon"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="quest-detail-body">
+            <div class="quest-detail-tags">
+              <span class="quest-detail-priority">A등급 · 보통</span>
+              <span class="quest-detail-category">업무</span>
+              <span class="quest-detail-status-tag">진행 중</span>
+            </div>
+            <h3 class="quest-detail-name">퀘스트 제목 들어갈 자리</h3>
+            <p class="quest-detail-description">
+              퀘스트에 대한 상세 메모 들어갈 자리 퀘스트에 대한 상세 메모 들어갈
+              자리 퀘스트에 대한 상세 메모 들어갈 자리 퀘스트에 대한 상세 메모
+              들어갈 자리 퀘스트에 대한 상세 메모 들어갈 자리
+            </p>
+            <dl class="quest-detail-info">
+              <dt>수행 날짜</dt>
+              <dd>2026.12.02</dd>
+              <dt>매일 반복</dt>
+              <dd>아니요</dd>
+              <dt>최초 등록일시</dt>
+              <dd>2026.12.01</dd>
+              <dt>마지막 수정일시</dt>
+              <dd>2026.12.02</dd>
+              <dt>완료일시</dt>
+              <dd>미완료</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="modal-actions quest-detail-actions">
+          <div id="quest-detail-action-row" class="quest-detail-action-row">
+            <details class="quest-status-picker">
+              <summary
+                id="detail-quest-status"
+                aria-labelledby="detail-quest-status-text"
+              >
+                <span id="detail-quest-status-text">진행 중</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-chevron-up preview-icon"
+                >
+                  <path d="m18 15-6-6-6 6" />
+                </svg>
+              </summary>
+              <div id="quest-status-options" class="quest-status-options">
+                <button type="button" data-status="todo">진행 예정</button>
+                <button type="button" data-status="doing">진행 중</button>
+                <button type="button" data-status="done">완료</button>
+              </div>
+              <input type="hidden" name="status" value="doing" />
+            </details>
+            <button type="button" class="modal-button-right">클리어하기</button>
+          </div>
+          <div id="quest-detail-action-row">
+            <button type="button">수정하기</button>
+            <button type="button" data-open-quest-delete>삭제하기</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <!-- 보상 설정 모달 -->
+    <dialog id="quest-reward-dialog" aria-labelledby="quest-reward-title">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h2 id="quest-reward-title">오늘의 보상을 설정하세요!</h2>
+          <button type="button" aria-label="등록창 닫기" data-close-quest>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-x preview-icon"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <form id="quest-reward-form" class="quest-field">
+          <label for="quest-reward-name">해금하고 싶은 보상</label>
+          <input
+            id="quest-reward-name"
+            name="reward"
+            type="text"
+            value="자유시간"
+            aria-describedby="quest-reward-examples quest-reward-help"
+            required
+          />
+          <p id="quest-reward-examples">게임, 넷플릭스, 치킨, 낮잠 등</p>
+          <p id="quest-reward-help">
+            보상을 변경해도 퀘스트와 달성률은 유지됩니다.
+          </p>
+        </form>
+      </div>
+      <div class="modal-actions">
+        <button type="button" data-close-quest>취소</button>
+        <button type="submit" class="modal-button-right">저장하기</button>
+      </div>
+    </dialog>
+    <!-- 퀘스트 포기 -->
+    <dialog id="quest-delete-dialog" aria-labelledby="quest-delete-title">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h2 id="quest-delete-title">퀘스트 포기</h2>
+          <button type="button" aria-label="등록창 닫기" data-close-quest>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-x preview-icon"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-header">
+          <h2 id="quest-delete-title-check">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-triangle-exclamation-point preview-icon"
+            >
+              <path
+                d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+              />
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+            </svg>
+            <span>
+              정말 이 퀘스트를<br />
+              포기하시겠습니까?
+            </span>
+          </h2>
+        </div>
+        <div class="quest-abandon-body">
+          <p>"<span>퀘스트 제목 들어갈 자리</span>"</p>
+          <p class="quest-abandon-warning">삭제한 퀘스트는 복구할 수 없어요.</p>
+          <div class="quest-abandon-repeat-note">
+            <p>
+              반복 퀘스트의 경우 이번 퀘스트만 삭제되며, 다음 퀘스트는 예정대로
+              생성됩니다.
+            </p>
+            <p>
+              앞으로의 반복을 중단하려면
+              <a href="./mypage.html" class="quest-abandon-manage">
+                <span>반복 퀘스트 관리</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-up-right preview-icon"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </a>
+              에서 반복을 종료해 주세요.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" data-close-quest>취소</button>
+        <button type="button" class="modal-button-right abandon">
+          삭제하기
+        </button>
+      </div>
+    </dialog>
+    <!-- 퀘스트 등록 수정 삭제 토스트 -->
+    <div id="quest-toast" role="status"></div>
   </body>
 </html>
