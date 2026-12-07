@@ -88,6 +88,12 @@ body > .calendar-page:only-child {
   background: var(--color-card);
   color: var(--color-muted);
 }
+.calendar-page .controls button:first-child:hover,
+.calendar-page .controls button:nth-child(2):hover,
+.calendar-page .controls button:last-child:hover {
+  background: #3b3758;
+}
+
 .calendar-page .controls button:first-child {
   width: 60px;
   margin-right: 10px;
@@ -326,6 +332,9 @@ body > .calendar-page:only-child {
   color: var(--color-background);
   font-size: 12px;
   font-weight: 700;
+}
+.calendar-page .add:hover {
+  background-color: #bda6ff;
 }
 
 @media (max-width: 768px) {
