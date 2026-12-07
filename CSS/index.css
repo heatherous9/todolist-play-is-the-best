@@ -1,4 +1,11 @@
 /* 나의퀘스트 */
+.main-quest {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .main-quest-head {
   display: flex;
   align-items: center;
@@ -8,6 +15,7 @@
   font-size: 24px;
 }
 .main-quest-count {
+  order: -1;
   padding: 4px 10px;
   background: var(--color-card);
   border-radius: 6px;
@@ -31,6 +39,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  flex: 0 1 490px;
 }
 .main-search-wrap::before {
   content: "";
@@ -52,6 +61,9 @@
   color: var(--color-background);
   border-radius: 10px;
   font-weight: bold;
+}
+.main-quest-button:hover {
+  background: #bda6ff;
 }
 .main-quest-button::before {
   content: "";
@@ -78,7 +90,8 @@
 }
 
 .main-toolbar-select {
-  width: 150px;
+  flex: 0 1 150px;
+  min-width: 0px;
   padding: 10px 12px;
 }
 .main-button-reset {
@@ -89,18 +102,23 @@
   color: var(--color-text);
   border-radius: 10px;
 }
+.main-button-reset:hover {
+  background: #3b3758;
+}
 
 /* 칸반보드 */
 .main-kanbanboard {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  display: flex;
+  margin-top: 25px;
   justify-content: space-between;
 }
 .column {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
+  flex: 0 1 440px;
+  min-width: 0px;
   height: 560px;
   padding: 10px 8px;
   background: var(--color-surface);
@@ -108,8 +126,7 @@
   border-radius: 12px;
 }
 .main-column-head {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
+  display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
@@ -133,31 +150,13 @@
 }
 .main-column-add {
   position: relative;
-  margin-left: end;
+  margin-left: auto;
   width: 12px;
   height: 12px;
   font-size: 0;
 }
 /* 칸반보드 가상요소 */
-.main-column-add::before,
-.main-column-add::after {
-  content: "";
-  position: absolute;
-  background: var(--color-muted);
-  border-radius: 1px;
-}
-.main-column-add::before {
-  left: 0;
-  top: 5px;
-  width: 12px;
-  height: 2px;
-}
-.main-column-add::after {
-  left: 5px;
-  top: 0;
-  width: 2px;
-  height: 12px;
-}
+
 .main-card-list {
   display: flex;
   flex-direction: column;
@@ -170,8 +169,8 @@
   scrollbar-color: var(--color-border) transparent;
 }
 
-/* 카드 (js 클래스명과 맞출 예정) */
-.card {
+/* 카드 */
+.mainpage-card {
   display: flex;
   flex-direction: column;
   flex: none;
@@ -183,24 +182,25 @@
   border: 1px solid var(--color-border);
   border-radius: 10px;
 }
-.card__top {
+.mainpage-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 0;
 }
-.card__tags {
+.mainpage-card-tags {
   display: flex;
   align-items: center;
   gap: 0;
 }
-.card__menu {
+.mainpage-card-menu {
   display: flex;
   align-items: center;
-  gap: 0;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
 }
-.card__text {
+.mainpage-card-text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -209,28 +209,26 @@
   gap: 0;
   padding: 0;
 }
-.card__title {
+.mainpage-card-title {
   width: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   font-size: 16px;
   font-weight: bold;
-  line-height: 1.5;
   text-align: left;
   color: var(--color-text);
 }
-.card__desc {
+.mainpage-card-description {
   width: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   font-size: 12px;
-  line-height: 1.5;
   text-align: left;
   color: var(--color-muted);
 }
-.card__bottom {
+.mainpage-card-bottom {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -238,20 +236,18 @@
   color: var(--color-muted);
   font-size: 11px;
 }
-.card__date {
+.mainpage-card-date {
   display: flex;
   align-items: center;
   gap: 4px;
 }
-.card__repeat {
-  display: flex;
-}
-.card__moves {
+
+.mainpage-card-moves {
   display: flex;
   gap: 8px;
   margin-left: auto;
 }
-.card__move {
+.mainpage-card-move {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -261,29 +257,25 @@
   border-radius: 8px;
 }
 
-/* 뱃지 (js 클래스명과 맞출 예정) */
-.badge {
+/* 뱃지 */
+.mainpage-badge {
   padding: 2px 8px;
   border-radius: 4px;
   background: var(--color-border);
   font-size: 10px;
   font-weight: bold;
 }
-.badge--s {
+.mainpage-badge-s {
   color: var(--color-danger);
-  background: 453044;
+  background: #453044;
 }
-.badge--a {
+.mainpage-badge-a {
   color: var(--color-warning);
-  background: 443A36;
+  background: #443a36;
 }
-.badge--b {
+.mainpage-badge-b {
   color: var(--color-info);
-  background: 293853;
-}
-.card-clear {
-  margin-left: auto;
-  padding: 4px 10px;
+  background: #293853;
 }
 
 /* 칸반보드 카드 가상요소 */
@@ -307,9 +299,124 @@
 .main-column-done .main-column-title::before {
   background-image: url("../assets/status-dot-green.svg");
 }
-.margin-column-doing .main-column-title::before {
-  color: var(-color-primary);
+.main-column-doing .main-column-title::before {
+  color: var(--color-primary);
 }
 .main-column-done .main-column-title::before {
   color: var(--color-success);
+}
+/* ===== 모바일 전용 요소 (PC에서는 숨김) ===== */
+.main-quest-button-mobile,
+.main-filter-button,
+.main-result-count,
+.main-status-tabs {
+  display: none;
+}
+
+/* ===== 모바일 (390px 이하) =====    */
+@media (max-width: 390px) {
+  /* 모바일 시안에 없는 PC 요소 */
+  .main-quest-description,
+  .main-quest-button,
+  .main-toolbar-select,
+  .main-button-reset,
+  .main-column-head {
+    display: none;
+  }
+
+  .main-quest {
+    gap: 10px;
+  }
+
+  /* 퀘스트 등록 버튼 (제목 위, 전체 폭) */
+  .main-quest-button-mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 21px;
+    width: 100%;
+    padding: 11px 87px;
+    background: var(--color-primary);
+    color: var(--color-background);
+    border-radius: 10px;
+    font-weight: bold;
+  }
+  .main-quest-button-mobile::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background-image: url("../assets/plus.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  /* 제목 줄: "전체 N개"가 배지 없이 오른쪽 끝 글자 */
+  .main-quest-head {
+    justify-content: space-between;
+  }
+  .main-quest-title {
+    font-size: 20px;
+  }
+  .main-quest-count {
+    order: 0;
+    background: none;
+    font-size: 12px;
+  }
+
+  /* 검색 + 필터 버튼 */
+  .main-toolbar {
+    gap: 10px;
+  }
+  .main-search-wrap {
+    flex: 1;
+  }
+  .main-filter-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  .main-filter-button svg {
+    width: 16px;
+    height: 14px;
+  }
+
+  /* 검색·필터 결과 문구 */
+  .main-result-count {
+    display: block;
+    color: var(----color-muted);
+    font-size: 10px;
+  }
+
+  /* 상태 탭 */
+  .main-status-tabs {
+    display: flex;
+    gap: 12px;
+  }
+  .main-status-tab {
+    flex: 1;
+    padding: 10px 11px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(----color-muted);
+    font-size: 12px;
+  }
+
+  /* 칸반: 탭에서 고른 컬럼 하나만 보임 */
+  .main-kanbanboard {
+    margin-top: 21px;
+    gap: 12px;
+  }
+  .column {
+    display: none;
+  }
+
+  .mainpage-card {
+    padding: 16px 16px;
+  }
 }

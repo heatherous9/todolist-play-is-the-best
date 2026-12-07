@@ -1,16 +1,10 @@
+#quest-create-dialog,
+.calendar-page,
+.header-background .menu[href="./calendar.html"][aria-current="page"] {
+  --color-primary: #a78bfa;
+}
+
 /* 1440px 시안에서 본문 좌우 여백은 24px이다. */
-.calendar-page {
-  background: var(--color-background);
-  color: var(--color-text);
-}
-.calendar-page *,
-.calendar-page *::before,
-.calendar-page *::after {
-  box-sizing: border-box;
-}
-.calendar-page :where(h1, h2, p, ul) {
-  margin: 0;
-}
 .calendar-page ul {
   list-style: none;
   padding: 0;
@@ -36,6 +30,9 @@
 }
 .calendar-page .intro {
   align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 body > .calendar-page:only-child {
   min-height: 100vh;
@@ -43,18 +40,17 @@ body > .calendar-page:only-child {
 .calendar-page .intro p:first-child {
   color: var(--color-primary);
   font-size: 11px;
-  letter-spacing: 1px;
   font-family: "Press Start 2P", sans-serif;
 }
-.calendar-page h1 {
-  margin: 8px 0 6px;
+.calendar-page h2 {
   font-size: 32px;
+  font-weight: 700;
 }
 .calendar-page .intro p:last-child {
   color: var(--color-muted);
   font-size: 14px;
 }
-.calendar-page h2 {
+.calendar-page h3 {
   font-size: 22px;
   line-height: 33px;
 }
@@ -64,7 +60,7 @@ body > .calendar-page:only-child {
   gap: 24px;
 }
 .calendar-page .panel {
-  height: 668px;
+  min-height: 668px;
   min-width: 0;
   padding: 20px 16px 16px;
   border: 1px solid var(--color-border);
@@ -92,6 +88,12 @@ body > .calendar-page:only-child {
   background: var(--color-card);
   color: var(--color-muted);
 }
+.calendar-page .controls button:first-child:hover,
+.calendar-page .controls button:nth-child(2):hover,
+.calendar-page .controls button:last-child:hover {
+  background: #3b3758;
+}
+
 .calendar-page .controls button:first-child {
   width: 60px;
   margin-right: 10px;
@@ -133,11 +135,17 @@ body > .calendar-page:only-child {
   align-items: center;
   justify-items: start;
   width: 100%;
-  height: 95px;
+  min-height: 95px;
   padding: 6px 10px;
   align-content: start;
   text-align: left;
   font-size: 14px;
+}
+@media (hover: hover) {
+  .calendar-page .day:hover {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
 }
 .calendar-page .day[aria-pressed="true"] {
   outline: 2px solid var(--color-primary);
@@ -149,7 +157,26 @@ body > .calendar-page:only-child {
   font-weight: 700;
 }
 .calendar-page .outside {
-  color: var(--color-muted);
+  opacity: 0.3;
+}
+
+.calendar-page .date-markers {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+.calendar-page .date-markers img {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+}
+.calendar-page .date-markers img[src$="_dot.svg"] {
+  width: 8px;
+  height: 8px;
 }
 .calendar-page .summary {
   grid-column: 1 / -1;
@@ -167,34 +194,6 @@ body > .calendar-page:only-child {
 .calendar-page .tick {
   width: 16px;
   height: 16px;
-}
-.calendar-page .deadline {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  margin-left: 8px;
-  padding: 2px 4px;
-  border-radius: 4px;
-  color: var(--color-primary);
-  background: var(--color-card);
-  font-size: 9px;
-  vertical-align: middle;
-}
-
-.calendar-page .project {
-  position: absolute;
-  inset: auto 0 12px;
-  height: 18px;
-  padding-inline: 8px;
-  background: var(--color-primary);
-  font-size: 10px;
-  line-height: 18px;
-}
-.calendar-page .project.start {
-  border-radius: 4px 0 0 4px;
-}
-.calendar-page .project.end {
-  border-radius: 0 4px 4px 0;
 }
 .calendar-page .legend {
   display: flex;
@@ -215,6 +214,7 @@ body > .calendar-page:only-child {
 
 /* 제목과 추가 버튼 사이에서 목록만 스크롤된다. */
 .calendar-page .day-panel {
+  height: 668px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -333,41 +333,12 @@ body > .calendar-page:only-child {
   font-size: 12px;
   font-weight: 700;
 }
-@media (max-width: 960px) {
+.calendar-page .add:hover {
+  background-color: #bda6ff;
+}
+
+@media (max-width: 768px) {
   .calendar-page .calendar-layout {
     grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 600px) {
-  .calendar-page {
-    padding: 24px 12px;
-  }
-  .calendar-page .panel {
-    padding: 16px 10px;
-  }
-  .calendar-page .month {
-    height: auto;
-  }
-  .calendar-page .month-grid {
-    margin-inline: 0;
-  }
-  .calendar-page .day {
-    padding: 4px 2px;
-    height: 90px;
-  }
-  .calendar-page .deadline {
-    grid-column: 1 / -1;
-    width: max-content;
-    margin: 0;
-    padding: 0 2px;
-  }
-
-  .calendar-page .summary {
-    font-size: 10px;
-    margin-top: 2px;
-  }
-  .calendar-page .project {
-    padding-inline: 2px;
-    bottom: 3px;
   }
 }

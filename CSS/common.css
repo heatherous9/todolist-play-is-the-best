@@ -56,6 +56,7 @@
 .menu-bar {
   display: flex;
   align-items: center;
+  gap: 4px;
   max-width: 400px;
   width: 100%;
   height: 44px;
@@ -94,6 +95,15 @@
   color: var(--color-primary);
 }
 
+.menu:hover {
+  border-radius: 8px;
+  background-color: var(--color-card);
+}
+
+.menu:hover .menu-text {
+  color: var(--color-primary);
+}
+
 /*퀘스트등록 로그아웃 버튼 */
 .right-buttons {
   display: flex;
@@ -115,9 +125,13 @@
   max-width: 134px;
   height: 40px;
   text-decoration: none;
-  background-color: #a78bfa;
+  background-color: var(--color-primary);
   border-radius: 10px;
 }
+.quest-button:hover {
+  background-color: #bda6ff;
+}
+
 .quest-text {
   font-weight: bold;
   font-size: 13px;
@@ -138,6 +152,9 @@
 
   border-radius: 10px;
   text-decoration: none;
+}
+.logout-button:hover {
+  background-color: #3b3758;
 }
 /*인트로 영역*/
 
@@ -246,6 +263,10 @@
   border-radius: 8px;
 
   text-decoration: none;
+}
+
+.hero-top-right-button:hover {
+  background: #3b3758;
 }
 
 .edit-goal-text {
@@ -412,6 +433,10 @@ fieldset.quest-field > legend {
   font-size: 13px;
 }
 
+#quest-description {
+  color: var(--color-text);
+}
+
 #quest-title::placeholder,
 #quest-description::placeholder,
 #new-category::placeholder {
@@ -543,7 +568,7 @@ fieldset.quest-field > legend {
   color: var(--color-danger);
 }
 
-.quest-priority-list label:has(> input[value="normal"]) {
+.quest-priority-list label:has(> input[value="medium"]) {
   color: var(--color-warning);
 }
 
@@ -1199,4 +1224,69 @@ fieldset.quest-field > legend {
   display: none;
 }
 
+}
+/* 토스트 */
+#quest-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  z-index: 100;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-success);
+  border-radius: 10px;
+  font-size: 12px;
+  transition: opacity 0.2s;
+  opacity: 0;
+}
+
+#quest-toast.is-visible {
+  opacity: 1;
+}
+
+/* 모달 반응형 모바일 */
+@media (max-width: 768px) {
+  #quest-create-dialog,
+  #quest-detail-dialog {
+    position: fixed;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+  }
+
+  #quest-create-dialog .modal-header h2 {
+    font-size: 20px;
+  }
+
+  #quest-create-dialog .modal-header p,
+  #quest-create-dialog .quest-field-meta > p,
+  #quest-category-help > span {
+    display: none;
+  }
+
+  .quest-field-meta {
+    justify-content: flex-end;
+  }
+
+  #quest-create-dialog .quest-category-add > button {
+    padding: 12px 20px;
+  }
+
+  #quest-create-dialog .quest-priority-list,
+  #quest-create-dialog .quest-field-row {
+    gap: 8px;
+  }
+
+  #quest-detail-action-row:first-child {
+    grid-template-columns: 1fr 1fr;
+  }
 }
