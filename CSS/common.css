@@ -175,6 +175,7 @@
   max-width: 1392px;
   height: 211px;
   padding: 11px;
+
   box-sizing: border-box;
   border-radius: 14px;
   background-color: var(--color-surface);
@@ -261,41 +262,6 @@
   align-items: center;
 }
 
-.progress-bar progress {
-  grid-column: 1 / -1;
-
-  width: 100%;
-  height: 8px;
-
-  appearance: none;
-  border: none;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.progress-bar progress::-webkit-progress-bar {
-  background-color: var(--color-border);
-  border-radius: 10px;
-}
-
-.progress-bar progress::-webkit-progress-value {
-  background-color: var(--color-primary);
-  border-radius: 10px;
-}
-
-.progress-bar progress::-moz-progress-bar {
-  background-color: var(--color-primary);
-  border-radius: 10px;
-}
-
-.progress-percent {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
-  font-size: 12px;
-  font-weight: 700;
-  columns: var(--color-primary);
-}
 
 .progress-caption {
   grid-column: 1 / -1;
@@ -303,6 +269,52 @@
   font-size: 12px;
   color: var(--color-muted);
 }
+.progress {
+  overflow: hidden;
+  width: 100%;
+  height: 7px;
+  background-color: #3B3754;
+  border-radius: 6px;
+}
+
+.progress__bar {
+  width: 0%;
+  height: 100%;
+  background-color: #A78BFA;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+.progress-percent {
+  grid-column: 2;
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-primary);
+  text-align: right;
+}
+/* 공동 푸터 */
+.footer-container {
+   display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: 1440px;
+    width: 100%;
+    height: 98px;
+
+    padding: 0 48px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.footer-text1 {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.footer-text2 {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+-------------------------------------------------------------------------------
 
 /* 모달 레이아웃 */
 #quest-create-dialog,
@@ -910,4 +922,281 @@ fieldset.quest-field > legend {
 .modal-actions .abandon {
   background-color: #502b40;
   color: var(--color-danger);
+}
+
+
+
+
+/* PC에서는 모바일 전용 요소 숨기기 */
+.logout-icon {
+  display: none;
+}
+
+
+/* 모바일 */
+@media (max-width: 768px) {
+
+ 
+  .hero-section {
+  flex-direction: column;
+  width: 100%;
+  height: 304px;
+}
+.main-container {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+  .logo-link {
+    gap: 6px;
+  }
+
+  .logo-link svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .logo-name {
+    font-size: 12px;
+  }
+
+  .menu-bar,
+  .quest-button {
+    display: none;
+  }
+
+  .right-buttons {
+    width: auto;
+    height: auto;
+    padding: 0;
+  }
+
+  .logout-button {
+    width: 45px;
+    height: 35px;
+    max-width: none;
+    border-radius: 12px;
+  }
+
+  .logout-text {
+    display: none;
+  }
+
+  .logout-icon {
+    display: block;
+  }
+
+  .intro-container {
+    display: none;
+  }
+
+ 
+ /* 모바일 텍스트 정렬 */
+
+
+.meda-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+  /* 캐릭터와 상자는 가로 배치 */
+  .hero-images {
+  flex-direction: row;
+  width: 100%;
+  height: auto;
+  gap: 40px;
+  margin-bottom: 24px;
+}
+
+
+/* 캐릭터 이미지 크기 */
+.hero-images img:first-child {
+  width: 62px;
+  height: 80px;
+  flex: 0 0 72px;
+  object-fit: contain;
+}
+
+/* 상자 */
+.hero-images img:nth-child(2) {
+  width: 75px;
+  height: 63px;
+  flex: 0 0 90px;
+  object-fit: contain;
+}
+
+.hero-right {
+  width: 100%;
+  height: auto;
+}
+  
+
+.edit-goal-text {
+  display: none;
+}
+.hero-top-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-category {
+  font-size: 8px;
+  margin: 0;
+}
+
+.hero-title {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0;
+}
+.hero-category  {
+  font-size: 8px;
+}
+.hero-title {
+  font-size: 20px;
+}
+.progress-caption {
+  font-size: 10px;
+}
+.progress-percent {
+  font-size: 10px;
+}
+.hero-top {
+  position: relative;
+  width: 100%;
+}
+
+.hero-top-right-button {
+  display: flex;
+  position: absolute;
+  top: 28px;
+  right: 0;
+
+  width: 40px;
+  height: 40px;
+  padding: 0;
+
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.edit-goal-text {
+  display: none;
+}
+.footer-container{
+  display: none;
+}
+
+/* 카드 내부 내용만 아래로 이동 */
+.hero-images,
+.hero-right {
+  transform: translateY(13px);
+}
+}
+
+@media (min-width: 769px) and (max-width: 1140px) {
+
+  /* 헤더 */
+  .header-outline {
+    padding: 0 24px;
+    gap: 16px;
+  }
+
+  .logo-name {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .logo-link {
+    gap: 4px;
+  }
+
+  .logo-link svg {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+  }
+
+  .menu-bar {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    max-width: 400px;
+  }
+
+  .menu {
+    min-width: 0;
+    width: auto;
+    gap: 4px;
+  }
+
+  .menu-text {
+    font-size: 11px;
+  }
+
+  .right-buttons {
+    width: auto;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+/* 히어로 영역 */
+.hero-section {
+  height: auto;
+  min-height: 211px;
+}
+
+.hero-images {
+  width: 280px;
+  gap: 32px;
+}
+
+.hero-right {
+  height: auto;
+  min-width: 0;
+}
+
+/* 문구와 버튼 영역 */
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+
+.hero-top-left {
+  min-width: 0;
+}
+
+.hero-title {
+  font-size: 21px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* 해금 보상 수정 버튼 */
+.hero-top-right-button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 8px 10px;
+}
+
+
+.quest-text {
+  white-space: nowrap;
+}
+.quest-button {
+  width: 100%;
+  max-width: 134px;
+  min-width: 105px;
+  flex-shrink: 1;
+}
+
+.logout-button {
+  display: none;
+}
+
 }
