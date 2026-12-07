@@ -151,16 +151,26 @@
               <img src="./assets/frame-img.png" alt="profile-png" />
             </div>
             <div class="profile-name">
-              <p class="name-one">서성원</p>
+              <div class="name-name">
+                <p class="name-one">서성원</p>
+              </div>
               <h2 class="name-two">노는 게 제1조아</h2>
               <p class="name-three">오늘도 나의 속도로 레벨 업!</p>
             </div>
+            <div class="profile-name-media">
+              <h2>오늘도 모험 중!</h2>
+              <p>나만의 페이스로,하나씩 클리어해요.</p>
+            </div>
             <div class="profile-frame-two">
               <div class="description-one">
-                <p class="achievement-section">전체 달성률</p>
-                <span class="achievement-percent">42%</span>
-                <div class="progress-info">
-                  <div class="progress-bar"></div>
+                <div class="achievement-more">
+                  <div class="achievement-text">
+                    <p class="achievement-section">전체 달성률</p>
+                    <span class="achievement-percent">42%</span>
+                  </div>
+                  <div class="progress-info">
+                    <div class="progress-bar"></div>
+                  </div>
                 </div>
                 <div class="category">
                   <p class="category-one">등록한 카테고리</p>
@@ -170,7 +180,7 @@
                   <p class="completed-one">완료한 할 일</p>
                   <p class="completed-number">5개</p>
                 </div>
-                <div class="repeat">
+                <button class="repeat">
                   <p class="repeat-one">매일 반복 퀘스트 관리</p>
                   <div class="arrow">
                     <svg
@@ -186,7 +196,7 @@
                       />
                     </svg>
                   </div>
-                </div>
+                </button>
                 <div class="local-storage">
                   <div class="storage-one">
                     <p class="storage-text">이 브라우저에 저장돼요</p>
@@ -202,52 +212,58 @@
         </div>
         <div class="category-achievement">
           <div class="category-submit">
-            <p>카테고리별 달성률</p>
-            <a href="index.html" class="view-all-quests">
-              <p class="all-quests">전체 퀘스트 보기</p>
-              <svg
-                width="14"
-                height="9"
-                viewBox="0 0 14 9"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M0 4.50063C0 4.36802 0.0526784 4.24085 0.146447 4.14708C0.240215 4.05331 0.367392 4.00063 0.5 4.00063H12.293L9.146 0.854632C9.05211 0.760745 8.99937 0.633407 8.99937 0.500632C8.99937 0.367856 9.05211 0.240518 9.146 0.146631C9.23989 0.0527448 9.36722 3.1283e-09 9.5 0C9.63278 -3.1283e-09 9.76011 0.0527449 9.854 0.146631L13.854 4.14663C13.9006 4.19308 13.9375 4.24825 13.9627 4.309C13.9879 4.36974 14.0009 4.43486 14.0009 4.50063C14.0009 4.5664 13.9879 4.63152 13.9627 4.69226C13.9375 4.75301 13.9006 4.80819 13.854 4.85463L9.854 8.85463C9.76011 8.94852 9.63278 9.00126 9.5 9.00126C9.36722 9.00126 9.23989 8.94852 9.146 8.85463C9.05211 8.76075 8.99937 8.63341 8.99937 8.50063C8.99937 8.36786 9.05211 8.24052 9.146 8.14663L12.293 5.00063H0.5C0.367392 5.00063 0.240215 4.94795 0.146447 4.85419C0.0526784 4.76042 0 4.63324 0 4.50063Z"
-                  fill-rule="evenodd"
-                  clip-rule="evenodd"
-                  fill="#A78BFA"
-                />
-              </svg>
-            </a>
+            <p class="category-name">카테고리별 달성률</p>
+            <div class="all-quests-see">
+              <a href="index.html" class="view-all-quests">
+                <p class="all-quests">전체 퀘스트 보기</p>
+                <svg
+                  width="14"
+                  height="9"
+                  viewBox="0 0 14 9"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M0 4.50063C0 4.36802 0.0526784 4.24085 0.146447 4.14708C0.240215 4.05331 0.367392 4.00063 0.5 4.00063H12.293L9.146 0.854632C9.05211 0.760745 8.99937 0.633407 8.99937 0.500632C8.99937 0.367856 9.05211 0.240518 9.146 0.146631C9.23989 0.0527448 9.36722 3.1283e-09 9.5 0C9.63278 -3.1283e-09 9.76011 0.0527449 9.854 0.146631L13.854 4.14663C13.9006 4.19308 13.9375 4.24825 13.9627 4.309C13.9879 4.36974 14.0009 4.43486 14.0009 4.50063C14.0009 4.5664 13.9879 4.63152 13.9627 4.69226C13.9375 4.75301 13.9006 4.80819 13.854 4.85463L9.854 8.85463C9.76011 8.94852 9.63278 9.00126 9.5 9.00126C9.36722 9.00126 9.23989 8.94852 9.146 8.85463C9.05211 8.76075 8.99937 8.63341 8.99937 8.50063C8.99937 8.36786 9.05211 8.24052 9.146 8.14663L12.293 5.00063H0.5C0.367392 5.00063 0.240215 4.94795 0.146447 4.85419C0.0526784 4.76042 0 4.63324 0 4.50063Z"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    fill="#A78BFA"
+                  />
+                </svg>
+              </a>
+            </div>
           </div>
           <section class="achievement-charts">
             <div class="study-more">
               <div class="study-one">
-                <div class="study-ikon">
-                  <svg
-                    width="22"
-                    height="19"
-                    viewBox="0 0 22 19"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M10.7998 17.3C13.7998 15.3 17.7998 15.3 20.7998 17.3V2.29999C17.7998 0.299988 13.7998 0.299988 10.7998 2.29999C7.7998 0.299988 3.7998 0.299988 0.799805 2.29999V17.3C3.7998 15.3 7.7998 15.3 10.7998 17.3ZM10.7998 2.29999V17.3"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke="#A78BFA"
-                    />
-                  </svg>
+                <div class="study-info">
+                  <div class="study-ikon">
+                    <svg
+                      width="22"
+                      height="19"
+                      viewBox="0 0 22 19"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M10.7998 17.3C13.7998 15.3 17.7998 15.3 20.7998 17.3V2.29999C17.7998 0.299988 13.7998 0.299988 10.7998 2.29999C7.7998 0.299988 3.7998 0.299988 0.799805 2.29999V17.3C3.7998 15.3 7.7998 15.3 10.7998 17.3ZM10.7998 2.29999V17.3"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#A78BFA"
+                      />
+                    </svg>
+                  </div>
+                  <div class="study-text">
+                    <p class="study-text-one">공부</p>
+                    <p class="is-completed">완료 1 / 전체 3</p>
+                  </div>
                 </div>
-                <div class="study-text">
-                  <p class="study-text-one">공부</p>
-                  <p class="is-completed">완료 1 / 전체 3</p>
-                </div>
-                <div class="study-progress">
-                  <div class="progress-bar-one">
-                    <div class="study-bar"></div>
+                <div class="study-barda">
+                  <div class="study-progress">
+                    <div class="progress-bar-one">
+                      <div class="study-bar"></div>
+                    </div>
                   </div>
                   <p class="study-percent">33%</p>
                 </div>
@@ -256,69 +272,76 @@
 
             <div class="study-work">
               <div class="work-one">
-                <div class="work-ikon">
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M5 7H19C20.1046 7 21 7.89543 21 9V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V9C3 7.89543 3.89543 7 5 7Z"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke="#A78BFA"
-                    />
-                    <path
-                      d="M8 7V3H16V7M3 12H21M11 12V15H13V12"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke="#A78BFA"
-                    />
-                  </svg>
-                </div>
-                <div class="work-text">
-                  <p class="work-text-two">업무</p>
-                  <p class="is-completed-two">완료 2 / 전체 4</p>
-                </div>
-                <div class="work-progress">
-                  <div class="progress-bar-two">
-                    <div class="work-bar"></div>
+                <div class="work-info">
+                  <div class="work-ikon">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M5 7H19C20.1046 7 21 7.89543 21 9V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V9C3 7.89543 3.89543 7 5 7Z"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#A78BFA"
+                      />
+                      <path
+                        d="M8 7V3H16V7M3 12H21M11 12V15H13V12"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#A78BFA"
+                      />
+                    </svg>
                   </div>
-                  <p class="work-percent">50%</p>
+                  <div class="work-text">
+                    <p class="work-text-two">업무</p>
+                    <p class="is-completed-two">완료 2 / 전체 4</p>
+                  </div>
                 </div>
+                <div class="work-barda">
+                  <div class="work-progress">
+                    <div class="progress-bar-two">
+                      <div class="work-bar"></div>
+                    </div>
+                 </div>
+                 <p class="work-percent">50%</p>
               </div>
             </div>
 
             <div class="daily-life-more">
               <div class="daily-life-one">
-                <div class="daily-life-ikon">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M6.7998 18.8V10.8H12.7998V18.8M0.799805 7.79999L9.7998 0.799988L18.7998 7.79999V18.8H0.799805V7.79999Z"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke="#BEF264"
-                    />
-                  </svg>
+                <div class="daily-info">
+                  <div class="daily-life-ikon">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M6.7998 18.8V10.8H12.7998V18.8M0.799805 7.79999L9.7998 0.799988L18.7998 7.79999V18.8H0.799805V7.79999Z"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#BEF264"
+                      />
+                    </svg>
+                  </div>
+                  <div class="daily-life-text">
+                    <p class="daily-life-text-three">일상</p>
+                    <p class="is-completed-three">완료 1 / 전체 1</p>
+                  </div>
                 </div>
-                <div class="daily-life-text">
-                  <p class="daily-life-text-three">일상</p>
-                  <p class="is-completed-three">완료 1 / 전체 1</p>
-                </div>
-                <div class="daily-life-progress">
-                  <div class="progress-bar-three">
-                    <div class="daily-life-bar"></div>
+                <div class="daily-barda">
+                  <div class="daily-life-progress">
+                    <div class="progress-bar-three">
+                     <div class="daily-life-bar"></div>
+                    </div>
                   </div>
                   <p class="daily-life-percent">100%</p>
                 </div>
@@ -327,30 +350,34 @@
 
             <div class="health-more">
               <div class="health-one">
-                <div class="health-ikon">
-                  <svg
-                    width="20"
-                    height="18"
-                    viewBox="0 0 20 18"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M17.9409 2.06837C14.9409 -0.931632 10.9409 2.06837 9.94094 4.06837C8.94094 2.06837 4.94094 -0.931632 1.94094 2.06837C-1.05906 5.06837 1.94094 10.0684 9.94094 17.0684C17.9409 10.0684 20.9409 5.06837 17.9409 2.06837Z"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke="#A78BFA"
-                    />
-                  </svg>
+                <div class="health-info">
+                  <div class="health-ikon">
+                    <svg
+                      width="20"
+                      height="18"
+                      viewBox="0 0 20 18"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M17.9409 2.06837C14.9409 -0.931632 10.9409 2.06837 9.94094 4.06837C8.94094 2.06837 4.94094 -0.931632 1.94094 2.06837C-1.05906 5.06837 1.94094 10.0684 9.94094 17.0684C17.9409 10.0684 20.9409 5.06837 17.9409 2.06837Z"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#A78BFA"
+                      />
+                    </svg>
+                  </div>
+                  <div class="health-text">
+                    <p class="health-text-four">건강</p>
+                    <p class="is-completed-four">완료 1 / 전체 3</p>
+                  </div>
                 </div>
-                <div class="health-text">
-                  <p class="health-text-four">건강</p>
-                  <p class="is-completed-four">완료 1 / 전체 3</p>
-                </div>
-                <div class="health-progress">
-                  <div class="progress-bar-four">
-                    <div class="health-bar"></div>
+                <div class="health-barda">
+                  <div class="health-progress">
+                    <div class="progress-bar-four">
+                      <div class="health-bar"></div>
+                    </div>
                   </div>
                   <p class="health-percent">33%</p>
                 </div>
@@ -359,46 +386,50 @@
 
             <div class="others-more">
               <div class="others-one">
-                <div class="others-ikon">
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M6 12C6 12.5523 5.55228 13 5 13C4.44772 13 4 12.5523 4 12C4 11.4477 4.44772 11 5 11C5.55228 11 6 11.4477 6 12Z"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke="#A78BFA"
-                    />
-                    <path
-                      d="M13 12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12C11 11.4477 11.4477 11 12 11C12.5523 11 13 11.4477 13 12Z"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke="#A78BFA"
-                    />
-                    <path
-                      d="M20 12C20 12.5523 19.5523 13 19 13C18.4477 13 18 12.5523 18 12C18 11.4477 18.4477 11 19 11C19.5523 11 20 11.4477 20 12Z"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke="#A78BFA"
-                    />
-                  </svg>
-                </div>
-                <div class="others-text">
-                  <p class="others-text-five">기타</p>
-                  <p class="is-completed-five">완료 1 / 전체 3</p>
-                </div>
-                <div class="others-progress">
-                  <div class="progress-bar-five">
-                    <div class="others-bar"></div>
+                <div class="others-info">
+                  <div class="others-ikon">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M6 12C6 12.5523 5.55228 13 5 13C4.44772 13 4 12.5523 4 12C4 11.4477 4.44772 11 5 11C5.55228 11 6 11.4477 6 12Z"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#A78BFA"
+                      />
+                      <path
+                        d="M13 12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12C11 11.4477 11.4477 11 12 11C12.5523 11 13 11.4477 13 12Z"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#A78BFA"
+                      />
+                      <path
+                        d="M20 12C20 12.5523 19.5523 13 19 13C18.4477 13 18 12.5523 18 12C18 11.4477 18.4477 11 19 11C19.5523 11 20 11.4477 20 12Z"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#A78BFA"
+                      />
+                    </svg>
                   </div>
-                  <p class="others-percent">
+                  <div class="others-text">
+                    <p class="others-text-five">기타</p>
+                    <p class="is-completed-five">완료 1 / 전체 3</p>
+                  </div>
+                </div>
+                <div class="others-barda">
+                  <div class="others-progress">
+                    <div class="progress-bar-five">
+                      <div class="others-bar"></div>
+                    </div>
+                    </div>
+                    <p class="others-percent">
                     <svg
                       width="5"
                       height="2"
@@ -410,40 +441,43 @@
                         d="M0.000164092 1.90799V-1.04904e-05H4.91416V1.90799H0.000164092Z"
                         fill="#A1A1B5"
                       />
-                    </svg>
-                  </p>
+                  </svg>
                 </div>
               </div>
             </div>
 
             <div class="side-projects-more">
               <div class="side-projects-one">
-                <div class="side-projects-ikon">
-                  <svg
-                    width="20"
-                    height="19"
-                    viewBox="0 0 20 19"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M0.799805 3.79999H7.7998L9.7998 6.79999H18.7998M0.799805 3.79999V17.8H18.7998V6.79999M0.799805 3.79999V0.799988H7.7998L9.7998 3.79999H18.7998V6.79999"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke="#A78BFA"
-                    />
-                  </svg>
-                </div>
-                <div class="side-projects-text">
-                  <p class="side-projects-text-six">공부</p>
-                  <p class="is-completed-six">완료 1 / 전체 3</p>
-                </div>
-                <div class="side-projects-progress">
-                  <div class="progress-bar-six">
-                    <div class="side-projects-bar"></div>
+                <div class="side-info">
+                  <div class="side-projects-ikon">
+                    <svg
+                      width="20"
+                      height="19"
+                      viewBox="0 0 20 19"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M0.799805 3.79999H7.7998L9.7998 6.79999H18.7998M0.799805 3.79999V17.8H18.7998V6.79999M0.799805 3.79999V0.799988H7.7998L9.7998 3.79999H18.7998V6.79999"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#A78BFA"
+                      />
+                    </svg>
                   </div>
-                  <p class="side-projects-percent">0%</p>
+                  <div class="side-projects-text">
+                    <p class="side-projects-text-six">사이드 프로젝트</p>
+                    <p class="is-completed-six">완료 1 / 전체 3</p>
+                  </div>
+                </div>
+                <div class="side-barda">
+                  <div class="side-projects-progress">
+                    <div class="progress-bar-six">
+                      <div class="side-projects-bar"></div>
+                    </div>
+                    </div>
+                    <p class="side-projects-percent">0%</p>
                 </div>
               </div>
             </div>
