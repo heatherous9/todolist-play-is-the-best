@@ -400,6 +400,10 @@ fieldset.quest-field > legend {
   font-size: 13px;
 }
 
+#quest-description {
+  color: var(--color-text);
+}
+
 #quest-title::placeholder,
 #quest-description::placeholder,
 #new-category::placeholder {
@@ -910,6 +914,28 @@ fieldset.quest-field > legend {
 .modal-actions .abandon {
   background-color: #502b40;
   color: var(--color-danger);
+}
+/* 토스트 */
+#quest-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  z-index: 100;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-success);
+  border-radius: 10px;
+  font-size: 12px;
+  transition: opacity 0.2s;
+  opacity: 0;
+}
+
+#quest-toast.is-visible {
+  opacity: 1;
 }
 
 /* 모달 반응형 모바일 */
