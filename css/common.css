@@ -343,7 +343,8 @@
 /* 모달 레이아웃 */
 #quest-create-dialog,
 #quest-detail-dialog,
-#quest-reward-dialog {
+#quest-reward-dialog,
+#quest-repeat-dialog {
   margin: auto;
   width: 580px;
   background-color: var(--color-surface);
@@ -352,7 +353,8 @@
   border-radius: 20px;
 }
 
-#quest-delete-dialog {
+#quest-delete-dialog,
+#quest-repeat-delete-dialog {
   margin: auto;
   width: 380px;
   background-color: var(--color-surface);

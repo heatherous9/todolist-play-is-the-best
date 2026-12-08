@@ -101,3 +101,26 @@ function addDueRepeatQuests(todos, throughDate) {
 function loadVisibleTodos(todos = loadTodos()) {
   return todos.filter((todo) => !todo.repeatRuleOnly);
 }
+
+function stopRepeat(id) {
+  // 확인하는 사이에 다른 탭에서 바꿨을수도 있으니깐 다시 읽어오기
+  const todos = loadTodos();
+  const source = todos.find(
+    (todo) => String(todo.id) === id && isRepeatSource(todo),
+  );
+  if (!source) return;
+
+  // 같은 제목이 있을수도 있으니깐 원본 아이디로 찾아서 반복만 끄기
+  for (const todo of todos) {
+    if (todo === source || todo.repeatSourceId === source.id) {
+      todo.repeat = false;
+    }
+  }
+
+  // 원본은 이미 지웠고 반복 규칙만 남겨뒀으면 이제 규칙도 지워주기
+  if (source.repeatRuleOnly) {
+    saveTodos(todos.filter((todo) => todo !== source));
+  } else {
+    saveTodos(todos);
+  }
+}

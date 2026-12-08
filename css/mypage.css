@@ -1128,3 +1128,43 @@
 }
 
 /* 모달 바깥 배경 */
+
+/* 매일 반복 퀘스트 관리 */
+#repeat-list {
+  display: grid;
+  gap: 10px;
+}
+
+#repeat-list .quest-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--color-card);
+  border-radius: 10px;
+}
+
+#repeat-list h3,
+#repeat-stop-name {
+  overflow-wrap: anywhere;
+}
+
+#repeat-list p,
+#repeat-empty,
+#quest-repeat-delete-dialog p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+#quest-repeat-dialog button {
+  color: var(--color-text);
+  flex-shrink: 0;
+  padding: 8px;
+  font-size: 14px;
+}
+
+#repeat-list .stop-btn {
+  color: var(--color-danger);
+}

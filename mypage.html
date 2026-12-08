@@ -173,7 +173,7 @@
                 <p class="achievement-media-2">전체 달성률</p>
                 <p class="achievement-media-percent">42%</p>
               </div>
-              <button class="repeat-media">
+              <button type="button" class="repeat-media" data-open-quest-repeat>
                 <p class="repeat-media-2">매일 반복 퀘스트 관리</p>
                 <div class="arrow-2">
                   <svg
@@ -210,7 +210,7 @@
                   <p class="completed-one">완료한 할 일</p>
                   <p class="completed-number">5개</p>
                 </div>
-                <button class="repeat">
+                <button type="button" class="repeat" data-open-quest-repeat>
                   <p class="repeat-one">매일 반복 퀘스트 관리</p>
                   <div class="arrow">
                     <svg
@@ -818,26 +818,46 @@
       </form>
     </dialog>
     <!-- 매일 반복 퀘스트 관리 모달 -->
-    <dialog id="quest-modal" aria-labelledby="quest-modal-title">
-      <!-- 모달 제목 -->
-      <div class="modal-header">
-        <h2 id="quest-modal-title">매일 반복 퀘스트 관리</h2>
-        <button class="close-btn" id="closeModal" type="button">✕</button>
-      </div>
-      <p class="modal-description">
-        매일 접속하면 오늘의 퀘스트가 새로 생성돼요.
-      </p>
-
-      <!-- 퀘스트 목록 -->
-      <div class="quest-card">
-        <div class="quest-info">
-          <h3>알고리즘 문제 2개 풀기</h3>
-          <p>공부 · S등급 높음</p>
+    <dialog id="quest-repeat-dialog" aria-labelledby="quest-repeat-title">
+      <div class="modal-container">
+        <div class="modal-header">
+          <div>
+            <h2 id="quest-repeat-title">매일 반복 퀘스트 관리</h2>
+            <p>매일 접속하면 오늘의 퀘스트가 새로 생성돼요.</p>
+          </div>
+          <button type="button" data-close-quest>닫기</button>
         </div>
-        <button class="stop-btn">반복 종료</button>
+        <p id="repeat-empty">매일 반복하는 퀘스트가 없어요.</p>
+        <ul id="repeat-list"></ul>
+        <template id="repeat-card">
+          <li class="quest-card">
+            <div>
+              <h3></h3>
+              <p></p>
+            </div>
+            <button type="button" class="stop-btn">반복 종료</button>
+          </li>
+        </template>
       </div>
     </dialog>
+
     <!-- 매일 반복 종료 확인 모달 -->
-    <dialog></dialog>
+    <dialog id="quest-repeat-delete-dialog" aria-labelledby="repeat-stop-title">
+      <div class="modal-container">
+        <h2 id="repeat-stop-title">매일 반복을 종료할까요?</h2>
+        <strong id="repeat-stop-name"></strong>
+        <p>이미 등록한 퀘스트와 완료 기록은 그대로 남아요.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" data-close-quest>취소</button>
+        <button
+          type="button"
+          id="repeat-stop"
+          class="modal-button-right abandon"
+        >
+          반복 종료
+        </button>
+      </div>
+    </dialog>
   </body>
 </html>
