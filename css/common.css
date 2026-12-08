@@ -665,6 +665,10 @@ fieldset.quest-field > legend {
   transform: translateX(18px);
   background: var(--color-primary);
 }
+#repeat:disabled ~ label {
+  cursor: default;
+  color: var(--color-muted);
+}
 #repeat:focus-visible ~ label {
   outline: 2px solid var(--color-primary);
   outline-offset: 4px;
@@ -843,18 +847,19 @@ fieldset.quest-field > legend {
   gap: 12px;
 }
 
-#quest-detail-action-row {
+.quest-detail-action-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
-#quest-detail-action-row:first-child {
+.quest-detail-action-row:first-child {
   grid-template-columns: 1fr 2fr;
 }
 
-#quest-detail-action-row > button,
-#quest-detail-action-row > select {
+.quest-detail-action-row > button,
+.quest-detail-action-row > select {
+  color: var(--color-text);
   height: 44px;
   padding: 8px;
   border-radius: 10px;
@@ -863,25 +868,25 @@ fieldset.quest-field > legend {
   font-size: 13px;
   transition: background-color 0.2s ease;
 }
-#quest-detail-action-row > button:hover {
+.quest-detail-action-row > button:hover {
   background-color: #423e61;
 }
 
-#quest-detail-action-row:first-child > button {
+.quest-detail-action-row:first-child > button {
   background: var(--color-primary);
   color: var(--color-background);
   transition: background-color 0.2s ease;
 }
-#quest-detail-action-row:first-child > button:hover {
+.quest-detail-action-row:first-child > button:hover {
   background-color: #bda6ff;
 }
 
-#quest-detail-action-row:last-child > button:last-child {
+.quest-detail-action-row:last-child > button:last-child {
   background: #502b40;
   color: var(--color-danger);
   transition: background-color 0.2s ease;
 }
-#quest-detail-action-row:last-child > button:last-child:hover {
+.quest-detail-action-row:last-child > button:last-child:hover {
   background-color: #65364f;
   color: #ff9aab;
 }
@@ -1422,7 +1427,7 @@ fieldset.quest-field > legend {
     gap: 8px;
   }
 
-  #quest-detail-action-row:first-child {
+  .quest-detail-action-row:first-child {
     grid-template-columns: 1fr 1fr;
   }
 
