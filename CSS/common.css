@@ -1336,4 +1336,23 @@ fieldset.quest-field > legend {
   #quest-detail-action-row:first-child {
     grid-template-columns: 1fr 1fr;
   }
+
+  #quest-create-dialog {
+    max-height: none;
+  }
+
+  #quest-create-dialog > form {
+    max-height: calc(100dvh - 20px);
+  }
+
+  #quest-create-dialog .modal-container {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  #quest-create-dialog .modal-actions {
+    flex-shrink: 0;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
 }
