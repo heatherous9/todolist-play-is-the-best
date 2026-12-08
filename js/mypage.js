@@ -125,3 +125,73 @@ window.addEventListener("storage", (event) => {
     renderRepeatList();
   }
 });
+// localStorage에서 데이터 가져오기
+const projects = JSON.parse(localStorage.getItem("projects")) || [];
+
+// 기타 데이터
+const others = projects.filter((item) => item.category === "기타");
+
+// 사이드 프로젝트 데이터
+const sideProjects = projects.filter(
+  (item) => item.category === "사이드 프로젝트",
+);
+
+// 기타 영역 업데이트
+function updateOthers() {
+  const section = document.querySelector(".others-more");
+  const count = document.querySelector(".is-completed-five");
+
+  // 데이터가 없으면 숨기기
+  if (others.length === 0) {
+    section.style.display = "none";
+    return;
+  }
+
+  // 데이터가 있으면 표시
+  section.style.display = "block";
+
+  const total = others.length;
+
+  const completed = others.filter((item) => item.completed === true).length;
+
+  const percent = Math.round((completed / total) * 100);
+
+  // 완료 개수 / 전체 개수 변경
+  count.textContent = `완료 ${completed} / 전체 ${total}`;
+
+  // 기존 진행률 함수 사용
+  updateProgress(bar6, output6, percent);
+}
+
+// 사이드 프로젝트 영역 업데이트
+function updateSideProjects() {
+  const section = document.querySelector(".side-projects-more");
+  const count = document.querySelector(".is-completed-six");
+
+  // 데이터가 없으면 숨기기
+  if (sideProjects.length === 0) {
+    section.style.display = "none";
+    return;
+  }
+
+  // 데이터가 있으면 표시
+  section.style.display = "block";
+
+  const total = sideProjects.length;
+
+  const completed = sideProjects.filter(
+    (item) => item.completed === true,
+  ).length;
+
+  const percent = Math.round((completed / total) * 100);
+
+  // 완료 개수 / 전체 개수 변경
+  count.textContent = `완료 ${completed} / 전체 ${total}`;
+
+  // 기존 진행률 함수 사용
+  updateProgress(bar7, output7, percent);
+}
+
+// 함수 실행
+updateOthers();
+updateSideProjects();
