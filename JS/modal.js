@@ -107,23 +107,42 @@ if (questCreateForm) {
     }
 
     // 폼에 입력한 값으로 퀘스트 객체 하나 만들기
+    const todos = loadTodos();
+    const editQuestId = questCreateForm.dataset.editQuestId;
+    const editIndex = todos.findIndex(
+      (item) => String(item.id) === editQuestId,
+    );
+    const previousTodo = todos[editIndex];
+
+    if (editQuestId && !previousTodo) {
+      showToast("이미 삭제된 퀘스트예요.", "error", questCreateDialog);
+      return;
+    }
+
     const todo = {
-      id: crypto.randomUUID(),
-      title: title,
+      ...previousTodo,
+      id: previousTodo?.id ?? crypto.randomUUID(),
+      title,
       description: formData.get("description") || "",
-      category: formData.get("category") || "공부",
+      category: formData.get("category") || previousTodo?.category || "공부",
       priority: formData.get("priority") || "medium",
-      questStatus: questStatus,
-      createdAt: timestamp,
+      questStatus,
+      createdAt: previousTodo?.createdAt ?? timestamp,
       updatedAt: timestamp,
-      completedAt: questStatus === "done" ? timestamp : null,
-      repeat: repeat,
-      endDate: endDate,
+      completedAt:
+        questStatus === "done"
+          ? (previousTodo?.completedAt ?? timestamp)
+          : null,
+      repeat,
+      endDate,
     };
 
-    // 기존 배열을 읽고 새 객체를 추가한 다음에 배열 저장
-    const todos = loadTodos();
-    todos.push(todo);
+    if (editQuestId) {
+      todos[editIndex] = todo;
+    } else {
+      todos.push(todo);
+    }
+
     saveTodos(todos);
 
     // 다음 등록할 땐 입력값 초기화시키기
@@ -134,7 +153,10 @@ if (questCreateForm) {
     document.getElementById("quest-title-count").textContent = "0";
 
     questCreateForm.closest("dialog").close();
-    showToast("새로운 퀘스트가 등록되었습니다!", "success");
+    showToast(
+      editQuestId ? "퀘스트를 수정했어요." : "새로운 퀘스트가 등록되었습니다!",
+      "success",
+    );
     document.dispatchEvent(new Event("quests:changed"));
   });
 }
@@ -379,4 +401,55 @@ confirmQuestDelete?.addEventListener("click", () => {
 
   document.dispatchEvent(new Event("quests:changed"));
   showToast("퀘스트를 포기했습니다.", "error");
+});
+
+// 수정하기
+const questEditButton = detailDialog?.querySelector("[data-edit-quest]");
+
+questEditButton?.addEventListener("click", () => {
+  const questId = detailDialog.dataset.questId;
+  const todo = loadTodos().find((item) => String(item.id) === questId);
+  if (!todo || !questCreateForm) return;
+
+  // 폼이 저장할때 어떤 퀘스트를 수정 중인지 id를 기억함
+  questCreateForm.dataset.editQuestId = todo.id;
+
+  const fields = questCreateForm.elements;
+  fields.namedItem("title").value = todo.title;
+  fields.namedItem("description").value = todo.description ?? "";
+  fields.namedItem("date").value = todo.endDate ?? "";
+  fields.namedItem("repeat").checked = Boolean(todo.repeat);
+  fields.namedItem("priority").value = todo.priority;
+
+  questCreateForm.querySelectorAll('[name="category"]').forEach((radio) => {
+    radio.checked = radio.value === todo.category;
+  });
+
+  const status = todo.questStatus ?? "todo";
+  questCreateForm.querySelector('[name="status"]').value = status;
+  questCreateForm.querySelector("#quest-status-text").textContent =
+    questDetailStatusLabels[status];
+  questCreateForm.querySelector("#quest-title-count").textContent =
+    todo.title.length;
+
+  document.getElementById("quest-create-title").textContent = "퀘스트 수정";
+  questCreateForm.querySelector('[type="submit"]').textContent = "저장하기";
+
+  detailDialog.close();
+  questCreateDialog.showModal();
+});
+
+// 수정창 닫으면 초기화
+questCreateDialog?.addEventListener("close", () => {
+  if (!questCreateForm?.dataset.editQuestId) return;
+
+  delete questCreateForm.dataset.editQuestId;
+  questCreateForm.reset();
+  questCreateForm.querySelector('[name="status"]').value = "todo";
+  questCreateForm.querySelector("#quest-status-text").textContent = "진행 예정";
+  questCreateForm.querySelector("#quest-title-count").textContent = "0";
+
+  document.getElementById("quest-create-title").textContent =
+    "새로운 퀘스트 등록";
+  questCreateForm.querySelector('[type="submit"]').textContent = "등록하기";
 });
