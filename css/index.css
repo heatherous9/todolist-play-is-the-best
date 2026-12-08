@@ -550,3 +550,286 @@
     flex: 1 1 100%;
   }
 }
+
+/* 모바일(mobile:390px) 검색,필터,정렬 모달 */
+@media (max-width: 390px) {
+  .filter-dialog {
+    width: 100%;
+    max-width: 390px;
+    max-height: 90dvh;
+    margin: auto auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 20px 20px 0 0;
+    background: var(--color-surface);
+    color: var(--color-text);
+    overflow-y: auto;
+  }
+
+  .filter-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+  }
+
+  .filter-dialog[open] {
+    animation: filter-sheet-up 0.25s ease-out;
+  }
+
+  @keyframes filter-sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .filter-dialog-inner {
+    padding: 12px 20px 28px;
+  }
+
+  .filter-handle {
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin: 0 auto 16px;
+    border-radius: 2px;
+    background: var(--color-border);
+  }
+
+  .filter-dialog .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .filter-dialog .modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .filter-dialog .modal-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .filter-dialog .modal-header button svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .filter-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-background);
+  }
+
+  .filter-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--color-text);
+    font-size: 13px;
+  }
+
+  .filter-search button {
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  .filter-group {
+    margin: 22px 0 0;
+  }
+
+  .filter-group h3 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .filter-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-chip {
+    padding: 9px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-background);
+    color: var(--color-muted);
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .filter-chip.is-active {
+    border-color: var(--color-primary);
+    background: rgba(167, 139, 250, 0.15);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .filter-seg-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .filter-seg {
+    height: 42px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-card);
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .filter-seg.is-active {
+    background: var(--color-primary);
+    color: var(--color-background);
+    font-weight: 700;
+  }
+
+  .filter-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .filter-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-primary);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .filter-check input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .filter-check-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--color-primary);
+    border-radius: 4px;
+    background: transparent;
+  }
+
+  .filter-check input:checked + .filter-check-box {
+    border-color: var(--color-muted);
+    background: var(--color-muted);
+  }
+
+  .filter-check input:checked + .filter-check-box::after {
+    content: "";
+    width: 4px;
+    height: 8px;
+    border: solid var(--color-background);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-0.5px, -0.5px);
+  }
+
+  .filter-sort-row {
+    margin-bottom: 14px;
+  }
+
+  #filter-sort-key {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-card);
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-align-last: center;
+    cursor: pointer;
+  }
+
+  .filter-wide-button {
+    width: 100%;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-card);
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .filter-applied-tags {
+    display: none;
+  }
+
+  .filter-actions {
+    display: flex;
+    gap: 10px;
+    margin: 28px 0 0;
+    padding: 0;
+    border-top: 0;
+  }
+
+  #filter-reset-all {
+    flex: 0 0 auto;
+    height: 46px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-card);
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  #filter-apply {
+    flex: 1;
+    height: 46px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-primary);
+    color: var(--color-background);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+}

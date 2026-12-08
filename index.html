@@ -463,7 +463,7 @@
           <!-- 칸반보드 -->
           <div class="main-kanbanboard">
             <!-- 진행 예정-->
-            <article class="column main-column-todo is active">
+            <article class="column main-column-todo is-active">
               <header class="main-column-head">
                 <h3 class="main-column-title">진행 예정</h3>
                 <span class="main-column-count" id="mainCountTodo"></span>
@@ -1059,6 +1059,153 @@
         <button type="button" class="modal-button-right abandon">
           삭제하기
         </button>
+      </div>
+    </dialog>
+
+    <!-- mobile 검색 필터 정렬 모달 -->
+    <dialog
+      id="filter-dialog"
+      class="filter-dialog"
+      aria-labelledby="filter-title"
+    >
+      <div class="filter-dialog-inner">
+        <span class="filter-handle"></span>
+        <div class="modal-header">
+          <h2 id="filter-title">검색 · 필터 · 정렬</h2>
+          <button type="button" aria-label="필터창 닫기" data-close-filter>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-x"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- 검색 -->
+        <div class="filter-search">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M10.5 10.5L8.33002 8.32996"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="#A1A1B5"
+            />
+            <path
+              d="M9.5 5.5C9.5 7.70914 7.70914 9.5 5.5 9.5C3.29086 9.5 1.5 7.70914 1.5 5.5C1.5 3.29086 3.29086 1.5 5.5 1.5C7.70914 1.5 9.5 3.29086 9.5 5.5Z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="#A1A1B5"
+            />
+          </svg>
+          <input
+            type="text"
+            id="filter-search"
+            placeholder="제목·상세 내용 검색"
+          />
+          <button type="button" id="filter-search-clear">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-x"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+              />
+            </svg>
+          </button>
+        </div>
+        <!-- 카테고리 -->
+        <section class="filter-group">
+          <h3>카테고리</h3>
+          <div
+            class="filter-chip-list"
+            id="filter-category-list"
+            role="radiogroup"
+          ></div>
+        </section>
+        <!-- 우선순위 -->
+        <section class="filter-group">
+          <h3>우선순위</h3>
+          <div
+            class="filter-seg-list"
+            id="filter-priority-list"
+            role="radiogroup"
+          >
+            <button
+              type="button"
+              class="filter-seg is-active"
+              data-value="전체"
+              role="radio"
+            >
+              전체
+            </button>
+            <button type="button" class="filter-seg" data-value="높음">
+              높음
+            </button>
+            <button type="button" class="filter-seg" data-value="보통">
+              보통
+            </button>
+            <button type="button" class="filter-seg" data-value="낮음">
+              낮음
+            </button>
+          </div>
+        </section>
+        <!-- 퀘스트종류 -->
+        <section class="filter-group filter-check-list">
+          <label class="filter-check">
+            <input type="checkbox" id="filter-today" />
+            <span class="filter-check-box" aria-hidden="true"></span>
+            <span>오늘의 퀘스트</span>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" id="filter-repeat" />
+            <span class="filter-check-box" aria-hidden="true"></span>
+            <span>매일 반복 퀘스트</span>
+          </label>
+        </section>
+        <!-- 정렬 -->
+        <section class="filter-group">
+          <h3>정렬</h3>
+          <div class="filter-sort-row">
+            <select id="filter-sort-key">
+              <option value="priority">우선순위</option>
+              <option value="createdAt">등록일</option>
+              <option value="category">카테고리</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            class="filter-wide-button"
+            id="filter-sort-reset"
+          >
+            정렬만 초기화
+          </button>
+        </section>
+        <!-- 적용된 필터 -->
+        <ul class="filter-applied-tags" id="filter-applied-tags"></ul>
+        <div class="modal-actions filter-actions">
+          <button type="button" id="filter-reset-all">전체 초기화</button>
+          <button type="button" class="modal-button-right" id="filter-apply">
+            결과 0개 보기
+          </button>
+        </div>
       </div>
     </dialog>
     <!-- 퀘스트 등록 수정 삭제 토스트 -->
