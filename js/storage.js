@@ -60,7 +60,7 @@ function addDueRepeatQuests(todos, throughDate) {
   );
 
   for (const source of sources) {
-    const { repeatGeneratedThrough, ...questFields } = source;
+    const { repeatGeneratedThrough, repeatRuleOnly, ...questFields } = source; // 새로 생성하는 퀘스트에는 원본의 숨김 설정을 복사하지 않음
     const lastDate = repeatGeneratedThrough ?? source.endDate;
     const date = new Date(`${lastDate}T12:00:00`);
 
@@ -92,4 +92,10 @@ function addDueRepeatQuests(todos, throughDate) {
   }
 
   return changed;
+}
+
+// 반복 규칙으로만 남긴 원본은 목록과 통계에서 제외
+// 저장할 때는 반복 규칙이 사라지지 않도록 전체 목록 사용
+function loadVisibleTodos() {
+  return loadTodos().filter((todo) => !todo.repeatRuleOnly);
 }
