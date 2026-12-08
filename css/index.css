@@ -790,9 +790,9 @@
     font-weight: bold;
   }
   .filter-sort-hint {
-    margin:;
+    margin: 10px;
     color: var(--color-muted);
-    font-size:;
+    font-size: 10px;
   }
   .filter-wide-button {
     width: 100%;
