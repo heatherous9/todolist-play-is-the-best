@@ -948,12 +948,71 @@ fieldset.quest-field > legend {
 }
 
 /* PC에서는 모바일 전용 요소 숨기기 */
-.logout-icon {
+.logout-icon,
+.mobile-bottom-nav {
   display: none;
 }
 
 /* 모바일 */
-@media (max-width: 768px) {
+@media (max-width: 770px) {
+  /* 하단 메뉴바 */
+  body {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    z-index: 10;
+    inset-inline: 0;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    margin-inline: auto;
+    width: min(calc(100% - 24px), 600px);
+    padding: 12px;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+  }
+
+  .mobile-bottom-nav .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--color-muted);
+    font-size: 11px;
+  }
+
+  .mobile-bottom-nav .mobile-nav-item[aria-current="page"] {
+    color: var(--color-primary);
+  }
+
+  .mobile-bottom-nav .mobile-nav-item svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobile-nav-add {
+    justify-self: center;
+    transform: translateY(-20px);
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-background);
+  }
+
+  /* 하단 메뉴바 끝 */
+  .header-outline {
+    padding: 12px 20px;
+    height: auto;
+  }
+
   .hero-section {
     flex-direction: column;
     width: 100%;
@@ -1110,11 +1169,10 @@ fieldset.quest-field > legend {
   }
 }
 
-@media (min-width: 769px) and (max-width: 1140px) {
+@media (min-width: 771px) and (max-width: 1140px) {
   /* 헤더 */
   .header-outline {
-    padding: 0 24px;
-    gap: 16px;
+    gap: 8px;
   }
 
   .logo-name {

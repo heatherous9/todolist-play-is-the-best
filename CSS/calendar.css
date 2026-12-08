@@ -135,11 +135,16 @@ body > .calendar-page:only-child {
   align-items: center;
   justify-items: start;
   width: 100%;
-  min-height: 95px;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
   padding: 6px 10px;
   align-content: start;
   text-align: left;
   font-size: 14px;
+}
+.calendar-page .month.panel {
+  min-height: 0;
+  align-self: start;
 }
 @media (hover: hover) {
   .calendar-page .day:hover {
@@ -214,7 +219,7 @@ body > .calendar-page:only-child {
 
 /* 제목과 추가 버튼 사이에서 목록만 스크롤된다. */
 .calendar-page .day-panel {
-  height: 668px;
+  height: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -337,8 +342,30 @@ body > .calendar-page:only-child {
   background-color: #bda6ff;
 }
 
-@media (max-width: 768px) {
+.calendar-page .day-panel {
+  min-height: 0;
+  align-self: stretch;
+  contain: size;
+}
+
+@media (max-width: 1140px) {
   .calendar-page .calendar-layout {
     grid-template-columns: 1fr;
+  }
+
+  .calendar-page .day-panel {
+    contain: none;
+    height: auto;
+    min-height: 0;
+  }
+
+  .calendar-page .quest-list {
+    flex: none;
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
+
+  .calendar-page .add {
+    margin-top: 10px;
   }
 }
