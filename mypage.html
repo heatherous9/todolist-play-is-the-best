@@ -461,20 +461,7 @@
                       <div class="others-bar"></div>
                     </div>
                   </div>
-                  <p class="others-percent">
-                    <svg
-                      width="5"
-                      height="2"
-                      viewBox="0 0 5 2"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M0.000164092 1.90799V-1.04904e-05H4.91416V1.90799H0.000164092Z"
-                        fill="#A1A1B5"
-                      />
-                    </svg>
-                  </p>
+                  <p class="others-percent">0%</p>
                 </div>
               </div>
             </div>
@@ -509,8 +496,8 @@
                     <div class="progress-bar-six">
                       <div class="side-projects-bar"></div>
                     </div>
-                    <p class="side-projects-percent">0%</p>
                   </div>
+                  <p class="side-projects-percent">0%</p>
                 </div>
               </div>
             </div>
@@ -837,23 +824,70 @@
     <dialog id="quest-repeat-dialog" aria-labelledby="quest-repeat-title">
       <div class="modal-container">
         <div class="modal-header">
-          <div>
-            <h2 id="quest-repeat-title">매일 반복 퀘스트 관리</h2>
-            <p>매일 접속하면 오늘의 퀘스트가 새로 생성돼요.</p>
-          </div>
-          <button type="button" data-close-quest>닫기</button>
+          <h2 id="quest-repeat-title">매일 반복 퀘스트 관리</h2>
+          <button type="button" aria-label="등록창 닫기" data-close-quest>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-x preview-icon"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
         </div>
-        <p id="repeat-empty">매일 반복하는 퀘스트가 없어요.</p>
-        <ul id="repeat-list"></ul>
-        <template id="repeat-card">
-          <li class="quest-card">
-            <div>
-              <h3></h3>
-              <p></p>
+        <div id="quest-reward-form" class="quest-field">
+          <p class="quest-reward-name">
+            매일 접속하면 오늘의 퀘스트가 새로 생성돼요.
+          </p>
+        </div>
+        <div class="reward-box">
+          <div class="reward-box-1">
+            <div class="reward-box-text">
+              <span class="reward-text-1">알고리즘 문제 2개 풀기</span>
+              <p class="reward-text1">공부 · S등급 높음</p>
             </div>
-            <button type="button" class="stop-btn">반복 종료</button>
-          </li>
-        </template>
+            <button class="reward-button-modal">
+              <p class="reward-btu">반복종료</p>
+            </button>
+          </div>
+          <div class="reward-box-2">
+            <div class="reward-box-tex2">
+              <span class="reward-text-2">물 2리터 마시기</span>
+              <p class="reward-text2">건강 · B등급 낮음</p>
+            </div>
+            <button class="reward-button-modal">
+              <p class="reward-btu">반복종료</p>
+            </button>
+          </div>
+          <div class="reward-box-3">
+            <div class="reward-box-tex3">
+              <span class="reward-text-3">저녁 스트레칭 15분</span>
+              <p class="reward-text3">건강 · B등급 낮음</p>
+            </div>
+            <button class="reward-button-modal">
+              <p class="reward-btu">반복종료</p>
+            </button>
+          </div>
+        </div>
+        <div class="reward-f-text">
+          반복 종료 후에도 지난 날짜의 기록은 유지됩니다.
+        </div>
+        <div class="reward-xx">
+          <div class="reward-x-text">
+            <p class="reward-x-text1">아직 반복 퀘스트가 없어요.</p>
+            <p class="reward-x-text-2">
+              매일 지키고 싶은 작은 습관을 등록해 보세요.
+            </p>
+          </div>
+        </div>
       </div>
     </dialog>
 
