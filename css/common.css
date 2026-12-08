@@ -645,16 +645,12 @@ fieldset.quest-field > legend {
 
 .quest-repeat-help2 a {
   color: var(--color-primary);
-  display: flex;
+  display: inline-flex;
   gap: 4px;
   align-items: center;
 }
 .quest-repeat-help2 a:hover {
   text-decoration: underline;
-}
-
-.quest-repeat-help2 a svg {
-  display: flex;
 }
 
 .quest-checkbox input {
