@@ -324,6 +324,8 @@ function openQuestDetail(todo) {
   const statusLabel = questDetailStatusLabels[todo.questStatus];
 
   detailDialog.querySelector(".quest-detail-name").textContent = todo.title;
+  deleteDialog.querySelector(".quest-abandon-body > p > span").textContent =
+    todo.title;
   detailDialog.querySelector(".quest-detail-description").textContent =
     todo.description || "상세 내용이 없어요.";
   detailDialog.querySelector(".quest-detail-priority").textContent =
