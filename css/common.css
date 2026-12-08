@@ -83,6 +83,9 @@
   border-radius: 8px;
   transition: background-color 0.2s ease;
 }
+.menu svg {
+  color: var(--color-muted);
+}
 
 .menu:hover {
   background-color: var(--color-card);
@@ -634,9 +637,24 @@ fieldset.quest-field > legend {
 }
 
 #project-fields p,
-#quest-repeat-help {
+#quest-repeat-help,
+.quest-repeat-help2 {
   color: var(--color-muted);
   font-size: 12px;
+}
+
+.quest-repeat-help2 a {
+  color: var(--color-primary);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.quest-repeat-help2 a:hover {
+  text-decoration: underline;
+}
+
+.quest-repeat-help2 a svg {
+  display: flex;
 }
 
 .quest-checkbox input {
