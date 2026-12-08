@@ -279,10 +279,18 @@
           </div>
 
           <!--mobile전용 퀘스트 등록 버튼 -->
-          <button type="button" class="btn main-quest-button-mobile">
+          <button
+            type="button"
+            class="btn main-quest-button-mobile"
+            data-open-quest
+          >
             퀘스트등록
           </button>
-
+          <!--  JS로 채울 전체 개수 -->
+          <div class="main-quest-header">
+            <span id="mainTotalCount" class="main-total-count"></span>
+          </div>
+          <!-- 모바일 툴바 -->
           <div class="main-toolbar-mobile">
             <input
               type="text"
@@ -318,7 +326,7 @@
             </select>
             <button type="button" class="btn main-button-reset">초기화</button>
           </div>
-          <!-- [추가] 모바일 전용: 검색·필터 결과 / 상태 탭 -->
+          <!-- 모바일 전용: 검색·필터 결과 / 상태 탭 -->
           <p class="main-result-count">
             검색·필터 결과 <span id="mainResultCount"></span>개
           </p>
@@ -455,20 +463,25 @@
       </div>
     </main>
     <!-- 푸터 -->
-    </main>
 
     <!-- 하단메뉴코드 -->
-    <nav class="mobile-bottom-nav" >
+    <nav class="mobile-bottom-nav">
       <a href="./index.html" class="mobile-nav-item" aria-current="page">홈</a>
       <a href="./calendar.html" class="mobile-nav-item">캘린더</a>
-      <button type="button" class="mobile-nav-add" data-open-quest aria-label="퀘스트 등록">+</button>
+      <button
+        type="button"
+        class="mobile-nav-add"
+        data-open-quest
+        aria-label="퀘스트 등록"
+      >
+        +
+      </button>
       <a href="./stats.html" class="mobile-nav-item">통계</a>
       <a href="./mypage.html" class="mobile-nav-item">마이</a>
     </nav>
 
     <!-- 푸터 -->
-    <footer class="container footer-container">
-    
+
     <footer class="container footer-container">
       <p class="footer-text1">오늘도, 나의 속도로 모험하세요.</p>
       <p class="footer-text2">노는 게 제1조아 · PLAY QUEST</p>

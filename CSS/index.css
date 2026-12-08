@@ -353,6 +353,13 @@
     gap: 10px;
     width: 100%;
   }
+
+  .main-toolbar-mobile .main-toolbar-search {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    height: 46px;
+  }
   .main-quest {
     gap: 10px;
   }
@@ -382,6 +389,8 @@
 
   /* 제목 줄: "전체 N개"가 배지 없이 오른쪽 끝 글자 */
   .main-quest-head {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
   }
   .main-quest-title {
@@ -408,10 +417,13 @@
     display: inline-flex;
     align-items: center;
     gap: 12px;
+    height: 46px;
     background: var(--color-background);
     border: 1px solid var(--color-border);
     border-radius: 10px;
     font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .main-filter-button svg {
     width: 16px;
