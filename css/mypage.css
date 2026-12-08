@@ -162,6 +162,7 @@
 .storage-text-two {
   font-size: 11px;
   color: #a1a1b5;
+  white-space: nowrap;
 }
 /* 프로필 이름 간격 */
 .profile-name {
@@ -1127,44 +1128,70 @@
   }
 }
 
-/* 모달 바깥 배경 */
-
-/* 매일 반복 퀘스트 관리 */
-#repeat-list {
-  display: grid;
-  gap: 10px;
+/* 매일 반복 퀘스트 관리 모달 */
+.modal-container {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
 }
-
-#repeat-list .quest-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  background: var(--color-card);
-  border-radius: 10px;
+/* 모달 제목과 부제목 */
+#quest-repeat-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
 }
-
-#repeat-list h3,
-#repeat-stop-name {
-  overflow-wrap: anywhere;
-}
-
-#repeat-list p,
-#repeat-empty,
-#quest-repeat-delete-dialog p {
-  margin-top: 6px;
+.quest-reward-name {
   font-size: 13px;
   color: var(--color-muted);
 }
-
-#quest-repeat-dialog button {
+/* 모달 안에 내용물 */
+.reward-text-1,
+.reward-text-2,
+.reward-text-3 {
+  font-size: 16px;
   color: var(--color-text);
-  flex-shrink: 0;
-  padding: 8px;
-  font-size: 14px;
+}
+.reward-text1,
+.reward-text2,
+.reward-text3 {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+/* 반복종료 버튼 */
+.reward-btu {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-danger);
+}
+.reward-button-modal {
+  background-color: #502b40;
+  border-radius: 10px;
+  width: 130px;
+  height: 44px;
+}
+/* 퀘스트 텍스트 */
+.reward-box-text,
+.reward-box-tex2,
+.reward-box-tex3 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-#repeat-list .stop-btn {
-  color: var(--color-danger);
+/* 퀘스트 박스 */
+.reward-box-1,
+.reward-box-2,
+.reward-box-3 {
+  background-color: #2c2944;
+  width: 584px;
+  height: 116px;
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 16px 14px;
+  border-radius: 14px;
+}
+.reward-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
