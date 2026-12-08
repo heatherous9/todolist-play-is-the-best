@@ -1,34 +1,44 @@
-// 프로필에 있는 진행률
+/* ==========================================
+   프로필 진행률 요소
+========================================== */
+
+// 프로필 전체 진행률
 const bar1 = document.querySelector(".progress-bar");
 const output1 = document.querySelector(".achievement-percent");
 
-// 카테고리 달성률 공부
+// 공부
 const bar2 = document.querySelector(".progress-bar-one");
 const output2 = document.querySelector(".study-percent");
 
-// 카테고리 달성률 업무
+// 업무
 const bar3 = document.querySelector(".progress-bar-two");
 const output3 = document.querySelector(".work-percent");
 
-// 카테고리 달성률 일상
+// 일상
 const bar4 = document.querySelector(".progress-bar-three");
 const output4 = document.querySelector(".daily-life-percent");
 
-// 카테고리 달성률 건강
+// 건강
 const bar5 = document.querySelector(".progress-bar-four");
 const output5 = document.querySelector(".health-percent");
 
-// 카테고리 달성률 기타
+// 기타
 const bar6 = document.querySelector(".progress-bar-five");
 const output6 = document.querySelector(".others-percent");
 
-// 카테고리 달성률 사이드 프로젝트
+// 사이드 프로젝트
 const bar7 = document.querySelector(".progress-bar-six");
 const output7 = document.querySelector(".side-projects-percent");
 
-// 공통 함수
-// 공통 함수
+/* ==========================================
+   공통 함수
+========================================== */
+
 function updateProgress(bar, output, percent) {
+  if (!bar || !output) return;
+
+  percent = Math.max(0, Math.min(100, percent));
+
   bar.style.width = `${percent}%`;
   output.textContent = `${percent}%`;
 
@@ -41,56 +51,238 @@ function updateProgress(bar, output, percent) {
   }
 }
 
-// 상태별 진행률
-function changeStatus(bar, output, status) {
-  if (status === "30") {
-    updateProgress(bar, output, 30);
-  } else if (status === "60") {
-    updateProgress(bar, output, 60);
-  } else if (status === "90") {
-    updateProgress(bar, output, 90);
-  } else if (status === "100") {
-    updateProgress(bar, output, 100);
+function updateCount(element, count) {
+  if (element) {
+    element.textContent = `${count}개`;
   }
 }
 
-// 초기 진행률
-updateProgress(bar1, output1, 45);
-updateProgress(bar2, output2, 30);
-updateProgress(bar3, output3, 60);
-updateProgress(bar4, output4, 100);
-updateProgress(bar5, output5, 33);
-updateProgress(bar6, output6, 0);
-updateProgress(bar7, output7, 0);
+/* ==========================================
+   카테고리 요소
+========================================== */
 
-// 등록한 카테고리
 const categoryNumber = document.querySelector(".category-number");
-
-// 완료된 작업 개수
 const completedNumber = document.querySelector(".completed-number");
 
-// 개수 변경 함수
-function updateCount(element, count) {
-  element.textContent = `${count}개`;
+/* ==========================================
+   퀘스트 데이터 가져오기
+========================================== */
+
+function getProfileTodos() {
+  if (typeof loadVisibleTodos === "function") {
+    return loadVisibleTodos();
+  }
+
+  console.error("loadVisibleTodos() 함수를 찾을 수 없습니다.");
+  return [];
 }
 
-// 초기 개수
-updateCount(categoryNumber, 6);
-updateCount(completedNumber, 5);
+/* ==========================================
+   카테고리별 진행률 계산
+========================================== */
 
-// 매일 생긴 퀘스트를 다 보여주면 같은 제목이 계속 나오겠징
-// 원본을 지웠어도 반복 규칙은 남아있으니깐 여기선 전체 목록에서 찾기
+function calculateProgress(todos, category) {
+  const categoryTodos = todos.filter((item) => item.category === category);
+
+  const total = categoryTodos.length;
+
+  console.log(total);
+
+  const completed = categoryTodos.filter(
+    (item) => item.questStatus === "done",
+  ).length;
+
+  const percent = Math.min(100, Math.round((completed / total) * 100));
+
+  return {
+    total,
+    completed,
+    percent,
+  };
+}
+
+/* ==========================================
+   공부 진행률
+========================================== */
+
+function updateStudy(todos) {
+  const result = calculateProgress(todos, "공부");
+
+  const section = document.querySelector(".study-more");
+  const count = document.querySelector(".is-completed");
+
+  if (section) {
+    section.style.display = result.total > 0 ? "block" : "none";
+  }
+
+  if (count) {
+    count.textContent = `완료 ${result.completed} / 전체 ${result.total}`;
+  }
+
+  updateProgress(bar2, output2, result.percent);
+}
+
+/* ==========================================
+   업무 진행률
+========================================== */
+
+function updateWork(todos) {
+  const result = calculateProgress(todos, "업무");
+
+  const section = document.querySelector(".study-work");
+  const count = document.querySelector(".is-completed-two");
+
+  if (section) {
+    section.style.display = result.total > 0 ? "block" : "none";
+  }
+
+  if (count) {
+    count.textContent = `완료 ${result.completed} / 전체 ${result.total}`;
+  }
+
+  updateProgress(bar3, output3, result.percent);
+}
+
+/* ==========================================
+   일상 진행률
+========================================== */
+
+function updateDailyLife(todos) {
+  const result = calculateProgress(todos, "일상");
+
+  const section = document.querySelector(".daily-life-more");
+  const count = document.querySelector(".is-completed-three");
+
+  if (section) {
+    section.style.display = result.total > 0 ? "block" : "none";
+  }
+
+  if (count) {
+    count.textContent = `완료 ${result.completed} / 전체 ${result.total}`;
+  }
+
+  updateProgress(bar4, output4, result.percent);
+}
+
+/* ==========================================
+   건강 진행률
+========================================== */
+
+function updateHealth(todos) {
+  const result = calculateProgress(todos, "건강");
+
+  const section = document.querySelector(".health-more");
+  const count = document.querySelector(".is-completed-four");
+
+  if (section) {
+    section.style.display = result.total > 0 ? "block" : "none";
+  }
+
+  if (count) {
+    count.textContent = `완료 ${result.completed} / 전체 ${result.total}`;
+  }
+
+  updateProgress(bar5, output5, result.percent);
+}
+
+/* ==========================================
+   기타 진행률
+========================================== */
+
+function updateOthers(todos) {
+  const result = calculateProgress(todos, "기타");
+
+  const section = document.querySelector(".others-more");
+  const count = document.querySelector(".is-completed-five");
+
+  if (section) {
+    section.style.display = result.total > 0 ? "block" : "none";
+  }
+
+  if (count) {
+    count.textContent = `완료 ${result.completed} / 전체 ${result.total}`;
+  }
+
+  updateProgress(bar6, output6, result.percent);
+}
+
+/* ==========================================
+   장기 프로젝트 진행률
+========================================== */
+
+function updateSideProjects(todos) {
+  const result = calculateProgress(todos, "장기 프로젝트");
+
+  const section = document.querySelector(".side-projects-more");
+  const count = document.querySelector(".is-completed-six");
+
+  if (section) {
+    section.style.display = result.total > 0 ? "block" : "none";
+  }
+
+  if (count) {
+    count.textContent = `완료 ${result.completed} / 전체 ${result.total}`;
+  }
+
+  updateProgress(bar7, output7, result.percent);
+}
+
+/* ==========================================
+   전체 프로필 진행률
+========================================== */
+function updateProfileProgress() {
+  const todos = getProfileTodos();
+
+  const total_count = Object.keys(todos).length;
+
+  const completed = todos.filter((item) => item.questStatus === "done").length;
+
+  // 전체 달성률
+  const percent = Math.min(100, Math.round((completed / total_count) * 100));
+
+  // 전체 진행률
+  updateProgress(bar1, output1, percent);
+
+  // 카테고리별 진행률
+  updateStudy(todos);
+  updateWork(todos);
+  updateDailyLife(todos);
+  updateHealth(todos);
+  updateOthers(todos);
+  updateSideProjects(todos);
+
+  // 등록한 카테고리 수
+  updateCount(categoryNumber, total_count);
+
+  // 완료된 작업 수
+  updateCount(completedNumber, completed);
+}
+
+/* ==========================================
+   반복 퀘스트 목록
+========================================== */
+
 const repeatList = document.getElementById("repeat-list");
 const repeatCard = document.getElementById("repeat-card");
 
 function renderRepeatList() {
+  if (!repeatList || !repeatCard) return;
+
   const sources = loadTodos().filter(isRepeatSource);
+
   repeatList.replaceChildren();
-  document.getElementById("repeat-empty").hidden = sources.length > 0;
+
+  const empty = document.getElementById("repeat-empty");
+
+  if (empty) {
+    empty.hidden = sources.length > 0;
+  }
 
   for (const source of sources) {
     const card = repeatCard.content.firstElementChild.cloneNode(true);
+
     card.querySelector("h3").textContent = source.title;
+
     card.querySelector("p").textContent = [
       source.category,
       questDetailRankLabels[source.priority],
@@ -99,6 +291,7 @@ function renderRepeatList() {
 
     card.querySelector(".stop-btn").addEventListener("click", () => {
       document.getElementById("repeat-stop-name").textContent = source.title;
+
       repeatDeleteDialog.dataset.questId = source.id;
       repeatDeleteDialog.showModal();
     });
@@ -111,87 +304,53 @@ document.querySelectorAll("[data-open-quest-repeat]").forEach((button) => {
   button.addEventListener("click", renderRepeatList);
 });
 
-document.getElementById("repeat-stop").addEventListener("click", () => {
-  stopRepeat(repeatDeleteDialog.dataset.questId);
-  repeatDeleteDialog.close();
-  renderRepeatList();
-});
+const repeatStopButton = document.getElementById("repeat-stop");
 
+if (repeatStopButton) {
+  repeatStopButton.addEventListener("click", () => {
+    stopRepeat(repeatDeleteDialog.dataset.questId);
+    repeatDeleteDialog.close();
+    renderRepeatList();
+    updateProfileProgress();
+  });
+}
+
+/* ==========================================
+   데이터 변경 감지
+========================================== */
+
+// 다른 페이지에서 데이터 변경
 window.addEventListener("storage", (event) => {
   if (
-    repeatDialog.open &&
-    (event.key === QUEST_STORAGE_KEY || event.key === null)
+    event.key === "play-quest-todos" ||
+    event.key === QUEST_STORAGE_KEY ||
+    event.key === null
   ) {
-    renderRepeatList();
+    updateProfileProgress();
+
+    if (repeatDialog?.open) {
+      renderRepeatList();
+    }
   }
 });
-// localStorage에서 데이터 가져오기
-const projects = JSON.parse(localStorage.getItem("projects")) || [];
 
-// 기타 데이터
-const others = projects.filter((item) => item.category === "기타");
+// 페이지에 다시 돌아왔을 때
+window.addEventListener("pageshow", () => {
+  updateProfileProgress();
+});
 
-// 사이드 프로젝트 데이터
-const sideProjects = projects.filter(
-  (item) => item.category === "사이드 프로젝트",
-);
+// 페이지에 포커스가 돌아왔을 때
+window.addEventListener("focus", () => {
+  updateProfileProgress();
+});
 
-// 기타 영역 업데이트
-function updateOthers() {
-  const section = document.querySelector(".others-more");
-  const count = document.querySelector(".is-completed-five");
+// 같은 페이지 내부에서 퀘스트 변경
+document.addEventListener("quests:changed", () => {
+  updateProfileProgress();
+});
 
-  // 데이터가 없으면 숨기기
-  if (others.length === 0) {
-    section.style.display = "none";
-    return;
-  }
+/* ==========================================
+   최초 실행
+========================================== */
 
-  // 데이터가 있으면 표시
-  section.style.display = "block";
-
-  const total = others.length;
-
-  const completed = others.filter((item) => item.completed === true).length;
-
-  const percent = Math.round((completed / total) * 100);
-
-  // 완료 개수 / 전체 개수 변경
-  count.textContent = `완료 ${completed} / 전체 ${total}`;
-
-  // 기존 진행률 함수 사용
-  updateProgress(bar6, output6, percent);
-}
-
-// 사이드 프로젝트 영역 업데이트
-function updateSideProjects() {
-  const section = document.querySelector(".side-projects-more");
-  const count = document.querySelector(".is-completed-six");
-
-  // 데이터가 없으면 숨기기
-  if (sideProjects.length === 0) {
-    section.style.display = "none";
-    return;
-  }
-
-  // 데이터가 있으면 표시
-  section.style.display = "block";
-
-  const total = sideProjects.length;
-
-  const completed = sideProjects.filter(
-    (item) => item.completed === true,
-  ).length;
-
-  const percent = Math.round((completed / total) * 100);
-
-  // 완료 개수 / 전체 개수 변경
-  count.textContent = `완료 ${completed} / 전체 ${total}`;
-
-  // 기존 진행률 함수 사용
-  updateProgress(bar7, output7, percent);
-}
-
-// 함수 실행
-updateOthers();
-updateSideProjects();
+updateProfileProgress();
