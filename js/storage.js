@@ -17,6 +17,13 @@ function saveTodos(todos) {
   localStorage.setItem(QUEST_STORAGE_KEY, JSON.stringify(todos));
 }
 
+// 카드 이동과 상세창에서 같은 규칙으로 상태를 바꿔요. 완료를 취소하면 완료 시각도 지워요.
+function updateQuestStatus(todo, nextStatus) {
+  todo.questStatus = nextStatus;
+  todo.updatedAt = new Date().toISOString();
+  todo.completedAt = nextStatus === "done" ? todo.updatedAt : null;
+}
+
 // 보상 저장
 const REWARD_STORAGE_KEY = "play-quest-reward";
 

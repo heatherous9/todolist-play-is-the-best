@@ -190,10 +190,8 @@ detailDialog?.addEventListener("click", (event) => {
     return;
   }
 
-  const timestamp = new Date().toISOString();
-  todo.questStatus = nextStatus;
-  todo.updatedAt = timestamp;
-  todo.completedAt = nextStatus === "done" ? timestamp : null;
+  updateQuestStatus(todo, nextStatus);
+  const timestamp = todo.updatedAt;
   saveTodos(todos);
 
   if (isClearButton) {
