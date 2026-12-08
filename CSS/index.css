@@ -64,6 +64,7 @@
   color: var(--color-background);
   border-radius: 10px;
   font-weight: bold;
+  transition: background-color 0.2s ease;
 }
 .main-quest-button:hover {
   background: #bda6ff;
@@ -104,9 +105,10 @@
   background: var(--color-card);
   color: var(--color-text);
   border-radius: 10px;
+  transition: background-color 0.2s ease;
 }
 .main-button-reset:hover {
-  background: #3b3758;
+  background-color: #423e61;
 }
 
 /* 칸반보드 */

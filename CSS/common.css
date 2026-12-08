@@ -67,6 +67,7 @@
   box-sizing: border-box;
   background-color: var(--color-background);
   border-radius: 12px;
+  gap: 4px;
 }
 .menu {
   display: flex;
@@ -80,7 +81,13 @@
 
   text-decoration: none;
   border-radius: 8px;
+  transition: background-color 0.2s ease;
 }
+
+.menu:hover {
+  background-color: var(--color-card);
+}
+
 .menu-text {
   font-size: 12px;
   color: var(--color-muted);
@@ -121,6 +128,11 @@
   text-decoration: none;
   background-color: #a78bfa;
   border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.quest-button:hover {
+  background-color: #bda6ff;
 }
 .quest-text {
   font-weight: bold;
@@ -142,6 +154,11 @@
 
   border-radius: 10px;
   text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.logout-button:hover {
+  background-color: #423e61;
 }
 /*인트로 영역*/
 
@@ -250,6 +267,11 @@
   border-radius: 8px;
 
   text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.hero-top-right-button:hover {
+  background-color: #423e61;
 }
 
 .edit-goal-text {
@@ -470,6 +492,13 @@ fieldset.quest-field > legend {
   gap: 4px;
   justify-content: center;
   align-items: center;
+  transition: background-color 0.2s ease;
+}
+
+.quest-category-list > label:hover,
+.quest-category-list > div:hover {
+  background-color: var(--color-card);
+  color: var(--color-primary);
 }
 
 .quest-category-list > label:has(input:checked),
@@ -517,6 +546,11 @@ fieldset.quest-field > legend {
   white-space: nowrap;
   font-size: 14px;
   font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.quest-category-add button:hover {
+  background-color: #423e61;
 }
 
 #quest-category-help {
@@ -540,6 +574,12 @@ fieldset.quest-field > legend {
   font-size: 12px;
   width: 100%;
   text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.quest-priority-list label:hover {
+  background-color: var(--color-border);
+  color: var(--color-primary);
 }
 
 .quest-priority-list label:has(> input[value="high"]) {
@@ -597,6 +637,11 @@ fieldset.quest-field > legend {
   border: 1px solid var(--color-border);
   border-radius: 20px;
   background: var(--color-muted);
+  transition: background-color 0.2s ease;
+}
+
+.quest-checkbox-track:hover {
+  background-color: #868696;
 }
 .quest-checkbox-track::before {
   content: "";
@@ -609,6 +654,10 @@ fieldset.quest-field > legend {
 }
 #repeat:checked ~ label .quest-checkbox-track {
   background: var(--color-background);
+  transition: background-color 0.2s ease;
+}
+#repeat:checked ~ label .quest-checkbox-track:hover {
+  background-color: #211f38;
 }
 #repeat:checked ~ label .quest-checkbox-track::before {
   transform: translateX(18px);
@@ -635,6 +684,10 @@ fieldset.quest-field > legend {
   border-radius: 10px;
   font-size: 14px;
   font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+.modal-actions button:first-child:hover {
+  background-color: #423e61;
 }
 
 .modal-actions .modal-button-right {
@@ -645,6 +698,10 @@ fieldset.quest-field > legend {
   border-radius: 10px;
   font-size: 14px;
   font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+.modal-actions .modal-button-right:hover {
+  background-color: #bda6ff;
 }
 
 .quest-status-picker {
@@ -802,16 +859,29 @@ fieldset.quest-field > legend {
   background: var(--color-card);
   font-weight: 700;
   font-size: 13px;
+  transition: background-color 0.2s ease;
+}
+#quest-detail-action-row > button:hover {
+  background-color: #423e61;
 }
 
 #quest-detail-action-row:first-child > button {
   background: var(--color-primary);
   color: var(--color-background);
+  transition: background-color 0.2s ease;
+}
+#quest-detail-action-row:first-child > button:hover {
+  background-color: #bda6ff;
 }
 
 #quest-detail-action-row:last-child > button:last-child {
   background: #502b40;
   color: var(--color-danger);
+  transition: background-color 0.2s ease;
+}
+#quest-detail-action-row:last-child > button:last-child:hover {
+  background-color: #65364f;
+  color: #ff9aab;
 }
 
 #detail-quest-status {
@@ -828,6 +898,10 @@ fieldset.quest-field > legend {
   justify-content: center;
   gap: 8px;
   list-style: none;
+  transition: background-color 0.2s ease;
+}
+#detail-quest-status:hover {
+  background-color: #423e61;
 }
 
 #detail-quest-status:focus-visible {
@@ -940,6 +1014,9 @@ fieldset.quest-field > legend {
   align-items: center;
   gap: 2px;
 }
+.quest-abandon-manage:hover {
+  text-decoration: underline;
+}
 
 .quest-abandon-manage svg {
   width: 12px;
@@ -949,6 +1026,11 @@ fieldset.quest-field > legend {
 .modal-actions .abandon {
   background-color: #502b40;
   color: var(--color-danger);
+  transition: background-color 0.2s ease;
+}
+.modal-actions .abandon:hover {
+  background-color: #65364f;
+  color: #ff9aab;
 }
 
 /* PC에서는 모바일 전용 요소 숨기기 */

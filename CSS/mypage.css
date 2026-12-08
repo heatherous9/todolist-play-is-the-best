@@ -101,17 +101,25 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 0 12px;
 }
 .completed {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 0 12px;
 }
 .repeat {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 75px;
+  margin-bottom: 75px;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+.repeat:hover {
+  background-color: var(--color-border);
 }
 .category-one {
   font-size: 13px;
@@ -200,6 +208,17 @@
   border-radius: 5px;
   justify-content: center;
   padding: 5px 15px 5px;
+  transition: background-color 0.2s ease;
+}
+.view-all-quests svg {
+  color: var(--color-primary);
+}
+.view-all-quests:hover {
+  background-color: var(--color-primary);
+}
+.view-all-quests:hover p,
+.view-all-quests:hover svg {
+  color: var(--color-text);
 }
 .category-name {
   font-size: 21px;
