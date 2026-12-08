@@ -1,13 +1,3 @@
-const bar = document.querySelector(".progress__bar");
-const percentText = document.querySelector(".progress-percent");
-
-function updateProgress(percent) {
-  bar.style.width = `${percent}%`;
-  percentText.textContent = `${percent}%`;
-}
-
-updateProgress(60); /* 메인페이지: 나의 퀘스트 + 칸반보드  */
-
 /* ---------- 공통 ---------- */
 function getElementById(elementId) {
   return document.getElementById(elementId);
@@ -26,8 +16,6 @@ function formatDate(date) {
   return `${year}-${month}-${day}`;
 }
 
-const today = formatDate(new Date());
-
 function escapeHtml(text) {
   const specialChars = {
     "&": "&amp;",
@@ -42,7 +30,9 @@ function escapeHtml(text) {
 }
 
 function formatShortDate(dateString) {
-  return dateString.slice(5).replace("-", "."); // 2026-12-02 -> 12.02
+  return dateString
+    ? escapeHtml(dateString.slice(5, 10).replace("-", "."))
+    : "미지정"; // 2026-12-02 -> 12.02
 }
 
 const PRIORITY = { S: "높음", A: "보통", B: "낮음" };
@@ -76,85 +66,23 @@ if (statusTabs) {
   });
 }
 
-/* ---------- 임시 데이터 (나중에 실제 데이터로 교체) ---------- */
-function createQuestData(
-  id,
-  status,
-  grade,
-  category,
-  title,
-  description,
-  repeat = false,
-) {
+// 저장할 때는 팀 공통 필드인 questStatus를 사용해요.
+// 예를 들어 진행 중은 저장소에서 inProgress, 화면의 열 이름은 doing이에요.
+function toBoardCard(todo) {
+  const grade = GRADE_BY_PRIORITY[todo.priority] ?? "A";
   return {
-    id: id,
-    title: title,
-    desc: description,
-    grade: grade,
+    id: todo.id,
+    title: todo.title,
+    desc: todo.description ?? "",
+    category: todo.category,
+    grade,
     priority: PRIORITY[grade],
-    category: category,
-    due: today,
-    created: today,
-    status: status,
-    repeat: repeat,
+    due: todo.endDate,
+    created: todo.createdAt ? formatDate(new Date(todo.createdAt)) : null,
+    status: STATUS_ALIAS[todo.questStatus],
+    repeat: todo.repeat,
   };
 }
-
-const LONG_TITLE = "자바스크립트 비동기 개념 정리자바스크립트 비동기 개념 정리";
-const SAMPLE_TASK = [
-  "포트폴리오 레퍼런스 수집",
-  "좋은 사례 3개를 찾아 저장하기",
-];
-const SAMPLE_STUDY = [
-  "자바스크립트 비동기 개념 정리",
-  "Promise와 async/await 예제를 정리해요.",
-];
-
-const quests = [
-  createQuestData(
-    1,
-    "todo",
-    "S",
-    "공부",
-    LONG_TITLE,
-    "Promise와 async/await 예제를 정리해요.Promise와 async/await 예제를 정리해요.",
-  ),
-  createQuestData(2, "todo", "B", "업무", SAMPLE_TASK[0], SAMPLE_TASK[1]),
-  createQuestData(3, "todo", "B", "업무", SAMPLE_TASK[0], SAMPLE_TASK[1]),
-  createQuestData(4, "todo", "B", "업무", SAMPLE_TASK[0], SAMPLE_TASK[1]),
-  createQuestData(5, "doing", "S", "공부", SAMPLE_STUDY[0], SAMPLE_STUDY[1]),
-  createQuestData(6, "doing", "A", "건강", SAMPLE_TASK[0], SAMPLE_TASK[1]),
-  createQuestData(7, "doing", "B", "업무", SAMPLE_TASK[0], SAMPLE_TASK[1]),
-  createQuestData(8, "doing", "B", "업무", SAMPLE_TASK[0], SAMPLE_TASK[1]),
-  createQuestData(
-    9,
-    "done",
-    "S",
-    "공부",
-    SAMPLE_STUDY[0],
-    SAMPLE_STUDY[1],
-    true,
-  ),
-  createQuestData(
-    10,
-    "done",
-    "A",
-    "건강",
-    SAMPLE_TASK[0],
-    SAMPLE_TASK[1],
-    true,
-  ),
-  createQuestData(
-    11,
-    "done",
-    "B",
-    "업무",
-    SAMPLE_TASK[0],
-    SAMPLE_TASK[1],
-    true,
-  ),
-  createQuestData(12, "done", "B", "업무", SAMPLE_TASK[0], SAMPLE_TASK[1]),
-];
 
 /* ---------- 요소 찾기 (HTML의 class / id 그대로) ---------- */
 const lists = {
@@ -181,10 +109,10 @@ function getStrokeAttributes(color) {
 }
 
 const ICON_DOTS = `<svg width="24" height="24" viewBox="0 0 24 24" fill="#A1A1B5"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>`;
-const ICON_CAL = `<svg viewBox="0 0 14 14" ${getStrokeAttributes("#A1A1B5")}><path d="M4 1v2.5M10 1v2.5M1 5.5h12M1 2.5h12v10H1z"/></svg>`;
+const ICON_CAL = `<svg width="14" height="14" viewBox="0 0 14 14" ${getStrokeAttributes("#A1A1B5")}><path d="M4 1v2.5M10 1v2.5M1 5.5h12M1 2.5h12v10H1z"/></svg>`;
 const ICON_PREV = `<svg width="15" height="15" viewBox="0 0 15 15" ${getStrokeAttributes("#A1A1B5")}><path d="M9 3.5L5 7.5l4 4"/></svg>`;
 const ICON_NEXT = `<svg width="15" height="15" viewBox="0 0 15 15" ${getStrokeAttributes("#A1A1B5")}><path d="M6 3.5l4 4-4 4"/></svg>`;
-const ICON_REPEAT = `<svg viewBox="0 0 15 15" ${getStrokeAttributes("#A78BFA")}><path d="M2 6.5V5a2 2 0 0 1 2-2h7.5M9.5 1l2 2-2 2M13 8.5V10a2 2 0 0 1-2 2H3.5M5.5 14l-2-2 2-2"/></svg>`;
+const ICON_REPEAT = `<svg width="15" height="15" viewBox="0 0 15 15" ${getStrokeAttributes("#A78BFA")}><path d="M2 6.5V5a2 2 0 0 1 2-2h7.5M9.5 1l2 2-2 2M13 8.5V10a2 2 0 0 1-2 2H3.5M5.5 14l-2-2 2-2"/></svg>`;
 
 function createCard(quest) {
   const dueDateHtml = `<span class="mainpage-card-date">${ICON_CAL}${formatShortDate(quest.due)}</span>`;
@@ -209,17 +137,17 @@ function createCard(quest) {
   }
 
   return `
-    <li class="mainpage-card" data-id="${quest.id}">
+    <li class="mainpage-card" data-id="${escapeHtml(quest.id)}">
       <div class="mainpage-card-top">
         <div class="mainpage-card-tags">
-          <span class="mainpage-badge mainpage-badge-${quest.grade.toLowerCase()}">${quest.grade}등급 · ${quest.priority}</span>
+          <span class="mainpage-badge mainpage-badge-${quest.grade.toLowerCase()}">${quest.grade}등급 ${quest.priority}</span>
           <span class="mainpage-badge">${escapeHtml(quest.category)}</span>
         </div>
         <button type="button" class="mainpage-card-menu" aria-label="더보기">${ICON_DOTS}</button>
       </div>
       <div class="mainpage-card-text">
         <h4 class="mainpage-card-title">${escapeHtml(quest.title)}</h4>
-        <p class="mainpage-card-desc">${escapeHtml(quest.desc)}</p>
+        <p class="mainpage-card-description">${escapeHtml(quest.desc)}</p>
       </div>
       <div class="mainpage-card-bottom">
         ${datesHtml}${repeatHtml}
@@ -228,7 +156,8 @@ function createCard(quest) {
     </li>`;
 }
 
-function render() {
+function renderBoard(todos) {
+  const quests = todos.map(toBoardCard);
   Object.keys(lists).forEach(function (status) {
     const items = quests.filter(function (quest) {
       return quest.status === status;
@@ -243,25 +172,32 @@ function render() {
 
 /* ---------- 동작 ---------- */
 
-// 카드 이동 버튼: < 이전 컬럼, > 다음 컬럼
+// 목록을 다시 그릴 때마다 버튼도 새로 생겨요. 그래서 클릭은 부모인 칸반보드에서 받아요.
+const statusOrder = ["todo", "inProgress", "done"];
 document
   .querySelector(".main-kanbanboard")
-  .addEventListener("click", function (event) {
-    const moveButton = event.target.closest(".mainpage-card-move");
-    if (!moveButton) return;
-    const cardElement = moveButton.closest(".mainpage-card");
-    const targetQuest = quests.find(function (quest) {
-      return String(quest.id) === cardElement.dataset.id;
-    });
-    const statusOrder = ["todo", "doing", "done"];
-    const directionOffset = moveButton.dataset.move === "next" ? 1 : -1;
-    const nextStatus =
-      statusOrder[statusOrder.indexOf(targetQuest.status) + directionOffset];
-    if (nextStatus) {
-      targetQuest.status = nextStatus;
-      render();
-    }
+  .addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    const card = button?.closest(".mainpage-card");
+    if (!card) return;
+
+    // 다른 탭에서 수정하거나 삭제했을 수 있으니 클릭 시점에 다시 읽어요.
+    const todos = loadTodos();
+    const todo = todos.find((item) => String(item.id) === card.dataset.id);
+    if (!todo) return renderHome();
+    if (button.matches(".mainpage-card-menu")) return openQuestDetail(todo);
+
+    const index = statusOrder.indexOf(todo.questStatus);
+    if (index < 0 || !button.dataset.move) return;
+    const offset = button.dataset.move === "next" ? 1 : -1;
+    const nextStatus = statusOrder[index + offset];
+    if (!nextStatus) return;
+
+    updateQuestStatus(todo, nextStatus);
+    saveTodos(todos);
+    document.dispatchEvent(new Event("quests:changed"));
   });
+
 const rewardForm = document.getElementById("quest-reward-form");
 const rewardInput = document.getElementById("quest-reward-name");
 const heroRewardText = document.getElementById("hero-reward-text");
@@ -308,9 +244,9 @@ function getHeroBoxFile(percent) {
   return "Wood.svg";
 }
 // 완료 퍼센트에 따라 히어로배너 상태 변경 함수
-function renderHeroProgress() {
+function renderHeroProgress(todos) {
   const today = new Intl.DateTimeFormat("sv-SE").format(new Date());
-  const todayQuests = loadTodos().filter((todo) => todo.endDate === today);
+  const todayQuests = todos.filter((todo) => isTodayQuest(todo, today));
   const completedCount = todayQuests.filter(
     (todo) => todo.questStatus === "done",
   ).length;
@@ -348,5 +284,15 @@ function renderHeroProgress() {
   }
 }
 
-renderHeroProgress();
-document.addEventListener("quests:changed", renderHeroProgress);
+// 칸반은 전체 목록, 상단 달성률은 그중 오늘 퀘스트만 집계해요.
+function renderHome() {
+  const todos = loadVisibleTodos();
+  renderBoard(todos);
+  renderHeroProgress(todos);
+}
+
+renderHome();
+document.addEventListener("quests:changed", renderHome);
+window.addEventListener("storage", (event) => {
+  if (event.key === QUEST_STORAGE_KEY || event.key === null) renderHome();
+});

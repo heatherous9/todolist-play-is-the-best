@@ -471,7 +471,7 @@
     display: none;
   }
 
-  .main-column-todo {
+  .column.is-active {
     display: flex;
     flex: 1 1 100%;
   }

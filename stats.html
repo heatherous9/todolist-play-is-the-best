@@ -573,7 +573,7 @@
           <fieldset class="quest-field">
             <legend>카테고리</legend>
             <div class="quest-category-list">
-              <!-- 기본 카테고리 4개 -->
+              <!-- 기본 카테고리 -->
               <label
                 ><input
                   type="radio"
@@ -591,6 +591,10 @@
               <label
                 ><input type="radio" name="category" value="건강" />건강</label
               >
+              <label>
+                <input type="radio" name="category" value="장기 프로젝트" />
+                장기 프로젝트
+              </label>
               <!-- 추가되는 카테고리 샘플 -->
               <template id="quest-category-template">
                 <div>
@@ -700,6 +704,18 @@
               <label for="quest-date">수행 날짜</label>
               <input id="quest-date" name="date" type="date" />
             </div>
+          </div>
+          <div id="project-fields" hidden>
+            <div class="quest-field">
+              <label for="quest-end-date">마감일</label>
+              <input id="quest-end-date" name="endDate" type="date" />
+            </div>
+            <label>
+              <input type="checkbox" name="includeToday" checked />
+              오늘의 퀘스트에 포함하기
+            </label>
+            <p>마감일과 관계없이 오늘의 달성률에 포함됩니다.</p>
+            <p>장기 프로젝트에서는 매일 반복을 사용할 수 없어요.</p>
           </div>
           <div class="quest-field quest-checkbox">
             <input type="checkbox" id="repeat" name="repeat" />

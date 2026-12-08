@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>퀘스트 캘린더 | PLAY QUEST</title>
-    <link rel="stylesheet" href="CSS/reset.css" />
-    <link rel="stylesheet" href="CSS/common.css" />
-    <link rel="stylesheet" href="CSS/calendar.css" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/calendar.css" />
     <script src="./js/storage.js" defer></script>
     <script src="./js/modal.js" defer></script>
     <script src="./js/calendar.js" defer></script>
@@ -213,11 +213,11 @@
           </div>
           <ul class="legend" aria-label="퀘스트 상태">
             <li>
-              <img src="assets/todo_dot.svg" width="7" height="7" alt="" />진행
+              <img src="assets/todo_dot.svg" width="10" height="10" alt="" />진행
               예정
             </li>
             <li>
-              <img src="assets/doing_dot.svg" width="7" height="7" alt="" />진행
+              <img src="assets/doing_dot.svg" width="10" height="10" alt="" />진행
               중
             </li>
             <li>
@@ -440,7 +440,7 @@
           <fieldset class="quest-field">
             <legend>카테고리</legend>
             <div class="quest-category-list">
-              <!-- 기본 카테고리 4개 -->
+              <!-- 기본 카테고리 -->
               <label
                 ><input
                   type="radio"
@@ -458,6 +458,10 @@
               <label
                 ><input type="radio" name="category" value="건강" />건강</label
               >
+              <label>
+                <input type="radio" name="category" value="장기 프로젝트" />
+                장기 프로젝트
+              </label>
               <!-- 추가되는 카테고리 샘플 -->
               <template id="quest-category-template">
                 <div>
@@ -568,6 +572,18 @@
               <input id="quest-date" name="date" type="date" />
             </div>
           </div>
+          <div id="project-fields" hidden>
+            <div class="quest-field">
+              <label for="quest-end-date">마감일</label>
+              <input id="quest-end-date" name="endDate" type="date" />
+            </div>
+            <label>
+              <input type="checkbox" name="includeToday" checked />
+              오늘의 퀘스트에 포함하기
+            </label>
+            <p>마감일과 관계없이 오늘의 달성률에 포함됩니다.</p>
+            <p>장기 프로젝트에서는 매일 반복을 사용할 수 없어요.</p>
+          </div>
           <div class="quest-field quest-checkbox">
             <input type="checkbox" id="repeat" name="repeat" />
             <label for="repeat">
@@ -635,7 +651,7 @@
           </div>
         </div>
         <div class="modal-actions quest-detail-actions">
-          <div id="quest-detail-action-row" class="quest-detail-action-row">
+          <div class="quest-detail-action-row">
             <details class="quest-status-picker">
               <summary
                 id="detail-quest-status"
@@ -668,7 +684,7 @@
               클리어하기
             </button>
           </div>
-          <div id="quest-detail-action-row">
+          <div class="quest-detail-action-row">
             <button type="button" data-edit-quest>수정하기</button>
             <button type="button" data-open-quest-delete>삭제하기</button>
           </div>

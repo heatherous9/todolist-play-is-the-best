@@ -243,7 +243,7 @@
 
           <!-- pc 툴바 -->
           <div class="main-toolbar">
-            <button type="button" class="btn main-quest-button">
+            <button type="button" class="btn main-quest-button" data-open-quest>
               퀘스트 등록
             </button>
             <div class="main-search-wrap">
@@ -286,10 +286,6 @@
           >
             퀘스트등록
           </button>
-          <!--  JS로 채울 전체 개수 -->
-          <div class="main-quest-header">
-            <span id="mainTotalCount" class="main-total-count"></span>
-          </div>
           <!-- 모바일 툴바 -->
           <div class="main-toolbar-mobile">
             <input
@@ -349,40 +345,12 @@
           <!-- 칸반보드 -->
           <div class="main-kanbanboard">
             <!-- 진행 예정-->
-            <article class="column main-column-todo">
+            <article class="column main-column-todo is-active">
               <header class="main-column-head">
                 <h3 class="main-column-title">진행 예정</h3>
                 <span class="main-column-count" id="mainCountTodo"></span>
               </header>
-              <ul class="main-card-list" id="mainListTodo">
-                <li class="mainpage-card">
-                  <div class="mainpage-card-top">
-                    <div class="mainpage-card-tags">
-                      <span class="mainpage-badge mainpage-badge-s"
-                        >S등급 · 높음</span
-                      >
-                      <span class="mainpage-badge">공부</span>
-                    </div>
-                    <button type="button" class="mainpage-card-menu"></button>
-                  </div>
-                  <div class="mainpage-card-text">
-                    <h4 class="mainpage-card-title">
-                      자바스크립트 비동기 개념 정리
-                    </h4>
-                    <p class="mainpage-card-description">
-                      Promise와 async/await 예제를 정리해요.
-                    </p>
-                  </div>
-                  <div class="mainpage-card-bottom">
-                    <span class="mainpage-card-date"> 12.02 </span>
-                    <span class="mainpage-card-date">등록 12.01</span>
-                    <div class="mainpage-card-moves">
-                      <button type="button" class="mainpage-card-move"></button>
-                      <button type="button" class="mainpage-card-move"></button>
-                    </div>
-                  </div>
-                </li>
-              </ul>
+              <ul class="main-card-list" id="mainListTodo"></ul>
             </article>
 
             <!-- 진행 중 -->
@@ -391,35 +359,7 @@
                 <h3 class="main-column-title">진행 중</h3>
                 <span class="main-column-count" id="mainCountDoing"></span>
               </header>
-              <ul class="main-card-list" id="mainListDoing">
-                <li class="mainpage-card">
-                  <div class="mainpage-card-top">
-                    <div class="mainpage-card-tags">
-                      <span class="mainpage-badge mainpage-badge-s"
-                        >S등급 · 높음</span
-                      >
-                      <span class="mainpage-badge">공부</span>
-                    </div>
-                    <button type="button" class="mainpage-card-menu"></button>
-                  </div>
-                  <div class="mainpage-card-text">
-                    <h4 class="mainpage-card-title">
-                      자바스크립트 비동기 개념 정리
-                    </h4>
-                    <p class="mainpage-card-description">
-                      Promise와 async/await 예제를 정리해요.
-                    </p>
-                  </div>
-                  <div class="mainpage-card-bottom">
-                    <span class="mainpage-card-date"> 12.02 </span>
-                    <span class="mainpage-card-date">등록 12.01</span>
-                    <div class="mainpage-card-moves">
-                      <button type="button" class="mainpage-card-move"></button>
-                      <button type="button" class="mainpage-card-move"></button>
-                    </div>
-                  </div>
-                </li>
-              </ul>
+              <ul class="main-card-list" id="mainListDoing"></ul>
             </article>
 
             <!-- 진행 완료 -->
@@ -428,35 +368,7 @@
                 <h3 class="main-column-title">진행 완료</h3>
                 <span class="main-column-count" id="mainCountDone"></span>
               </header>
-              <ul class="main-card-list" id="mainListDone">
-                <li class="mainpage-card">
-                  <div class="mainpage-card-top">
-                    <div class="mainpage-card-tags">
-                      <span class="mainpage-badge mainpage-badge-s"
-                        >S등급 · 높음</span
-                      >
-                      <span class="mainpage-badge">공부</span>
-                    </div>
-                    <button type="button" class="mainpage-card-menu"></button>
-                  </div>
-                  <div class="mainpage-card-text">
-                    <h4 class="mainpage-card-title">
-                      자바스크립트 비동기 개념 정리
-                    </h4>
-                    <p class="mainpage-card-description">
-                      Promise와 async/await 예제를 정리해요.
-                    </p>
-                  </div>
-                  <div class="mainpage-card-bottom">
-                    <span class="mainpage-card-date"> 12.02 </span>
-                    <span class="mainpage-card-date">등록 12.01</span>
-                    <div class="mainpage-card-moves">
-                      <button type="button" class="mainpage-card-move"></button>
-                      <button type="button" class="mainpage-card-move"></button>
-                    </div>
-                  </div>
-                </li>
-              </ul>
+              <ul class="main-card-list" id="mainListDone"></ul>
             </article>
           </div>
         </section>
@@ -618,7 +530,7 @@
           <fieldset class="quest-field">
             <legend>카테고리</legend>
             <div class="quest-category-list">
-              <!-- 기본 카테고리 4개 -->
+              <!-- 기본 카테고리 -->
               <label
                 ><input
                   type="radio"
@@ -636,6 +548,10 @@
               <label
                 ><input type="radio" name="category" value="건강" />건강</label
               >
+              <label>
+                <input type="radio" name="category" value="장기 프로젝트" />
+                장기 프로젝트
+              </label>
               <!-- 추가되는 카테고리 샘플 -->
               <template id="quest-category-template">
                 <div>
@@ -746,6 +662,18 @@
               <input id="quest-date" name="date" type="date" />
             </div>
           </div>
+          <div id="project-fields" hidden>
+            <div class="quest-field">
+              <label for="quest-end-date">마감일</label>
+              <input id="quest-end-date" name="endDate" type="date" />
+            </div>
+            <label>
+              <input type="checkbox" name="includeToday" checked />
+              오늘의 퀘스트에 포함하기
+            </label>
+            <p>마감일과 관계없이 오늘의 달성률에 포함됩니다.</p>
+            <p>장기 프로젝트에서는 매일 반복을 사용할 수 없어요.</p>
+          </div>
           <div class="quest-field quest-checkbox">
             <input type="checkbox" id="repeat" name="repeat" />
             <label for="repeat">
@@ -813,7 +741,7 @@
           </div>
         </div>
         <div class="modal-actions quest-detail-actions">
-          <div id="quest-detail-action-row" class="quest-detail-action-row">
+          <div class="quest-detail-action-row">
             <details class="quest-status-picker">
               <summary
                 id="detail-quest-status"
@@ -846,7 +774,7 @@
               클리어하기
             </button>
           </div>
-          <div id="quest-detail-action-row">
+          <div class="quest-detail-action-row">
             <button type="button" data-edit-quest>수정하기</button>
             <button type="button" data-open-quest-delete>삭제하기</button>
           </div>

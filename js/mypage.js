@@ -77,3 +77,51 @@ function updateCount(element, count) {
 // 초기 개수
 updateCount(categoryNumber, 6);
 updateCount(completedNumber, 5);
+
+// 매일 생긴 퀘스트를 다 보여주면 같은 제목이 계속 나오겠징
+// 원본을 지웠어도 반복 규칙은 남아있으니깐 여기선 전체 목록에서 찾기
+const repeatList = document.getElementById("repeat-list");
+const repeatCard = document.getElementById("repeat-card");
+
+function renderRepeatList() {
+  const sources = loadTodos().filter(isRepeatSource);
+  repeatList.replaceChildren();
+  document.getElementById("repeat-empty").hidden = sources.length > 0;
+
+  for (const source of sources) {
+    const card = repeatCard.content.firstElementChild.cloneNode(true);
+    card.querySelector("h3").textContent = source.title;
+    card.querySelector("p").textContent = [
+      source.category,
+      questDetailRankLabels[source.priority],
+      source.endDate,
+    ].join(" / ");
+
+    card.querySelector(".stop-btn").addEventListener("click", () => {
+      document.getElementById("repeat-stop-name").textContent = source.title;
+      repeatDeleteDialog.dataset.questId = source.id;
+      repeatDeleteDialog.showModal();
+    });
+
+    repeatList.append(card);
+  }
+}
+
+document.querySelectorAll("[data-open-quest-repeat]").forEach((button) => {
+  button.addEventListener("click", renderRepeatList);
+});
+
+document.getElementById("repeat-stop").addEventListener("click", () => {
+  stopRepeat(repeatDeleteDialog.dataset.questId);
+  repeatDeleteDialog.close();
+  renderRepeatList();
+});
+
+window.addEventListener("storage", (event) => {
+  if (
+    repeatDialog.open &&
+    (event.key === QUEST_STORAGE_KEY || event.key === null)
+  ) {
+    renderRepeatList();
+  }
+});
