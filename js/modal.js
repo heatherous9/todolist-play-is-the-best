@@ -650,8 +650,8 @@ function loadModalFromPage() {
     ) ?? "전체";
   selectModalOption(modalPriorityList, priorityName);
 
-  modalTodayCheck.checked = Boolean(modalTodayCheck.checked);
-  modalRepeatCheck.checked = Boolean(modalRepeatCheck.checked);
+  modalTodayCheck.checked = extraFilter.today;
+  modalRepeatCheck.checked = extraFilter.repeat;
 
   renderModalSortOptions();
   updateModalView();
