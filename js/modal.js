@@ -391,8 +391,17 @@ confirmQuestDelete?.addEventListener("click", () => {
   if (!questId) return;
 
   const todos = loadTodos();
-  const remainingTodos = todos.filter((todo) => String(todo.id) !== questId);
-  saveTodos(remainingTodos);
+  const target = todos.find((todo) => String(todo.id) === questId);
+  if (!target) return;
+
+  // 반복 원본 삭제시 다음 퀘스트를 생성할 기준이 사라짐
+  // 원본은 반복 규칙으로만 남기고 개별 퀘스트는 삭제
+  if (target.repeat && !target.repeatSourceId) {
+    target.repeatRuleOnly = true;
+    saveTodos(todos);
+  } else {
+    saveTodos(todos.filter((todo) => todo !== target));
+  }
 
   deleteDialog.close();
   detailDialog.close();
