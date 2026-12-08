@@ -6,6 +6,8 @@
 const bar1 = document.querySelector(".progress-bar");
 const output1 = document.querySelector(".achievement-percent");
 
+const output8 = document.querySelector(".achievement-media-percent");
+
 // 공부
 const bar2 = document.querySelector(".progress-bar-one");
 const output2 = document.querySelector(".study-percent");
@@ -242,6 +244,7 @@ function updateProfileProgress() {
 
   // 전체 진행률
   updateProgress(bar1, output1, percent);
+  updateProgress(bar1, output8, percent);
 
   // 카테고리별 진행률
   updateStudy(todos);
