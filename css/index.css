@@ -364,7 +364,7 @@
   }
 }
 
-/* ===== 모바일 (390px 이하) =====    */
+/* ===== 모바일 (768px 이하) =====    */
 
 @media (max-width: 768px) {
   /* 모바일 시안에 없는 PC 요소 */
@@ -375,6 +375,35 @@
   .main-button-reset,
   .main-column-head {
     display: none;
+  }
+
+  .main-kanbanboard {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .column {
+    display: none;
+  }
+
+  .column.is-active {
+    display: flex;
+    flex: 1 1 100%;
+  }
+
+  /* 선택되지 않은 컬럼 숨김 (선택된 탭의 컬럼만 노출) */
+  .main-kanbanboard > section,
+  .main-kanbanboard .main-column {
+    display: none;
+    width: 100%;
+  }
+
+  .main-kanbanboard > section.is-active,
+  .main-kanbanboard .main-column.is-active {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .main-toolbar-mobile {
@@ -540,16 +569,6 @@
   }
 }
 /* 칸반 모바일 */
-@media (max-width: 390px) {
-  .column {
-    display: none;
-  }
-
-  .column.is-active {
-    display: flex;
-    flex: 1 1 100%;
-  }
-}
 
 /* 모바일(mobile:390px) 검색,필터,정렬 모달 */
 @media (max-width: 768px) {
