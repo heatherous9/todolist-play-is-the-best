@@ -290,3 +290,63 @@ rewardForm.addEventListener("submit", (event) => {
 rewardEditDialog.addEventListener("close", () => {
   rewardInput.value = "";
 });
+
+// 히어로 배너 막대 프로그레스 바
+const heroProgressBar = document.querySelector(".hero-section .progress__bar");
+const heroProgressPercent = document.querySelector(
+  ".hero-section .progress-percent",
+);
+const heroProgressCaption = document.querySelector(
+  ".hero-section .progress-caption",
+);
+// 퍼센트별 상자 그림 함수
+function getHeroBoxFile(percent) {
+  if (percent === 100) return "Clear.svg";
+  if (percent >= 75) return "Gold.svg";
+  if (percent >= 50) return "Silver.svg";
+  if (percent >= 25) return "Bronze.svg";
+  return "Wood.svg";
+}
+// 완료 퍼센트에 따라 히어로배너 상태 변경 함수
+function renderHeroProgress() {
+  const today = new Intl.DateTimeFormat("sv-SE").format(new Date());
+  const todayQuests = loadTodos().filter((todo) => todo.endDate === today);
+  const completedCount = todayQuests.filter(
+    (todo) => todo.questStatus === "done",
+  ).length;
+
+  const totalCount = todayQuests.length;
+  const percent = totalCount
+    ? Math.round((completedCount / totalCount) * 100)
+    : 0;
+
+  heroProgressBar.style.width = `${percent}%`;
+  heroProgressPercent.textContent = `${percent}%`;
+  heroProgressCaption.textContent = totalCount
+    ? `오늘의 퀘스트 ${totalCount}개 중 ${completedCount}개를 클리어했어요!`
+    : "오늘 수행할 퀘스트가 없어요.";
+
+  const isCleared = totalCount > 0 && completedCount === totalCount;
+
+  document
+    .querySelector(".hero-section")
+    .classList.toggle("is-cleared", isCleared);
+
+  document.getElementById("hero-title-prefix").textContent = isCleared
+    ? "QUEST CLEAR!"
+    : "오늘의 퀘스트를 클리어하고";
+
+  document.getElementById("hero-title-suffix").textContent = isCleared
+    ? " 해금 완료! 이제 놀러 가세요!"
+    : "을 해금하세요!";
+
+  const rewardBox = document.getElementById("hero-reward-box");
+  rewardBox.src = `./assets/Icon/${getHeroBoxFile(percent)}`;
+
+  if (isCleared) {
+    heroProgressCaption.textContent = "오늘의 퀘스트를 모두 완료했어요.";
+  }
+}
+
+renderHeroProgress();
+document.addEventListener("quests:changed", renderHeroProgress);
