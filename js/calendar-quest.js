@@ -38,12 +38,7 @@ const markerSource = {
   complete: "assets/done_check.svg",
 };
 function renderQuestPanel(key, today) {
-  const monthEnd = new Date(
-    selectedDate.getFullYear(),
-    selectedDate.getMonth() + 1,
-    0,
-  );
-  const todos = loadTodos(monthEnd);
+  const todos = loadTodos(); //달력을 넘길 때 미래 퀘스트까지 저장되는 문제 방지 -> 반복 퀘스트는 오늘까지만 생성
   const markers = new Map();
   const rows = [];
 
