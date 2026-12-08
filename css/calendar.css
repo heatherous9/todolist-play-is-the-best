@@ -173,34 +173,31 @@ body > .calendar-page:only-child {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: 2px 4px;
   margin-top: 6px;
-}
-.calendar-page .date-markers img {
-  width: 12px;
-  height: 12px;
-  object-fit: contain;
-}
-.calendar-page .date-markers img[src$="_dot.svg"] {
-  width: 8px;
-  height: 8px;
-}
-.calendar-page .summary {
-  grid-column: 1 / -1;
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  margin-top: 8px;
-  color: var(--color-muted);
   font-size: 11px;
+  line-height: 14px;
 }
-.calendar-page .done,
-.calendar-page .legend li:last-child {
-  color: var(--color-success);
+.calendar-page .date-markers > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
 }
-.calendar-page .tick {
+.calendar-page .date-markers img,
+.calendar-page .legend img {
   width: 16px;
   height: 16px;
+}
+.calendar-page .date-markers img[src$="_dot.svg"],
+.calendar-page .legend img[src$="_dot.svg"] {
+  width: 10px;
+  height: 10px;
+}
+.calendar-page .day > .summary {
+  display: none;
+}
+.calendar-page .legend li:last-child {
+  color: var(--color-success);
 }
 .calendar-page .deadline {
   display: inline-flex;
@@ -213,19 +210,28 @@ body > .calendar-page:only-child {
   background: var(--color-card);
   font-size: 9px;
   vertical-align: middle;
+  white-space: nowrap;
 }
 
-.calendar-page .project {
+.calendar-page .project-bars {
   position: absolute;
   inset: auto 0 12px;
   height: 18px;
-  padding-inline: 8px;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 1px;
+}
+.calendar-page .project {
+  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   background: var(--color-primary);
   font-size: 10px;
   line-height: 18px;
+}
+.calendar-page .project:not(:empty) {
+  padding-inline: 8px;
 }
 .calendar-page .project.start {
   border-radius: 4px 0 0 4px;
@@ -411,25 +417,30 @@ body > .calendar-page:only-child {
   }
 }
 
-/* 기존 목업의 날짜별 개수와 모바일 상태 표시 */
 @media (min-width: 771px) {
-  .calendar-page .date-markers {
-    display: none;
-  }
   .calendar-page .day {
     height: 95px;
   }
 }
 @media (max-width: 770px) {
-  .calendar-page .summary,
   .calendar-page .deadline span {
     display: none;
   }
-  .calendar-page .day:has(.project) {
+  .calendar-page .day {
+    padding-inline: 0;
+  }
+  .calendar-page .day time {
+    margin-left: 10px;
+  }
+  .calendar-page .date-markers {
+    margin: 2px 1px 0;
+    gap: 2px;
+  }
+  .calendar-page .day:has(.project-bars) {
     min-height: 95px;
   }
-  .calendar-page .day:has(.deadline) {
-    padding-left: 3px;
+  .calendar-page .day:has(.deadline) time {
+    margin-left: 3px;
   }
   .calendar-page .deadline {
     position: absolute;
@@ -437,5 +448,16 @@ body > .calendar-page:only-child {
     right: 2px;
     margin-left: 0;
     padding: 0;
+  }
+}
+@media (max-width: 580px) {
+  .calendar-page .day:has(.date-markers) {
+    aspect-ratio: auto;
+  }
+}
+@media (max-width: 360px) {
+  .calendar-page .date-markers > span {
+    gap: 0;
+    font-size: 10px;
   }
 }

@@ -95,69 +95,93 @@ function countDone(quests) {
   return quests.filter((quest) => quest.questStatus === "done").length;
 }
 
+// 점이랑 숫자를 따로 넣으면 줄바꿈될때 둘이 떨어지니깐 같이 묶어주기
+function createMarker(icon, label, count) {
+  const marker = document.createElement("span");
+  marker.setAttribute("role", "img");
+  marker.setAttribute("aria-label", label + " " + count + "개");
+  marker.append(createIcon(icon), count);
+  return marker;
+}
+
 function renderDaySummary(button, quests) {
-  const total = quests.length;
-  const done = countDone(quests);
-  const summary = document.createElement("span");
-  summary.className = "summary";
   const markers = document.createElement("span");
   markers.className = "date-markers";
 
-  // 장기 프로젝트가 남아있어도 오늘 할 일반퀘랑 반복퀘는 다 했을 수 있으니깐
-  const daily = quests.filter(
-    (quest) => !quest.startDate || !quest.endDate || quest.repeat,
+  // 일반퀘랑 반복퀘는 수행일이 endDate고 장기퀘는 마감일이 endDate임
+  // 그러니깐 달력에서 보고있는 날짜에 끝내야 하는 퀘스트만 확인하면 되겠징
+  const due = quests.filter(
+    (quest) => (quest.endDate || quest.startDate) === button.dataset.date,
   );
-  // 장기 프로젝트만 있는 날은 실제로 끝냈을때만 체크하기
-  const allDone =
-    daily.length > 0
-      ? daily.every((quest) => quest.questStatus === "done")
-      : done === total;
+  const allDone = due.length > 0 && countDone(due) === due.length;
 
   if (allDone) {
-    const check = createIcon("done_check");
-    check.className = "tick";
-    summary.classList.add("done");
-    summary.append(check, "전체 완료");
-    markers.append(createIcon("done_check"));
-  } else if (done === 0) {
-    summary.textContent = total + "개의 퀘스트";
+    markers.append(createMarker("done_check", "전체 완료", due.length));
   } else {
-    summary.append(total + "개", createDot(), done + "개 완료");
-  }
+    const planned = quests.filter((quest) => quest.questStatus === "todo").length;
+    const active = quests.filter(
+      (quest) => quest.questStatus === "inProgress",
+    ).length;
 
-  // 모바일은 같은 상태가 여러개여도 점 하나씩만 찍기
-  if (!allDone && quests.some((quest) => quest.questStatus === "todo")) {
-    markers.append(createIcon("todo_dot"));
+    if (planned) markers.append(createMarker("todo_dot", "진행 예정", planned));
+    if (active) markers.append(createMarker("doing_dot", "진행 중", active));
   }
-  if (!allDone && quests.some((quest) => quest.questStatus === "inProgress")) {
-    markers.append(createIcon("doing_dot"));
-  }
-  markers.setAttribute("role", "img");
-  markers.setAttribute(
-    "aria-label",
-    allDone ? "전체 완료" : "전체 " + total + "개 중 " + done + "개 완료",
-  );
-  button.append(summary, markers);
+  if (markers.childElementCount) button.append(markers);
 }
 
-function renderProject(button, projects) {
-  const day = button.dataset.date;
-  const project = projects[0];
-  const bar = document.createElement("span");
-  bar.className = "project";
-  bar.title = projects.map((quest) => quest.title).join(", ");
-  bar.setAttribute("aria-label", bar.title);
+// 중간에 하나가 끝났다고 다른 막대가 위로 올라가면 어느 퀘스트인지 헷갈리겠징
+// 한주씩 시작일 순서대로 보면서 먼저 끝난 자리가 있으면 거기에 넣어주기
+function getProjectRows(todos, firstDay, lastDay) {
+  const projects = todos.filter(
+    (quest) =>
+      !quest.repeat &&
+      quest.startDate &&
+      quest.startDate < quest.endDate &&
+      quest.startDate <= lastDay &&
+      quest.endDate >= firstDay,
+  );
+  projects.sort((a, b) => a.startDate.localeCompare(b.startDate));
 
-  // 날짜칸마다 하나씩 그려주면 시작일부터 마감일까지 연결돼 보임
-  if (day === project.startDate) bar.classList.add("start");
-  else if (day === project.endDate) bar.classList.add("end");
-  else bar.classList.add("middle");
-
-  // 다음주로 넘어가면 일요일에 제목을 한번 더 보여주기
-  if (day === project.startDate || button.closest("td").cellIndex === 0) {
-    bar.textContent = project.title;
+  const rows = [];
+  for (const project of projects) {
+    const row = rows.find((items) => items.at(-1).endDate < project.startDate);
+    if (row) row.push(project);
+    else rows.push([project]);
   }
-  if (projects.length > 1) bar.append(" +" + (projects.length - 1));
+  return rows;
+}
+
+function renderProjects(button, rows) {
+  const day = button.dataset.date;
+  const slots = rows.map((row) =>
+    row.find((item) => item.startDate <= day && day <= item.endDate),
+  );
+  const projects = slots.filter(Boolean);
+  if (!projects.length) return;
+
+  const bars = document.createElement("span");
+  bars.className = "project-bars";
+  // 너무 얇아지면 안보이니깐 여섯줄까지만 그리고 나머지는 목록에서 보기
+  const visible = slots.length > 6 ? projects.slice(0, 6) : slots;
+  for (const project of visible) {
+    const bar = document.createElement("span");
+    bars.append(bar);
+    if (!project) continue;
+
+    bar.className = "project";
+    if (day === project.startDate) bar.classList.add("start");
+    if (day === project.endDate) bar.classList.add("end");
+
+    // 막대가 얇을때는 날짜 눌러서 제목을 확인하면 됨
+    const firstDay = day === project.startDate || button.closest("td").cellIndex === 0;
+    if (visible.length === 1 && firstDay) {
+      bar.textContent = project.title;
+    }
+  }
+
+  bars.title = projects.map((quest) => quest.title).join(", ");
+  bars.setAttribute("aria-label", bars.title);
+  button.append(bars);
 
   if (projects.some((quest) => quest.endDate === day)) {
     const deadline = document.createElement("span");
@@ -168,7 +192,6 @@ function renderProject(button, projects) {
     deadline.append(createIcon("deadline-flag"), label);
     button.append(deadline);
   }
-  button.append(bar);
 }
 
 function renderQuestPanel(key, today) {
@@ -177,16 +200,21 @@ function renderQuestPanel(key, today) {
     Object.hasOwn(statusInfo, todo.questStatus),
   );
 
-  for (const button of days) {
-    const quests = getQuestsByDate(todos, button.dataset.date);
-    if (!quests.length) continue;
-
-    const projects = quests.filter(
-      (quest) =>
-        !quest.repeat && quest.startDate && quest.startDate < quest.endDate,
+  for (const week of tbody.rows) {
+    const buttons = week.querySelectorAll(".day");
+    const rows = getProjectRows(
+      todos,
+      buttons[0].dataset.date,
+      buttons[6].dataset.date,
     );
-    if (projects.length) renderProject(button, projects);
-    renderDaySummary(button, quests);
+
+    for (const button of buttons) {
+      const quests = getQuestsByDate(todos, button.dataset.date);
+      if (!quests.length) continue;
+
+      if (rows.length) renderProjects(button, rows);
+      renderDaySummary(button, quests);
+    }
   }
 
   // 날짜칸이랑 옆에 목록이랑 개수가 다르면 안되니깐 같은 함수로 가져오기
