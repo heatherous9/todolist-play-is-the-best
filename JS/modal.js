@@ -61,6 +61,13 @@ const questStatusPicker = questCreateForm.querySelector(".quest-status-picker");
 const questStatusInput = questCreateForm.querySelector('[name="status"]');
 const questStatusText = document.getElementById("quest-status-text");
 
+// 제목 길이 갱신
+const questTitleInput = questCreateForm?.querySelector("#quest-title");
+const questTitleCount = questCreateForm?.querySelector("#quest-title-count");
+questTitleInput?.addEventListener("input", () => {
+  questTitleCount.textContent = questTitleInput.value.length;
+});
+
 // 상태 버튼을 누르면 값 바뀌게
 if (questCreateForm) {
   questStatusPicker
@@ -265,14 +272,14 @@ if (categoryDialog) {
     if (radios.length >= 12) {
       showToast(
         "카테고리는 최대 12개까지 추가할 수 있어요.",
-        "info",
+        "error",
         questCreateDialog,
       );
       return;
     }
 
     if ([...radios].some((radio) => radio.value === name)) {
-      showToast("이미 있는 카테고리예요.", "info", questCreateDialog);
+      showToast("이미 있는 카테고리예요.", "error", questCreateDialog);
       return;
     }
     appendCategory(name);
@@ -311,7 +318,7 @@ if (categoryDialog) {
     const wasSelected = item.querySelector('input[name="category"]').checked;
     item.remove();
     saveCategoryList();
-    showToast("카테고리를 삭제했어요.", "info", questCreateDialog);
+    showToast("카테고리를 삭제했어요.", "error", questCreateDialog);
 
     if (wasSelected) {
       categoryList.querySelector('input[name="category"]').checked = true;
