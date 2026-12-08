@@ -15,6 +15,9 @@
 /*공통 헤더 */
 .header-background {
   background-color: #211f35;
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 .container {
   width: 100%;
@@ -948,12 +951,200 @@ fieldset.quest-field > legend {
 }
 
 /* PC에서는 모바일 전용 요소 숨기기 */
-.logout-icon {
+.logout-icon,
+.mobile-bottom-nav {
   display: none;
 }
 
+/* 태블릿 */
+
+@media (min-width: 771px) and (max-width: 1140px) {
+  /* 헤더 */
+
+  .header-outline {
+    gap: 8px;
+  }
+
+  .logo-name {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .logo-link {
+    gap: 4px;
+  }
+
+  .logo-link svg {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+  }
+
+  .menu-bar {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    max-width: 400px;
+  }
+
+  .menu {
+    min-width: 0;
+    width: auto;
+    gap: 4px;
+  }
+
+  .menu-text {
+    font-size: 11px;
+  }
+
+  .right-buttons {
+    width: auto;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+  /* 히어로 영역 */
+  .hero-section {
+    height: auto;
+    min-height: 211px;
+  }
+
+  .hero-images {
+    width: 280px;
+    gap: 32px;
+  }
+
+  .hero-right {
+    height: auto;
+    min-width: 0;
+  }
+
+  /* 문구와 버튼 영역 */
+  .hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+  }
+
+  .hero-top-left {
+    min-width: 0;
+  }
+
+  .hero-title {
+    font-size: 21px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  /* 해금 보상 수정 버튼 */
+  .hero-top-right-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 10px;
+  }
+
+  .quest-text {
+    white-space: nowrap;
+  }
+  .quest-button {
+    width: 100%;
+    max-width: 134px;
+    min-width: 105px;
+    flex-shrink: 1;
+  }
+
+  .logout-button {
+    display: none;
+  }
+}
+/* 토스트 */
+.app-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  z-index: 100;
+  width: min(750px, calc(100% - 40px));
+  padding: 20px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card);
+  color: var(--color-text);
+  font-size: 12px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.app-toast[data-type="success"] {
+  border-color: var(--color-success);
+}
+
+.app-toast[data-type="error"] {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
 /* 모바일 */
-@media (max-width: 768px) {
+@media (max-width: 770px) {
+  /* 하단 메뉴바 */
+  body {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    z-index: 10;
+    inset-inline: 0;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    margin-inline: auto;
+    width: min(calc(100% - 24px), 600px);
+    padding: 12px;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+  }
+
+  .mobile-bottom-nav .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--color-muted);
+    font-size: 11px;
+  }
+
+  .mobile-bottom-nav .mobile-nav-item[aria-current="page"] {
+    color: var(--color-primary);
+  }
+
+  .mobile-bottom-nav .mobile-nav-item svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobile-nav-add {
+    justify-self: center;
+    transform: translateY(-20px);
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-background);
+  }
+
+  /* 하단 메뉴바 끝 */
+  .header-outline {
+    padding: 12px 20px;
+    height: auto;
+  }
+
   .hero-section {
     flex-direction: column;
     width: 100%;
@@ -1108,137 +1299,8 @@ fieldset.quest-field > legend {
   .hero-right {
     transform: translateY(13px);
   }
-}
 
-@media (min-width: 769px) and (max-width: 1140px) {
-  /* 헤더 */
-  .header-outline {
-    padding: 0 24px;
-    gap: 16px;
-  }
-
-  .logo-name {
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .logo-link {
-    gap: 4px;
-  }
-
-  .logo-link svg {
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-  }
-
-  .menu-bar {
-    width: auto;
-    flex: 1;
-    min-width: 0;
-    max-width: 400px;
-  }
-
-  .menu {
-    min-width: 0;
-    width: auto;
-    gap: 4px;
-  }
-
-  .menu-text {
-    font-size: 11px;
-  }
-
-  .right-buttons {
-    width: auto;
-    flex-shrink: 0;
-    gap: 8px;
-  }
-  /* 히어로 영역 */
-  .hero-section {
-    height: auto;
-    min-height: 211px;
-  }
-
-  .hero-images {
-    width: 280px;
-    gap: 32px;
-  }
-
-  .hero-right {
-    height: auto;
-    min-width: 0;
-  }
-
-  /* 문구와 버튼 영역 */
-  .hero-top {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 12px;
-  }
-
-  .hero-top-left {
-    min-width: 0;
-  }
-
-  .hero-title {
-    font-size: 21px;
-    line-height: 1.5;
-    word-break: keep-all;
-  }
-
-  /* 해금 보상 수정 버튼 */
-  .hero-top-right-button {
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 8px 10px;
-  }
-
-  .quest-text {
-    white-space: nowrap;
-  }
-  .quest-button {
-    width: 100%;
-    max-width: 134px;
-    min-width: 105px;
-    flex-shrink: 1;
-  }
-
-  .logout-button {
-    display: none;
-  }
-}
-/* 토스트 */
-.app-toast {
-  position: fixed;
-  bottom: 24px;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  z-index: 100;
-  width: min(750px, calc(100% - 40px));
-  padding: 20px 16px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-card);
-  color: var(--color-text);
-  font-size: 12px;
-  pointer-events: none;
-  text-align: center;
-}
-
-.app-toast[data-type="success"] {
-  border-color: var(--color-success);
-}
-
-.app-toast[data-type="error"] {
-  border-color: var(--color-danger);
-  color: var(--color-danger);
-}
-
-/* 모달 반응형 모바일 */
-@media (max-width: 768px) {
+  /* 모달 */
   #quest-create-dialog,
   #quest-detail-dialog {
     position: fixed;
@@ -1277,5 +1339,24 @@ fieldset.quest-field > legend {
 
   #quest-detail-action-row:first-child {
     grid-template-columns: 1fr 1fr;
+  }
+
+  #quest-create-dialog {
+    max-height: none;
+  }
+
+  #quest-create-dialog > form {
+    max-height: calc(100dvh - 20px);
+  }
+
+  #quest-create-dialog .modal-container {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  #quest-create-dialog .modal-actions {
+    flex-shrink: 0;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
   }
 }
