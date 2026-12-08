@@ -49,15 +49,17 @@ function saveCustomCategories(categories) {
 // 반복퀘스트 생성 저장
 const repeatDateFormatter = new Intl.DateTimeFormat("sv-SE");
 
+function isRepeatSource(todo) {
+  return todo.repeat && todo.endDate && !todo.repeatSourceId;
+}
+
 function addDueRepeatQuests(todos, throughDate) {
   const timestamp = new Date().toISOString();
   const throughDay = repeatDateFormatter.format(throughDate);
   let changed = false;
 
   // 처음 등록한 퀘스트 하나를 기준으로 이후 퀘스트를 만듦
-  const sources = todos.filter(
-    (todo) => todo.repeat && todo.endDate && !todo.repeatSourceId,
-  );
+  const sources = todos.filter(isRepeatSource);
 
   for (const source of sources) {
     const { repeatGeneratedThrough, repeatRuleOnly, ...questFields } = source; // 새로 생성하는 퀘스트에는 원본의 숨김 설정을 복사하지 않음
@@ -96,6 +98,6 @@ function addDueRepeatQuests(todos, throughDate) {
 
 // 반복 규칙으로만 남긴 원본은 목록과 통계에서 제외
 // 저장할 때는 반복 규칙이 사라지지 않도록 전체 목록 사용
-function loadVisibleTodos() {
-  return loadTodos().filter((todo) => !todo.repeatRuleOnly);
+function loadVisibleTodos(todos = loadTodos()) {
+  return todos.filter((todo) => !todo.repeatRuleOnly);
 }

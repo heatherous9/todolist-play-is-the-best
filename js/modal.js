@@ -157,7 +157,10 @@ if (questCreateForm) {
       editQuestId ? "퀘스트를 수정했어요." : "새로운 퀘스트가 등록되었습니다!",
       "success",
     );
-    document.dispatchEvent(new Event("quests:changed"));
+    // 등록창에서 수행 날짜를 바꿨으면 달력도 그날로 이동
+    document.dispatchEvent(
+      new CustomEvent("quests:changed", { detail: { endDate } }),
+    );
   });
 }
 
