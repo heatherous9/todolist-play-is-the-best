@@ -1,5 +1,5 @@
 function renderStats() {
-  const todos = loadTodos();
+  const todos = loadVisibleTodos();
   const today = new Intl.DateTimeFormat("sv-SE").format(new Date());
   const todayQuests = todos.filter((todo) => todo.endDate === today);
 

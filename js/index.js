@@ -30,7 +30,9 @@ function escapeHtml(text) {
 }
 
 function formatShortDate(dateString) {
-  return dateString ? escapeHtml(dateString.slice(5, 10).replace("-", ".")) : "미지정"; // 2026-12-02 -> 12.02
+  return dateString
+    ? escapeHtml(dateString.slice(5, 10).replace("-", "."))
+    : "미지정"; // 2026-12-02 -> 12.02
 }
 
 const PRIORITY = { S: "높음", A: "보통", B: "낮음" };
@@ -172,27 +174,29 @@ function renderBoard(todos) {
 
 // 목록을 다시 그릴 때마다 버튼도 새로 생겨요. 그래서 클릭은 부모인 칸반보드에서 받아요.
 const statusOrder = ["todo", "inProgress", "done"];
-document.querySelector(".main-kanbanboard").addEventListener("click", (event) => {
-  const button = event.target.closest("button");
-  const card = button?.closest(".mainpage-card");
-  if (!card) return;
+document
+  .querySelector(".main-kanbanboard")
+  .addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    const card = button?.closest(".mainpage-card");
+    if (!card) return;
 
-  // 다른 탭에서 수정하거나 삭제했을 수 있으니 클릭 시점에 다시 읽어요.
-  const todos = loadTodos();
-  const todo = todos.find((item) => String(item.id) === card.dataset.id);
-  if (!todo) return renderHome();
-  if (button.matches(".mainpage-card-menu")) return openQuestDetail(todo);
+    // 다른 탭에서 수정하거나 삭제했을 수 있으니 클릭 시점에 다시 읽어요.
+    const todos = loadTodos();
+    const todo = todos.find((item) => String(item.id) === card.dataset.id);
+    if (!todo) return renderHome();
+    if (button.matches(".mainpage-card-menu")) return openQuestDetail(todo);
 
-  const index = statusOrder.indexOf(todo.questStatus);
-  if (index < 0 || !button.dataset.move) return;
-  const offset = button.dataset.move === "next" ? 1 : -1;
-  const nextStatus = statusOrder[index + offset];
-  if (!nextStatus) return;
+    const index = statusOrder.indexOf(todo.questStatus);
+    if (index < 0 || !button.dataset.move) return;
+    const offset = button.dataset.move === "next" ? 1 : -1;
+    const nextStatus = statusOrder[index + offset];
+    if (!nextStatus) return;
 
-  updateQuestStatus(todo, nextStatus);
-  saveTodos(todos);
-  document.dispatchEvent(new Event("quests:changed"));
-});
+    updateQuestStatus(todo, nextStatus);
+    saveTodos(todos);
+    document.dispatchEvent(new Event("quests:changed"));
+  });
 
 const rewardForm = document.getElementById("quest-reward-form");
 const rewardInput = document.getElementById("quest-reward-name");
@@ -282,7 +286,7 @@ function renderHeroProgress(todos) {
 
 // 칸반은 전체 목록, 상단 달성률은 그중 오늘 퀘스트만 집계해요.
 function renderHome() {
-  const todos = loadTodos();
+  const todos = loadVisibleTodos();
   renderBoard(todos);
   renderHeroProgress(todos);
 }
