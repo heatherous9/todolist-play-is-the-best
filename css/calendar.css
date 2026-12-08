@@ -410,6 +410,9 @@ body > .calendar-page:only-child {
     flex: none;
     overflow: visible;
     scrollbar-gutter: auto;
+    height: auto;
+    max-height: 300px;
+    overflow-y: auto;
   }
 
   .calendar-page .add {
