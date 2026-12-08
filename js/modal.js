@@ -76,10 +76,35 @@ function selectQuestCategory(name) {
   fields.category.value = name;
 }
 
+const projectFields = document.getElementById("project-fields");
+const projectCategory = questCreateForm.querySelector(
+  'input[value="장기 프로젝트"]',
+);
+
+function updateDateFields() {
+  const isProject = projectCategory.checked && !projectCategory.disabled;
+  questCreateForm.querySelector('label[for="quest-date"]').textContent =
+    isProject ? "시작일" : "수행 날짜";
+  projectFields.hidden = !isProject;
+  fields.endDate.disabled = !isProject;
+  fields.endDate.min = fields.date.value;
+  fields.repeat.closest(".quest-checkbox").hidden = isProject;
+  fields.repeat.disabled = isProject || Boolean(editingQuest?.repeat);
+  if (isProject) fields.repeat.checked = false;
+}
+
+questCreateForm
+  .querySelector(".quest-category-list")
+  .addEventListener("change", updateDateFields);
+fields.date.addEventListener("change", updateDateFields);
+
 // 등록이랑 수정은 입력하는게 같으니깐 모달 하나로 같이 쓰기
 function openQuestForm(todo = null) {
   editingQuest = todo;
   questCreateForm.reset();
+  // 새로 등록할때는 오늘로 두고 달력에서 고른 날짜가 있으면 그날로 바꿔주기
+  fields.date.value = repeatDateFormatter.format(new Date());
+  projectCategory.disabled = Boolean(todo?.repeat);
   questStatusPicker.open = false;
   questStatusInput.value = todo?.questStatus ?? "todo";
   questStatusText.textContent = questDetailStatusLabels[questStatusInput.value];
@@ -103,13 +128,15 @@ function openQuestForm(todo = null) {
   if (todo) {
     fields.title.value = todo.title;
     fields.description.value = todo.description ?? "";
-    fields.date.value = todo.endDate;
+    fields.date.value = todo.startDate || todo.endDate;
+    fields.endDate.value = todo.startDate ? todo.endDate : "";
+    fields.includeToday.checked = Boolean(todo.includeToday);
     fields.priority.value = todo.priority;
     selectQuestCategory(todo.category);
   }
 
   fields.repeat.checked = Boolean(todo?.repeat);
-  fields.repeat.disabled = fields.repeat.checked;
+  updateDateFields();
   const help = document.getElementById("quest-repeat-help");
   help.textContent = "매일 새로운 퀘스트로 자동 등록됩니다.";
   if (todo?.repeat) {
@@ -188,12 +215,27 @@ if (questCreateForm) {
     }
 
     const questStatus = formData.get("status") || "todo";
-    const repeat = fields.repeat.checked;
-    const endDate = formData.get("date") || null;
+    const isProject = projectCategory.checked && !projectCategory.disabled;
+    const repeat = !isProject && fields.repeat.checked;
+    const startDate = isProject ? fields.date.value : null;
+    const endDate = isProject ? fields.endDate.value : fields.date.value;
 
-    if (!endDate) {
-      showToast("수행 날짜를 선택해 주세요.", "error", questCreateDialog);
-      questCreateForm.querySelector('[name="date"]').focus();
+    if (!fields.date.value) {
+      const message = isProject
+        ? "시작일을 선택해 주세요."
+        : "수행 날짜를 선택해 주세요.";
+      showToast(message, "error", questCreateDialog);
+      fields.date.focus();
+      return;
+    }
+
+    if (isProject && (!endDate || endDate < startDate)) {
+      showToast(
+        "마감일은 시작일과 같거나 이후로 선택해 주세요.",
+        "error",
+        questCreateDialog,
+      );
+      fields.endDate.focus();
       return;
     }
 
@@ -201,9 +243,11 @@ if (questCreateForm) {
     const values = {
       title,
       description: formData.get("description") || "",
-      category: formData.get("category") || editingQuest?.category || "공부",
+      category: fields.category.value || editingQuest?.category || "공부",
       priority: formData.get("priority") || "medium",
+      startDate,
       endDate,
+      includeToday: isProject && fields.includeToday.checked,
     };
 
     if (editingQuest) {
@@ -340,7 +384,9 @@ function openQuestDetail(todo) {
   const [date, repeat, created, updated, completed] =
     detailDialog.querySelectorAll(".quest-detail-info dd");
 
-  date.textContent = todo.endDate || "미지정";
+  date.textContent = todo.startDate
+    ? todo.startDate + " ~ " + todo.endDate
+    : todo.endDate || "미지정";
   repeat.textContent = todo.repeat ? "예" : "아니요";
   created.textContent = new Date(todo.createdAt).toLocaleString("ko-KR");
   updated.textContent = new Date(todo.updatedAt).toLocaleString("ko-KR");
@@ -438,7 +484,10 @@ if (categoryDialog) {
 
     updateCategoryCount();
   });
-  loadCustomCategories().forEach(appendCategory);
+  // 직접 추가해둔 장기 프로젝트가 있으면 두번 나오지 않게 하기
+  for (const name of loadCustomCategories()) {
+    if (name !== projectCategory.value) appendCategory(name);
+  }
   updateCategoryCount();
 }
 

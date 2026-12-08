@@ -124,3 +124,9 @@ function stopRepeat(id) {
     saveTodos(todos);
   }
 }
+
+// 장기 프로젝트는 마감일과 상관없이 등록할때 체크한 경우만 오늘 달성률에 포함
+function isTodayQuest(todo, today) {
+  if (todo.startDate) return todo.includeToday;
+  return todo.endDate === today;
+}

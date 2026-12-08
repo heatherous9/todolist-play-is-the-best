@@ -246,7 +246,7 @@ function getHeroBoxFile(percent) {
 // 완료 퍼센트에 따라 히어로배너 상태 변경 함수
 function renderHeroProgress(todos) {
   const today = new Intl.DateTimeFormat("sv-SE").format(new Date());
-  const todayQuests = todos.filter((todo) => todo.endDate === today);
+  const todayQuests = todos.filter((todo) => isTodayQuest(todo, today));
   const completedCount = todayQuests.filter(
     (todo) => todo.questStatus === "done",
   ).length;

@@ -1,7 +1,7 @@
 function renderStats() {
   const todos = loadVisibleTodos();
   const today = new Intl.DateTimeFormat("sv-SE").format(new Date());
-  const todayQuests = todos.filter((todo) => todo.endDate === today);
+  const todayQuests = todos.filter((todo) => isTodayQuest(todo, today));
 
   const totalCount = todayQuests.length;
   const scheduledCount = todayQuests.filter(

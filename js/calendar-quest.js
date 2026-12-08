@@ -103,8 +103,17 @@ function renderDaySummary(button, quests) {
   const markers = document.createElement("span");
   markers.className = "date-markers";
 
-  // 다 끝냈을때만 체크하고 하나도 안했으면 개수만 보여주기
-  if (done === total) {
+  // 장기 프로젝트가 남아있어도 오늘 할 일반퀘랑 반복퀘는 다 했을 수 있으니깐
+  const daily = quests.filter(
+    (quest) => !quest.startDate || !quest.endDate || quest.repeat,
+  );
+  // 장기 프로젝트만 있는 날은 실제로 끝냈을때만 체크하기
+  const allDone =
+    daily.length > 0
+      ? daily.every((quest) => quest.questStatus === "done")
+      : done === total;
+
+  if (allDone) {
     const check = createIcon("done_check");
     check.className = "tick";
     summary.classList.add("done");
@@ -117,16 +126,16 @@ function renderDaySummary(button, quests) {
   }
 
   // 모바일은 같은 상태가 여러개여도 점 하나씩만 찍기
-  if (quests.some((quest) => quest.questStatus === "todo")) {
+  if (!allDone && quests.some((quest) => quest.questStatus === "todo")) {
     markers.append(createIcon("todo_dot"));
   }
-  if (quests.some((quest) => quest.questStatus === "inProgress")) {
+  if (!allDone && quests.some((quest) => quest.questStatus === "inProgress")) {
     markers.append(createIcon("doing_dot"));
   }
   markers.setAttribute("role", "img");
   markers.setAttribute(
     "aria-label",
-    "전체 " + total + "개 중 " + done + "개 완료",
+    allDone ? "전체 완료" : "전체 " + total + "개 중 " + done + "개 완료",
   );
   button.append(summary, markers);
 }
