@@ -65,6 +65,7 @@
   border-radius: 10px;
   font-weight: bold;
   transition: background-color 0.2s ease;
+  font-size: 13px;
 }
 .main-quest-button:hover {
   background: #bda6ff;
@@ -86,6 +87,8 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 10px;
+  font-size: 13px;
+  color: var(--color-muted);
 }
 .main-toolbar-search {
   flex: none;
@@ -106,6 +109,17 @@
   color: var(--color-text);
   border-radius: 10px;
   transition: background-color 0.2s ease;
+  font-size: 13px;
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.main-button-reset svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 .main-button-reset:hover {
   background-color: #423e61;
@@ -356,6 +370,41 @@
     gap: 10px;
     width: 100%;
   }
+  .main-toolbar-mobile-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    height: 46px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-card);
+  }
+  .main-toolbar-mobile-wrapper svg {
+    flex-shrink: 0;
+  }
+  .main-toolbar-mobile-wrapper .main-toolbar-search-mobile {
+    flex: 1 1 auto;
+    width: auto;
+    height: 100%;
+    color: var(--color-text);
+    font-size: 13px;
+  }
+  .main-toolbar-mobile-wrapper .main-toolbar-search-mobile:focus {
+    outline: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .main-toolbar-mobile .main-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+  }
 
   .main-toolbar-mobile .main-toolbar-search {
     flex: 1 1 auto;
@@ -431,6 +480,9 @@
   .main-filter-button svg {
     width: 16px;
     height: 14px;
+  }
+  .main-filter-button span {
+    color: var(--color-text);
   }
 
   /* 검색·필터 결과 문구 */
