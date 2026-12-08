@@ -119,8 +119,8 @@ function createCard(quest) {
   const createdDateHtml = `<span class="mainpage-card-date">등록 ${formatShortDate(quest.created)}</span>`;
   const datesHtml =
     quest.status === "done"
-      ? createdDateHtml + dueDateHtml
-      : dueDateHtml + createdDateHtml; // 시안: 완료 컬럼은 등록일이 앞
+      ? dueDateHtml + createdDateHtml
+      : createdDateHtml + dueDateHtml;
   const repeatHtml = quest.repeat
     ? `<span class="mainpage-card-repeat">${ICON_REPEAT}</span>`
     : "";

@@ -550,3 +550,191 @@ confirmQuestDelete?.addEventListener("click", () => {
   document.dispatchEvent(new Event("quests:changed"));
   showToast("퀘스트를 포기했습니다.", "error");
 });
+
+// /* ---------- 모바일 검색·필터·정렬 모달 ----------
+const filterDialog = document.getElementById("filter-dialog");
+const filterOpenButton = document.querySelector(".main-filter-button");
+const modalSearchInput = document.getElementById("filter-search");
+const modalSearchClear = document.getElementById("filter-search-clear");
+const modalCategoryList = document.getElementById("filter-category-list");
+const modalPriorityList = document.getElementById("filter-priority-list");
+const modalTodayCheck = document.getElementById("filter-today");
+const modalRepeatCheck = document.getElementById("filter-repeat");
+const modalSort = document.getElementById("filter-sort-key");
+const modalSortReset = document.getElementById("filter-sort-reset");
+const modalResetAll = document.getElementById("filter-reset-all");
+const modalApplyButton = document.getElementById("filter-apply");
+
+// PC 우선순위 select의 순서: 0 우선순위(전체), 1 S·높음, 2 A·보통, 3 B·낮음
+const PRIORITY_INDEX = { 전체: 0, 높음: 1, 보통: 2, 낮음: 3 };
+const modalToolbarSelects = document.querySelectorAll(".main-toolbar-select");
+const pcPrioritySelect = modalToolbarSelects[0];
+const pcSortSelect = modalToolbarSelects[1];
+
+/* ---------- 열기 / 닫기 (<dialog>) ---------- */
+function openFilterDialog() {
+  loadModalFromPage();
+  filterDialog.showModal();
+  document.body.style.overflow = "hidden";
+}
+
+filterDialog.addEventListener("close", () => {
+  document.body.style.overflow = "";
+});
+
+filterOpenButton.addEventListener("click", openFilterDialog);
+filterDialog.addEventListener("click", (event) => {
+  // 배경(dialog 자체)이나 닫기 버튼을 누르면 닫아요.
+  if (
+    event.target === filterDialog ||
+    event.target.closest("[data-close-filter]")
+  ) {
+    filterDialog.close();
+  }
+});
+
+/* ---------- 단일 선택 그룹 (카테고리 칩, 우선순위) ---------- */
+function selectModalOption(list, value) {
+  list.querySelectorAll("[data-value]").forEach((button) => {
+    const isOn = button.dataset.value === value;
+    button.classList.toggle("is-active", isOn);
+    button.setAttribute("aria-checked", isOn);
+  });
+}
+
+function getModalActiveValue(list) {
+  const active = list.querySelector(".is-active");
+  return active ? active.dataset.value : "전체";
+}
+
+/* ---------- PC select → 모달 ---------- */
+// 카테고리 칩: PC 카테고리 select의 option을 그대로 사용
+function renderModalCategoryChips() {
+  const categories = [...categorySelect.options]
+    .slice(1)
+    .map((option) => option.value);
+  const selected =
+    categorySelect.selectedIndex > 0 ? categorySelect.value : "전체";
+
+  modalCategoryList.innerHTML = ["전체", ...categories]
+    .map(
+      (category) =>
+        `<button type="button" class="filter-chip" data-value="${escapeHtml(category)}" role="radio" aria-checked="false">${escapeHtml(category)}</button>`,
+    )
+    .join("");
+  selectModalOption(modalCategoryList, selected);
+}
+
+// 정렬 select: PC 정렬 select의 option을 그대로 사용
+function renderModalSortOptions() {
+  modalSort.innerHTML = [...pcSortSelect.options]
+    .map(
+      (option, index) =>
+        `<option value="${index}">${escapeHtml(option.textContent)}</option>`,
+    )
+    .join("");
+  modalSort.value = pcSortSelect.selectedIndex;
+}
+
+const modalSearchInputs = document.querySelectorAll(".main-toolbar-search");
+function loadModalFromPage() {
+  modalSearchInput.value = modalSearchInputs[0]
+    ? modalSearchInputs[0].value
+    : "";
+
+  renderModalCategoryChips();
+
+  const priorityName =
+    Object.keys(PRIORITY_INDEX).find(
+      (name) => PRIORITY_INDEX[name] === pcPrioritySelect.selectedIndex,
+    ) ?? "전체";
+  selectModalOption(modalPriorityList, priorityName);
+
+  modalTodayCheck.checked = Boolean(modalTodayCheck.checked);
+  modalRepeatCheck.checked = Boolean(modalRepeatCheck.checked);
+
+  renderModalSortOptions();
+  updateModalView();
+}
+
+/* ---------- 모달 → PC select (바뀔 때마다 반영) ---------- */
+function applyModalToPage() {
+  const keyword = modalSearchInput.value;
+  modalSearchInputs.forEach((input) => {
+    input.value = keyword;
+  });
+
+  pcPrioritySelect.selectedIndex =
+    PRIORITY_INDEX[getModalActiveValue(modalPriorityList)] ?? 0;
+
+  const category = getModalActiveValue(modalCategoryList);
+  if (category === "전체") categorySelect.selectedIndex = 0;
+  else categorySelect.value = category;
+
+  pcSortSelect.selectedIndex = Number(modalSort.value);
+
+  extraFilter.today = modalTodayCheck.checked;
+  extraFilter.repeat = modalRepeatCheck.checked;
+
+  renderHome();
+  updateModalView();
+}
+
+/* ---------- 모달 화면 갱신 (검색 지우기 버튼, 결과 개수) ---------- */
+function updateModalView() {
+  modalSearchClear.hidden = modalSearchInput.value === "";
+  const count = getFilteredAndSortedTodos(loadVisibleTodos()).length;
+  modalApplyButton.textContent = `결과 ${count}개 보기`;
+}
+
+/* ---------- 이벤트 ---------- */
+[modalCategoryList, modalPriorityList].forEach((list) => {
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-value]");
+    if (!button) return;
+    selectModalOption(list, button.dataset.value);
+    applyModalToPage();
+  });
+});
+
+modalSearchInput.addEventListener("input", applyModalToPage);
+modalSearchClear.addEventListener("click", () => {
+  modalSearchInput.value = "";
+  modalSearchInput.focus();
+  applyModalToPage();
+});
+
+[modalTodayCheck, modalRepeatCheck].forEach((check) => {
+  check.addEventListener("change", applyModalToPage);
+});
+
+modalSort.addEventListener("change", applyModalToPage);
+
+// 정렬만 초기화: PC의 초기화 버튼 동작을 그대로 실행해요.
+modalSortReset.addEventListener("click", () => {
+  resetButtons[0].click();
+  loadModalFromPage();
+});
+
+// 전체 초기화: PC 초기화 + 모달에만 있는 체크박스까지 모두 초기화해요.
+modalResetAll.addEventListener("click", () => {
+  extraFilter.today = false;
+  extraFilter.repeat = false;
+  resetButtons[0].click();
+  loadModalFromPage();
+});
+
+// 결과 보기: 이미 PC 화면과 연동돼 있으니 모달만 닫아요.
+modalApplyButton.addEventListener("click", () => filterDialog.close());
+
+// 퀘스트 이동·수정 등으로 보드가 다시 그려질 때 결과 개수도 갱신해요.
+document.addEventListener("quests:changed", () => {
+  if (filterDialog.open) updateModalView();
+});
+
+// 모바일 전용: 열린 채로 화면이 PC 크기로 바뀌면(필터 버튼이 숨겨지면) 모달을 닫아요.
+window.addEventListener("resize", () => {
+  if (filterDialog.open && filterOpenButton.offsetParent === null) {
+    filterDialog.close();
+  }
+});
