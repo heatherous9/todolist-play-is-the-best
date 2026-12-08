@@ -12,6 +12,7 @@
     <script src="./js/mypage.js" defer></script>
   </head>
   <body>
+    <!-- 헤더 -->
     <header class="header-background">
       <div class="container header-outline">
         <div class="logo-name">
@@ -48,7 +49,7 @@
                 stroke-width="1.8"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke="#A1A1B5"
+                stroke="currentColor"
               />
             </svg>
             <span class="menu-text">홈</span>
@@ -66,7 +67,7 @@
                 stroke-width="1.8"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke="#A1A1B5"
+                stroke="currentColor"
               />
             </svg>
             <span class="menu-text">캘린더</span>
@@ -84,7 +85,7 @@
                 stroke-width="1.8"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke="#A1A1B5"
+                stroke="currentColor"
               />
             </svg>
             <span class="menu-text">통계</span>
@@ -134,7 +135,39 @@
             </svg>
             <span class="quest-text">퀘스트 등록</span>
           </button>
-          <a href="#" class="logout-button">로그아웃</a>
+          <a href="#" class="logout-button">
+            <span class="logout-text">로그아웃</span>
+            <svg
+              class="logout-icon"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 12.75L15.75 9L12 5.25"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#A78BFA"
+              />
+              <path
+                d="M15.75 9H6.75"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#A78BFA"
+              />
+              <path
+                d="M6.75 15.75H3.75C3.35218 15.75 2.97064 15.592 2.68934 15.3107C2.40804 15.0294 2.25 14.6478 2.25 14.25V3.75C2.25 3.35218 2.40804 2.97064 2.68934 2.68934C2.97064 2.40804 3.35218 2.25 3.75 2.25H6.75"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#A78BFA"
+              />
+            </svg>
+          </a>
         </div>
       </div>
     </header>
@@ -824,73 +857,25 @@
     <dialog id="quest-repeat-dialog" aria-labelledby="quest-repeat-title">
       <div class="modal-container">
         <div class="modal-header">
-          <h2 id="quest-repeat-title">매일 반복 퀘스트 관리</h2>
-          <button type="button" aria-label="등록창 닫기" data-close-quest>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-x preview-icon"
-            >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </button>
+          <div>
+            <h2 id="quest-repeat-title">매일 반복 퀘스트 관리</h2>
+            <p>매일 접속하면 오늘의 퀘스트가 새로 생성돼요.</p>
+          </div>
+          <button type="button" data-close-quest>닫기</button>
         </div>
-        <div id="quest-reward-form" class="quest-field">
-          <p class="quest-reward-name">
-            매일 접속하면 오늘의 퀘스트가 새로 생성돼요.
-          </p>
-        </div>
-        <div class="reward-box">
-          <div class="reward-box-1">
-            <div class="reward-box-text">
-              <span class="reward-text-1">알고리즘 문제 2개 풀기</span>
-              <p class="reward-text1">공부 · S등급 높음</p>
+        <p id="repeat-empty">매일 반복하는 퀘스트가 없어요.</p>
+        <ul id="repeat-list"></ul>
+        <template id="repeat-card">
+          <li class="quest-card">
+            <div>
+              <h3></h3>
+              <p></p>
             </div>
-            <button class="reward-button-modal" data-open-quest-repeat-delete>
-              <p class="reward-btu">반복종료</p>
-            </button>
-          </div>
-          <div class="reward-box-2">
-            <div class="reward-box-tex2">
-              <span class="reward-text-2">물 2리터 마시기</span>
-              <p class="reward-text2">건강 · B등급 낮음</p>
-            </div>
-            <button class="reward-button-modal" data-open-quest-repeat-delete>
-              <p class="reward-btu">반복종료</p>
-            </button>
-          </div>
-          <div class="reward-box-3">
-            <div class="reward-box-tex3">
-              <span class="reward-text-3">저녁 스트레칭 15분</span>
-              <p class="reward-text3">건강 · B등급 낮음</p>
-            </div>
-            <button class="reward-button-modal" data-open-quest-repeat-delete>
-              <p class="reward-btu">반복종료</p>
-            </button>
-          </div>
-        </div>
-        <div class="reward-f-text">
-          반복 종료 후에도 지난 날짜의 기록은 유지됩니다.
-        </div>
-        <div class="reward-xx">
-          <div class="reward-x-text">
-            <p class="reward-x-text1">아직 반복 퀘스트가 없어요.</p>
-            <p class="reward-x-text-2">
-              매일 지키고 싶은 작은 습관을 등록해 보세요.
-            </p>
-          </div>
-        </div>
+            <button type="button" class="stop-btn">반복 종료</button>
+          </li>
+        </template>
       </div>
     </dialog>
-
     <!-- 매일 반복 종료 확인 모달 -->
     <dialog id="quest-repeat-delete-dialog" aria-labelledby="repeat-stop-title">
       <div class="modal-container">

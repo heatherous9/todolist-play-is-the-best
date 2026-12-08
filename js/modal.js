@@ -141,8 +141,8 @@ function openQuestForm(todo = null) {
   help.textContent = "매일 새로운 퀘스트로 자동 등록됩니다.";
   if (todo?.repeat) {
     help.textContent = todo.repeatSourceId
-      ? "이번 퀘스트만 수정돼요. 반복 종료는 마이페이지에서 할 수 있어요."
-      : "앞으로 생성될 퀘스트에도 반영돼요. 반복 종료는 마이페이지에서 할 수 있어요.";
+      ? "이번 퀘스트만 수정돼요."
+      : "앞으로 생성될 퀘스트에도 반영돼요.";
   }
   questCreateDialog.showModal();
 }
