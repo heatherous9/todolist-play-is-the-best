@@ -32,7 +32,7 @@
 .main-toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 20px;
   width: 100%;
   height: auto;
 }
@@ -49,7 +49,8 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  flex: 0 1 490px;
+  flex: 1.5 1 0;
+  min-width: 0;
 }
 .main-search-wrap::before {
   content: "";
@@ -100,16 +101,23 @@
   color: var(--color-muted);
 }
 .main-toolbar-search {
-  flex: none;
-  width: 490px;
+  width: 100%;
   padding: 12px 14px 12px 40px;
 }
 
 .main-toolbar-select {
-  flex: 0 1 150px;
-  min-width: 0px;
-  padding: 10px 12px;
+  flex: 1 1 0;
+  min-width: 0;
 }
+
+.main-toolbar-options {
+  display: flex;
+  align-items: center;
+  flex: 2 1 0;
+  min-width: 0;
+  gap: 20px;
+}
+
 .main-button-reset {
   width: 80px;
   height: 46px;
@@ -138,7 +146,8 @@
 .main-kanbanboard {
   width: 100%;
   display: flex;
-  margin-top: 25px;
+  gap: 20px;
+  margin-top: 15px;
   justify-content: space-between;
 }
 .column {
@@ -338,31 +347,26 @@
   display: none;
 }
 
-/* ===1024 이하 ~ 391px */
-
-@media (max-width: 1024px) {
+@media (max-width: 1124px) {
   .main-toolbar {
     flex-wrap: wrap;
-    height: auto;
+    gap: 20px;
   }
 
-  .main-quest-button {
-    padding: 0 20px;
+  .main-toolbar-options {
+    flex: 0 0 100%;
+    gap: 20px;
   }
 
-  .main-search-wrap {
-    flex: 1 1 240px;
-  }
-
-  .main-toolbar-select {
-    flex: 1 1 120px;
+  .main-toolbar-options .main-toolbar-select {
+    flex-basis: 120px;
     min-width: 0;
   }
 }
 
 /* ===== 모바일 (390px 이하) =====    */
 
-@media (max-width: 390px) {
+@media (max-width: 768px) {
   /* 모바일 시안에 없는 PC 요소 */
   .main-quest-description,
   .main-quest-button,
