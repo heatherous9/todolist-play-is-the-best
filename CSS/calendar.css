@@ -87,11 +87,13 @@ body > .calendar-page:only-child {
   border-radius: 8px;
   background: var(--color-card);
   color: var(--color-muted);
+  transition: background-color 0.2s ease;
 }
 .calendar-page .controls button:first-child:hover,
 .calendar-page .controls button:nth-child(2):hover,
 .calendar-page .controls button:last-child:hover {
-  background: #3b3758;
+  background-color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .calendar-page .controls button:first-child {
@@ -286,6 +288,10 @@ body > .calendar-page:only-child {
   border-radius: 10px;
   background: var(--color-card);
   text-align: left;
+  transition: background-color 0.2s ease;
+}
+.calendar-page .quest:hover {
+  background-color: #423e61;
 }
 .calendar-page .quest .chevron {
   align-self: center;
@@ -337,6 +343,7 @@ body > .calendar-page:only-child {
   color: var(--color-background);
   font-size: 12px;
   font-weight: 700;
+  transition: background-color 0.2s ease;
 }
 .calendar-page .add:hover {
   background-color: #bda6ff;
