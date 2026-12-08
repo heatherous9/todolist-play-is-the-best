@@ -292,6 +292,7 @@ const searchInputs = document.querySelectorAll(".main-toolbar-search");
 const resetButtons = document.querySelectorAll(".main-button-reset");
 
 const GRADE_RANK = { S: 3, A: 2, B: 1 };
+const extraFilter = { today: false, repeat: false };
 
 //
 function getAllCategories(todos = []) {
@@ -397,6 +398,14 @@ function getFilteredAndSortedTodos(todos) {
   if (categorySelect && categorySelect.selectedIndex > 0) {
     const selectedCategory = categorySelect.value;
     result = result.filter((todo) => todo.category === selectedCategory);
+  }
+
+  if (extraFilter.today) {
+    const today = new Intl.DateTimeFormat("sv-SE").format(new Date());
+    result = result.filter((todo) => isTodayQuest(todo, today));
+  }
+  if (extraFilter.repeat) {
+    result = result.filter((todo) => todo.repeat);
   }
 
   // 정렬 적용
